@@ -132,6 +132,6 @@ value appears" is testable; the classes drawn cover every first-level class of e
 
 The finishes catalogue, its build, queries, palette and *goes with* (CR-PRT-011, 0.2.0); the asset browser (CR-PRT-014,
 0.2.0); levels below the first and the physical and interaction attributes (with their layers and the world builder); the
-motion definitions themselves (CR-PRT-050, 0.4.0, D46); versions, product variants, prices, finish options and asset classes
-(D49, with the catalogue, CR-PRT-011, 0.2.0);
+motion definitions themselves (CR-PRT-050, 0.4.0, D46); versions, product variants, prices, finish options, asset classes and
+composition (D49, with the catalogue, CR-PRT-011, 0.2.0);
 classifying a model's objects (CR-PRT-026); the IFC translator (CR-PRT-058, through Nai).

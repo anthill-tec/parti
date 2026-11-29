@@ -47,6 +47,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Maker integration | Parti's integration with a manufacturer's or another real-world entity's software (a product API, a configurator, a PIM, a supplier's prices and stock), built in the catalogue engine on Nai's generic connectors (D56). | Catalogue |
 | Asset pack | A set of loose products' part files and meshes, with their finish rows and suggested spots, from which the renderer's scene is furnished (D48). | Catalogue |
 | Version | One geometry of a product (with or without storage, queen or king), on which its product variants stand (D49). | Catalogue |
+| Composite product | A product made up of other products, each with its own maker's code, price and variants, following the maker's system: an electrical point of a plate and its modules, a kitchen unit of its carcass, doors and hinges (D49). | Catalogue |
 | Product variant | What a maker sells of a product: size, kind and finish, with its own price and page, standing on one of the product's versions (D49). *Proposed*: the makers' word is "variant", which names the designer's alternative here. | Catalogue |
 | Finish option | A choice a product offers: the material slot it applies to and the finish it switches that slot to (D49). | Catalogue |
 | Asset class | Which products may be swapped for each other at an anchor (a queen bed on its head wall) (D49). | Catalogue |
@@ -253,3 +254,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-29 | Added Maintenance agent (D55). |
 | 2026-11-29 | Added Shared catalogue, Maker integration (D56). |
 | 2026-11-29 | Added Domain, Base model, Subdomain, Engine, Catalogue engine: the architecture's growth terms are part of the ubiquitous language (owner). |
+| 2026-11-29 | Added Composite product (D49). |

@@ -489,6 +489,9 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   Every product record follows one schema (the house's own designs included; what is particular goes under `notes`); a
   finish option names the models it is sold on; a version may be sold but not modelled. The Catalogue holds it from
   0.2.0; 0.1.0's product types (CR-PRT-005) leave room for it.
+- **Composition** (owner, 29 November 2026; PRD-parti D49): a product may be made up of other products, each with its own
+  maker's code, price and variants (a point = a plate and its modules); its parts are counted by their trades and resolved
+  within the composite.
 - **Organised by room; layer blocks** (owner, 29 November 2026; PRD-parti D50): the catalogue is organised by room type
   (the declaration's room uses), then the classification, then the products, a product filed under each room type it
   serves by its id, its record kept once. Beside the base layer, each product layer (construction, joinery, plumbing,
