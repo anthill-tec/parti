@@ -28,7 +28,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
    schema records, validated before they are stored. A column naming each such term's schema type arrives with the
    schemas themselves (CR-PRT-002), kept in step by a guard test: every schema type has its term here.
 8. Within a subdomain a term has one meaning; where two subdomains use one word, each keeps its meaning behind its
-   layer and the glossary names them apart (Architecture R7).
+   layer and the glossary names them apart (Architecture R11).
 
 ## Terms
 
@@ -83,7 +83,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Tier | The stacking order of zones on a surface: the field below, bands and borders above, panels and areas on top. Not to be confused with a layer. | Design |
 | Domain | Parti's one model of a building project: its contexts (Building, Design, Catalogue, Workflow, Session, …) and their rules, the single source of truth every engine and agent works from (A8). | — |
 | Base model | What every project has and every subdomain builds on: the building (its elements and placements) and, for each product, its base layer (A8, D17, D51). | — |
-| Subdomain | A specialised field within the domain, with its own vocabulary, rules and schema of attributes (its layer): Material, Render, electrical, plumbing, joinery, lighting; added as Parti evolves, as an addition, never a change to the base model; its boundary is an anti-corruption boundary, so its terms and rules never leak into the base or another subdomain (A8, R7, D50). | — |
+| Subdomain | A specialised field within the domain, with its own vocabulary, rules and schema of attributes (its layer): Material, Render, electrical, plumbing, joinery, lighting; added as Parti evolves, as an addition, never a change to the base model; its boundary is an anti-corruption boundary, so its terms and rules never leak into the base or another subdomain (A8, R11, D50). | — |
 | Engine | The logic that serves one part of the domain or one subdomain, reading only the layers it declares: the catalogue engine, Quantities, the World builder, later electrical planning and design (A8, D53). | — |
 | Catalogue engine | The engine of the Catalogue: it searches (by facts and by meaning), resolves products through the attribute graph for the layers a caller declares, and acquires, mines and stores what the catalogue holds, for the other engines and the agents (D53, D54). | Catalogue |
 | Layer | One kind of information on the building, and a subdomain of Parti's domain with its own schema of attributes (D50). A *product layer* places products from a catalogue (finishes, furniture and cabinetry, electrical, plumbing), yields quantities, and adds its subdomain's attributes to the products that have it (electrical: operating voltage, power draw in watts); an *information layer* describes the building's context and places no products (the site and geospatial layer). | Design |

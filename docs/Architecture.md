@@ -133,7 +133,7 @@ How the contexts relate. Design is the core; the others serve it or are derived 
 | R4 | Contexts know one another by identifier and published events only. | NFR-3 |
 | R5 | One **published language**: one versioned message schema (commands, events, queries, snapshots) is the only contract between the domain and everything outside it. | NFR-6 |
 | R6 | Commands are safe to repeat; every change is an event with an id and a per-aggregate sequence number; state is rebuilt from events; a stale change is refused. | NFR-2 |
-| R7 | **Subdomain boundaries are anti-corruption boundaries** (owner, 29 November 2026). Each subdomain keeps its own vocabulary, rules and schema in its layer; an engine reads only the layers it declares, and no subdomain's terms or rules leak into the base model or another subdomain. A term means one thing within its subdomain, and where two subdomains need the same word, each keeps its own meaning behind its layer and the glossary names them apart (as *variant* and *product variant*). What one subdomain needs from another crosses as resolved values through the catalogue engine, never as a shared field. | D50, D53, A8 |
+| R11 | **Subdomain boundaries are anti-corruption boundaries** (owner, 29 November 2026). Each subdomain keeps its own vocabulary, rules and schema in its layer; an engine reads only the layers it declares, and no subdomain's terms or rules leak into the base model or another subdomain. A term means one thing within its subdomain, and where two subdomains need the same word, each keeps its own meaning behind its layer and the glossary names them apart (as *variant* and *product variant*). What one subdomain needs from another crosses as resolved values through the catalogue engine, never as a shared field. | D50, D53, A8 |
 
 ## A5. Versioning and the forward chain
 
@@ -191,7 +191,7 @@ current (D55).
 agents' skills, tested on its own, while the base model, the catalogue and the other subdomains stay untouched; the
 releases after 1.0.0 add subdomains rather than rework the model.
 
-**It is also Parti's anti-corruption mechanism** (owner, 29 November 2026; R7). The same boundaries that let Parti grow
+**It is also Parti's anti-corruption mechanism** (owner, 29 November 2026; R11). The same boundaries that let Parti grow
 keep its design from leaking and its words from blurring: a subdomain's terms, rules and attributes stay in its layer,
 an engine sees only the layers it declares, and one subdomain reaches another only through resolved values from the
 catalogue engine. So the electrical module cannot reshape a product's base, the World builder cannot redefine a
@@ -236,6 +236,7 @@ How Parti is built and run: the technical components are defined here, not in Pa
 | R8 | Servers bind to 127.0.0.1 in version one; every incoming message is validated against the schema. | NFR-8 |
 | R9 | The domain is implemented as pure TypeScript with no imports beyond the schema's generated types; types for every stack are generated from the one schema (R5). | D8, NFR-1, NFR-6 |
 | R10 | Between stages only adapters change; the domain, the schema and the page do not. | D9 |
+| R12 | **Components talk by message passing** (owner, 29 November 2026; D57). Wherever the domain's definitions apply, components and their subcomponents (the gateway, the harness and its role agents, the catalogue engine, the engines, the plugins) exchange the domain's messages (commands, events, queries and their replies, R5) as request-and-reply RPC, inside their own APIs as well as between processes; only the transport differs (an in-process dispatcher, a WebSocket, Nai's bus), so a component can move behind the bus, or onto the server, without its API changing; this is what lets Parti host some components remotely and others on the user's machine. | D29, D35, R5, D57 |
 
 ## B3. Components
 
@@ -332,6 +333,12 @@ and versions stay clean. The workspace is driven the same way: the workflow step
 
 Only adapters change between stages. The domain, the schema and the page do not.
 
+**Local and remote, component by component** (owner, 29 November 2026; D57, R12): since every component speaks the
+same messages, each is hosted where it suits. Typically the page, the gateway, the application plugins and the
+orchestrator in the guided chat run on the user's machine, while the catalogue engine and the shared catalogue, the
+maintenance agents and Nai run on a server; moving a component between the two changes its transport and configuration,
+not its code.
+
 ### Editions (D22)
 
 Parti is released in editions built from one domain. An edition narrows the contexts, commands and adapters it ships;
@@ -390,7 +397,7 @@ registry-ready from 0.1.0, so each move changes adapters only.
 
 **Nai, the platform in the middle (D29).** Between Parti's own processes (gateway, harness), the applications, the
 stores and the data services, every message that crosses a process boundary can pass through Nai, which transforms,
-routes, stores and observes it; within one process, components call each other directly. **Nai as the message bus.** Each application serves a WebSocket endpoint through its plugin (SolidCraft through
+routes, stores and observes it; within one process, components exchange the same messages over an in-process dispatcher (R12, D57). **Nai as the message bus.** Each application serves a WebSocket endpoint through its plugin (SolidCraft through
 the Rust server shipped with Parti's plugin), and Nai's generic WebSocket source connects to it (D35); the events'
 schemas sit in Nai's schema registry; Nai's DSL transforms incoming messages into Parti events and
 pushes them to the Parti runtime in near real time through its sink WebSocket connector. Parti changes state and
