@@ -454,7 +454,8 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   conflict reported with both sources (*proposed*). Each resolved value names the node it came from. A product variant names one
   finish option per material slot (unnamed slots take the default) and has an id of its own (the maker's SKU or page id,
   else its version and options). A list resolves whole unless its items carry ids, in which case it is merged by id (a
-  deeper node adds, overrides or removes an item); the counting unit sits on the class.
+  deeper node adds, overrides or removes an item); a map (slots, meshes keyed by name) merges key by key through the
+  dotted paths; the counting unit sits on the class.
 - **The catalogue engine** (owner, 29 November 2026; PRD-parti D53): the Catalogue's search and resolution are one
   engine its client engines call (Quantities, the World builder, the renderers, Design and the asset browser, the agents),
   each declaring the layers it is interested in; the engine searches and resolves only those layers and returns each
