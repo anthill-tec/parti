@@ -95,7 +95,9 @@ subdomain with its own schema of attributes, added to a product's schema when th
 appliance's operating voltage and power draw for electrical). Subdomain functionality (electrical loads and circuits,
 plumbing flows, a lighting plan) is added later as modules, each reading only its own layer's attributes, without
 changing the product model or the other layers. Every product has the **base layer** (the catalogue's core), and
-the **Material layer** and the **Render layer** hold what the renderers and the animation need (D51).
+the **Material layer** and the **Render layer** hold what the renderers and the animation need (D51). Attributes
+resolve through a graph, like a scene graph: classes, product, version, product variant, placement, the deepest
+definition winning (D52): one geometry and one physical set, many finishes.
 
 ## A3. Context map
 

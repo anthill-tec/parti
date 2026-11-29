@@ -45,6 +45,7 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Asset class | Which products may be swapped for each other at an anchor (a queen bed on its head wall) (D49). | Catalogue |
 | Anchor | The place in a room a product of an asset class stands at, so one may be swapped for another there (D49). | Design |
 | Props and decoratives | Small things that make a scene look lived in (bottles and jars, tableware, books, ornaments): a branch of the product classification, placed in the renderer as an asset pack with variants, never linked into the CAD model (D47). | Catalogue |
+| Attribute graph | How a product's attributes are resolved: from its product classes through the product, its version and its product variant to each placement, the deepest definition winning, like a scene graph; one geometry and one physical set can carry many finishes (D52). | Catalogue |
 | Layer block | The instance of a layer's schema on a product's record (and on a placement where the instance differs): the subdomain-specific attributes that layer adds, such as an appliance's operating voltage and power draw for the electrical layer; beside the base layer (D50, D51). | Catalogue |
 | Product catalogue | The products a project uses, each with its type, maker, model, sources, assumptions and every place it is used, so the bills of materials count from placements (D45). | Catalogue |
 | Size source | Where a size in the data tables came from: read from a sheet, taken from a rule, or an assumption for the owner to ratify (D42). | Workflow |
@@ -236,3 +237,4 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | 2026-11-29 | Added Fitted and loose, Asset pack (D48); Version, Product variant (*proposed*, kept apart from Variant), Finish option, Asset class, Anchor (D49). |
 | 2026-11-29 | Added Layer block; the catalogue organised by room type (D50). |
 | 2026-11-29 | Added Base layer, Material layer, Render layer; Aspect retired, its sets moved into layers (D51). |
+| 2026-11-29 | Added Attribute graph (D52). |
