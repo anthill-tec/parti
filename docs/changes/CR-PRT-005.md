@@ -61,6 +61,10 @@ Each class may carry **aliases** the asset browser and the agent search by (D50:
   `appearance` (colour, sheen, finish class, `scan` and `stain`, `effect`, `metallic`, `roughness`, images and asset
   references, never data), `quantities` (counting unit, pieces per box, coverage), and `physical` and `interaction`,
   present as optional, empty in 0.1.0 (they come with the world builder).
+- **`layers`**: a map from a layer (a subdomain: `electrical`, `plumbing`, …) to its **layer block**, the instance of
+  that subdomain's own schema (`parti.layer.<subdomain>/1`; D50): an appliance with the electrical layer carries its
+  operating voltage and power draw. 0.1.0 defines the map and validates a block against its layer's schema when one is
+  registered; the layers' schemas come with their releases.
 - **`Material`** (teak, MDF, brick, concrete, granite, ceramic, glass, steel, …) with its own appearance properties;
   **`Texture`** (maps and the real size they cover; a source scan is one kind).
 - **Finishes** keep their kinds' fields (PRD-domain §4.1), now grouped: `kind` (`tile` | `wood-veneer` | `laminate` |
@@ -99,6 +103,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] A Python test loads the same file through `parti.schema` and gets the same class ids and IFC mappings as the TypeScript test (a shared expected list).
 - [ ] `effective(teak, { sheen: "gloss" })` gives teak's colour and a gloss sheen; with the override removed, teak's sheen.
 - [ ] A product of an animatable class (`openings.door`, an appliance, furniture) is `animatable` by default and one of `finishes.tile` is not; a product may override its class's default; a `motion` reference on a product that is not animatable is invalid (`not-animatable`).
+- [ ] A product with a `layers.electrical` block validates it against a registered test schema for the electrical layer (a voltage and a power draw); a block for an unregistered layer is invalid (`unknown-layer`); a product without layers is valid.
 - [ ] A product naming an unknown class is invalid (`unknown-class`); a paint whose class is `finishes.tile` is invalid (`class-mismatch`).
 - [ ] A paint without `sheen` is invalid (`missing-field`); a metal with `metallic` 1.5 is invalid (`invalid-value`); a paint `effect` of one colour is invalid (`invalid-value`).
 - [ ] Two veneers sharing a scan with different stains are two products whose main colours are their stains' colours, naming the same `scan.id`; a laminate with a colour and no scan is valid and `provisional`, and with a scan is not.
