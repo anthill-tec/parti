@@ -37,6 +37,13 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Agent role | A kind of agent the project agent calls up for a set of tasks, with its own context, tools and rights: the sheet reader, the CAD builder, the model checker, and so on through the phases. A checker never shares a maker's reasoning (D43). | — |
 | Authoring skill | A skill by which an agent writes code the project needs, within its role, against the library's extension points, tested and reviewed by a checker before use (D44). | — |
 | Project tool | Code written for one project by an authoring skill, checked and registered in the project, so later steps call it instead of writing it again (D44). | — |
+| Fitted, loose | Said of a product: fitted into the building (cabinetry and joinery, sanitary ware, doors, windows, built-ins), so modelled or linked in the CAD model; or loose (furniture, free-standing appliances, props and decoratives), so loaded from an asset pack and placed in the renderer (D48). | Catalogue |
+| Asset pack | A set of loose products' part files and meshes, with their finish rows and suggested spots, from which the renderer's scene is furnished (D48). | Catalogue |
+| Version | One geometry of a product (with or without storage, queen or king), on which its product variants stand (D49). | Catalogue |
+| Product variant | What a maker sells of a product: size, kind and finish, with its own price and page, standing on one of the product's versions (D49). *Proposed*: the makers' word is "variant", which names the designer's alternative here. | Catalogue |
+| Finish option | A choice a product offers: the material slot it applies to and the finish it switches that slot to (D49). | Catalogue |
+| Asset class | Which products may be swapped for each other at an anchor (a queen bed on its head wall) (D49). | Catalogue |
+| Anchor | The place in a room a product of an asset class stands at, so one may be swapped for another there (D49). | Design |
 | Props and decoratives | Small things that make a scene look lived in (bottles and jars, tableware, books, ornaments): a branch of the product classification, placed in the renderer as an asset pack with variants, never linked into the CAD model (D47). | Catalogue |
 | Product catalogue | The products a project uses, each with its type, maker, model, sources, assumptions and every place it is used, so the bills of materials count from placements (D45). | Catalogue |
 | Size source | Where a size in the data tables came from: read from a sheet, taken from a rule, or an assumption for the owner to ratify (D42). | Workflow |
@@ -223,3 +230,4 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | 2026-11-26 | Added Authoring skill, Project tool (D44), Product catalogue (D45), Size source (D42). |
 | 2026-11-26 | Added Animatable, Motion definition; Motion table kept with the product (D46). |
 | 2026-11-28 | Added Props and decoratives; the classification's tenth branch (D47). |
+| 2026-11-29 | Added Fitted and loose, Asset pack (D48); Version, Product variant (*proposed*, kept apart from Variant), Finish option, Asset class, Anchor (D49). |

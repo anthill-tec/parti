@@ -34,6 +34,10 @@ A target project is also a Nai project of Parti's kind, set up with Nai's own to
 - **The Nai part (D39):** unless `--no-nai`, `init` runs `nai new <project> --template <Parti's template>` then `nai
   check`, and never writes Nai's files by hand; Nai's absence or a failed check stops `init` with Nai's own message and
   the hint `--no-nai` (the template is Nai's, at Parti's request, CR-PRT-031).
+- **The commit rule** (owner, 29 November 2026): `init` writes the project's `.gitignore` so that sources, inputs, state
+  and logs are committed, and what a script or an application writes again is not (`parti/model/inventory.json`, step
+  checkpoints' exports, meshes, renders, caches, generated declarations); the CAD model, scenes and levels are committed
+  as state. An existing `.gitignore` is extended, never replaced.
 - Re-running is safe: existing values are kept unless a flag changes them.
 
 ### §S2 Running
@@ -95,6 +99,7 @@ Every message is a CloudEvent on the gateway's endpoint (CR-PRT-012), validated 
 - [ ] (integration) `declare derive` then `declare confirm` on `one_house()` gives a building revision equal to the G6 oracle.
 - [ ] `building import` of `makeFaulty()`'s declaration exits 1 and its `--format json` output lists exactly its `breaches`.
 - [ ] `command import-building --data '{...}'` prints the `building-revised` event; an unknown command name exits 2 with a structured `error` and `help[]`.
+- [ ] `init` writes a `.gitignore` that ignores `parti/model/inventory.json` and the step exports and keeps `parti/sources/` and the data tables; on a project with a `.gitignore`, its lines are kept and Parti's appended once.
 - [ ] `parti-axi` with no arguments in a scaffolded project prints its live state as TOON ending in `help[]`; `sources list` on a project with no sources prints `sources: 0`; an unknown flag exits 2 naming it; no command reads stdin.
 - [ ] Caller-existence: `parti_axi` calls `parti.schema.validate_message` before sending, `parti.workflow.run_step` in `model build`, and `parti.translators.solidcraft.watch` and `tag` in `model watch`.
 

@@ -1,7 +1,7 @@
 # Parti — Architecture
 
 **Date:** 2026-11-22
-**Status:** Reviewed by the owner on 22 November 2026: every section agreed, and the review's decisions applied (D16 to D19 in `research/PRD-parti.md` §3). Restructured 24 November 2026 into the logical (Part A) and system (Part B) architecture, and updated for D26 (the workflow's shape), D27 (the `parti` library), D28 (the ecosystem), D29 (the message bus) and D30 (project types and templates); updated from the storyboard review for D22's interaction model, D29's event stream, D31 (products classified in the model) and D32 (the product classification). The architecture and features for 1.0.0 are covered (owner, 24 November 2026). Updated 26 November 2026 for the roadmap's re-plan (D33: four Tracks, 1.0.0 by 31 March 2027), the three uses of Nai's DSL (D41), the AXI standard for `parti-axi` and Parti's scripts (D16), the complete scripts and adoption (D27, FR-AXI-2), the human-use checks (D42), agent roles and skills (D43), authoring skills and project tools (D44), products as linked part files (D45), and animatable products with their motion definitions (D46). Structure is settled where a decision number (D…) is cited; the rest is proposed.
+**Status:** Reviewed by the owner on 22 November 2026: every section agreed, and the review's decisions applied (D16 to D19 in `research/PRD-parti.md` §3). Restructured 24 November 2026 into the logical (Part A) and system (Part B) architecture, and updated for D26 (the workflow's shape), D27 (the `parti` library), D28 (the ecosystem), D29 (the message bus) and D30 (project types and templates); updated from the storyboard review for D22's interaction model, D29's event stream, D31 (products classified in the model) and D32 (the product classification). The architecture and features for 1.0.0 are covered (owner, 24 November 2026). Updated 26 November 2026 for the roadmap's re-plan (D33: four Tracks, 1.0.0 by 31 March 2027), the three uses of Nai's DSL (D41), the AXI standard for `parti-axi` and Parti's scripts (D16), the complete scripts and adoption (D27, FR-AXI-2), the human-use checks (D42), agent roles and skills (D43), authoring skills and project tools (D44), products as linked part files (D45), animatable products with their motion definitions (D46), props and decoratives (D47), fitted against loose (D48), and product placement with versions and product variants (D49). Structure is settled where a decision number (D…) is cited; the rest is proposed.
 **Author:** antonyj (owner)
 **Co-author:** JohnnyHouse session agent (first consumer of Parti)
 
@@ -130,8 +130,10 @@ audit loops across every phase. A correction may land in an earlier phase's step
 (D19). Each step names the **agent role** that runs it (D43): a maker builds, a checker that never shares the maker's
 reasoning checks, and the orchestrator brings what needs judgment to the user at the gates. The checks include the
 **human-use checks** on the built model (D42), which tell a tight design from a model that departs from its drawing, so
-every size the model is built from records its source. Products, cabinetry and furniture are separate linked parts,
-placed apart from their geometry (D45). An **animatable** product (an appliance, a cabinet, a door) carries its
+every size the model is built from records its source. Products fitted into the building (cabinetry, sanitary ware, doors, windows) are separate
+linked parts, placed apart from their geometry (D45); loose products (furniture, appliances, props and decoratives) come
+from asset packs and are placed in the renderer (D47, D48), each product with its versions and product variants, priced, for
+product placement in the walkthrough (D49). An **animatable** product (an appliance, a cabinet, a door) carries its
 **motion definition**, measured from the CAD once and kept with the product, so every placement reuses it; only Unreal
 translates it, through Blueprint templates per motion primitive, and later pre-built C++ motion components (D46). How the harness runs it is Part B's (B3, the `parti` library).
 

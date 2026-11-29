@@ -90,8 +90,10 @@ model (gap 2). `parti.workflow.run_step(step, session, project)`:
 
 A step may target a **part file** linked into the building at several **placements** (louvres, doors, a gate, a vent):
 it backs up the part file, rebuilds it, relinks it at every placement, and runs the part's checks **at every
-placement**; a placement failing fails the step, naming it. Every catalogue product, and all cabinetry and furniture, is
-such a part with its own script and file, linked at its placements; only what belongs to the building (cut-outs,
+placement**; a placement failing fails the step, naming it. Every product fitted into the building
+(cabinetry and joinery, sanitary ware, doors, windows, built-ins) is such a part with its own script and file, linked
+at its placements; a loose product (furniture, free-standing appliances, props) is a part file exported as a mesh with
+its finish rows for the renderer, never linked (D48); only what belongs to the building (cut-outs,
 rebates, boxings, counters) stays in the building's groups, and placements are kept apart from geometry (D45). A
 placement in an opening is checked against the opening's drawn size by CR-PRT-079.
 

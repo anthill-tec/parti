@@ -16,6 +16,7 @@ release. Items marked **DM-n** are decisions for the owner; the text shows the r
 | 2026-11-23 | First draft, for 0.1.0. |
 | 2026-11-24 | **Version 0.4, re-sliced for the roadmap** (PRD-parti D33, owner): 0.1.0 is the building from CAD. §1 rewritten; §2.6 the model and its inventory (DM-12); §2.7 the derived declaration; §2.1a labels from the model; §4.4 0.1.0 ships the first level of every branch; §6 model revisions; §7 and §8 the new message families and logs; §11 widened to the first three phases. The design (§3), the finishes catalogue (§4.1 to §4.3), setting-out and quantities move to 0.2.0, the conditions to 0.4.0; their text stays as the draft for those releases, re-reviewed before each. |
 | 2026-11-24 | From the storyboard review (owner): elements and labels (§2.1a); zones defined by a selection and labelled (§3.2); the product model and the classification (§4.4, DM-10, PRD-parti D32), so 0.1.0's finish records are structured as form, build-up, appearance and quantities; interaction events (§5, §7); the Workflow context's 0.1.0 slice (§11, DM-11); version 0.3. |
+| 2026-11-29 | §4.4: fitted and loose; product, version, product variant (PRD-parti D48, D49, owner). |
 | 2026-11-26 | §4.4: animatable products and their motion definitions, kept with the product (PRD-parti D46, owner). |
 | 2026-11-24 | "Setting" renamed "Conditions" (owner). |
 | 2026-11-23 | DM-3 and DM-6 decided as recommended. |
@@ -440,6 +441,15 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   range: `lock: [other body, lowest, highest]`) and **mechanisms** (one input driving linked motions). Applications
   realise it (Unreal through Blueprint templates per motion primitive, a mechanism as one Blueprint). 0.1.0 carries the
   flag and an empty motion slot; the definitions come with the world builder (0.4.0).
+- **Fitted and loose** (owner, 28 November 2026; PRD-parti D48): a fitted product (cabinetry and joinery, sanitary ware,
+  doors, windows, built-ins) is modelled or linked in the CAD model; a loose one (furniture, free-standing appliances,
+  props and decoratives) comes from an asset pack and is placed in the renderer. A look may belong to faces as well as
+  bodies, and a product's mesh keeps one material slot per look.
+- **Product, version, product variant** (owner, 29 November 2026; PRD-parti D49): a product has **versions** (each a
+  geometry) and **product variants** (each what the maker sells: size × kind × finish, with its price, MRP, discount and page, pointing at
+  its version); **finish options** name a material slot and the finish they switch it to; an **asset class** says which
+  models may be swapped at an **anchor**; the record keeps the maker's links, care, warranty, returns and texture samples.
+  The Catalogue holds it from 0.2.0; 0.1.0's product types (CR-PRT-005) leave room for it.
 - **Applications only realise it:** a CAD material, a Blender or Unreal shader is its translator's realisation of the
   material, finish and texture, kept linked by id (PRD-parti D29).
 - **Plain words** ("light UV-filtered pane glass", "red stainless-steel water bottle"), from the user, a drawing note or a
