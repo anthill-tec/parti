@@ -39,6 +39,8 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Authoring skill | A skill by which an agent writes code the project needs, within its role, against the library's extension points, tested and reviewed by a checker before use (D44). | — |
 | Project tool | Code written for one project by an authoring skill, checked and registered in the project, so later steps call it instead of writing it again (D44). | — |
 | Fitted, loose | Said of a product: fitted into the building (cabinetry and joinery, sanitary ware, doors, windows, built-ins), so modelled or linked in the CAD model; or loose (furniture, free-standing appliances, props and decoratives), so loaded from an asset pack and placed in the renderer (D48). | Catalogue |
+| Shared catalogue | The catalogue the catalogue engine serves to every target project: each source and what it brings set up once; a project keeps its own placements and choices and may pin or override a shared product for itself (D56). | Catalogue |
+| Maker integration | Parti's integration with a manufacturer's or another real-world entity's software (a product API, a configurator, a PIM, a supplier's prices and stock), built in the catalogue engine on Nai's generic connectors (D56). | Catalogue |
 | Asset pack | A set of loose products' part files and meshes, with their finish rows and suggested spots, from which the renderer's scene is furnished (D48). | Catalogue |
 | Version | One geometry of a product (with or without storage, queen or king), on which its product variants stand (D49). | Catalogue |
 | Product variant | What a maker sells of a product: size, kind and finish, with its own price and page, standing on one of the product's versions (D49). *Proposed*: the makers' word is "variant", which names the designer's alternative here. | Catalogue |
@@ -240,3 +242,4 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | 2026-11-29 | Added Base layer, Material layer, Render layer; Aspect retired, its sets moved into layers (D51). |
 | 2026-11-29 | Added Attribute graph (D52). |
 | 2026-11-29 | Added Maintenance agent (D55). |
+| 2026-11-29 | Added Shared catalogue, Maker integration (D56). |

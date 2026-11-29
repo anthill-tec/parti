@@ -462,7 +462,10 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   value with its source. It searches by meaning too, through an embeddings pipeline in Nai, and agents call it
   directly as a tool, especially for semantic search (D53). It is the layer over acquisition (web search, scraping,
   feeds, intake), mining (pipelines, embeddings) and storage, and may be built in Nai's ecosystem (D54, decided at the
-  review after 0.1.0; CR-PRT-005's types and `resolve` are its contract either way). The trades' layers carry their subdomains' attributes. Each
+  review after 0.1.0; CR-PRT-005's types and `resolve` are its contract either way). One **shared catalogue** serves every
+  target project; a project keeps its own placements, choices and project-only products, and may pin or override a
+  shared product for itself (a project node in the attribute graph). Maker integrations (a maker's API, configurator or
+  PIM) are built by Parti in the engine on Nai's generic connectors (D56). The trades' layers carry their subdomains' attributes. Each
   layer's attributes are **optional, with defaults**, so a static product carries little in its Render layer and an
   object one can pick up carries its physics. Most state changes are updates of these attributes. (The aspects
   of the first draft of DM-10 are retired into these layers: appearance into Material, interaction and physical into

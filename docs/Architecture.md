@@ -102,7 +102,9 @@ the layers it is interested in, so no engine reads a layer it does not own. It a
 agent API and `parti-axi catalogue search` and `resolve` (D53). It is the
 layer over Parti's data **acquisition** (web search, scraping, makers' feeds, the intake agents), **mining** (pipelines,
 embeddings) and **storage** (records, vectors, pictures), with a rich API for the domain engines and the agents; it may
-be built entirely in Nai's ecosystem, decided at the review after 0.1.0 (D54). Attributes
+be built entirely in Nai's ecosystem, decided at the review after 0.1.0 (D54). Its sources and what they bring are **shared by every
+target project** (one shared catalogue; each project keeps its placements and may pin or override a product), and its
+**maker integrations** (a maker's API, configurator or PIM) are built by Parti on Nai's generic connectors (D56). Attributes
 resolve through a graph, like a scene graph: classes, product, version, product variant, placement, the deepest
 definition winning (D52): one geometry and one physical set, many finishes.
 
