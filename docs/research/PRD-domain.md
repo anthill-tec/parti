@@ -451,7 +451,10 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   declares solid wood and its physical attributes once; each product variant gives its own finish and textures: one
   geometry and one physical set, many finishes. A node may have more than one parent (a variant stands on its version and
   on a finish option); two parents at the same depth setting the same attribute, unresolved by the node itself, are a
-  conflict reported with both sources (*proposed*). Each resolved value names the node it came from.
+  conflict reported with both sources (*proposed*). Each resolved value names the node it came from. A product variant names one
+  finish option per material slot (unnamed slots take the default) and has an id of its own (the maker's SKU or page id,
+  else its version and options). A list resolves whole unless its items carry ids, in which case it is merged by id (a
+  deeper node adds, overrides or removes an item); the counting unit sits on the class.
 - **The catalogue engine** (owner, 29 November 2026; PRD-parti D53): the Catalogue's search and resolution are one
   engine its client engines call (Quantities, the World builder, the renderers, Design and the asset browser, the agents),
   each declaring the layers it is interested in; the engine searches and resolves only those layers and returns each
