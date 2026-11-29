@@ -498,7 +498,10 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   (`parti.layer.<subdomain>/1`), the subdomain-specific attributes a product carries when it has that layer: an
   appliance with the electrical layer has its operating voltage and power draw in watts; a basin with the plumbing
   layer, its waste and supply. Each subdomain's functionality (electrical loads and circuits, plumbing flows, a
-  lighting plan) is added later as a module reading only its own layer.
+  lighting plan) is added later as a module reading only its own layer. Such a module also adds its layer to the
+  **base model**, the building: layer blocks on the building's elements (a room's circuits, a wall's runs, an opening's
+  switch) and on placements, in its subdomain's schema, so electrical planning and design or plumbing layout and
+  planning arrive as additions, never as changes to the base or to other layers (PRD-parti D50).
 - **Applications only realise it:** a CAD material, a Blender or Unreal shader is its translator's realisation of the
   material, finish and texture, kept linked by id (PRD-parti D29).
 - **Plain words** ("light UV-filtered pane glass", "red stainless-steel water bottle"), from the user, a drawing note or a

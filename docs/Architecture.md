@@ -94,7 +94,9 @@ is allowed through their published facts, never by reading their storage.
 subdomain with its own schema of attributes, added to a product's schema when the product has that layer (an
 appliance's operating voltage and power draw for electrical). Subdomain functionality (electrical loads and circuits,
 plumbing flows, a lighting plan) is added later as modules, each reading only its own layer's attributes, without
-changing the product model or the other layers. Every product has the **base layer** (the catalogue's core), and
+changing the product model or the other layers. As Parti evolves, modules such as electrical planning and design and
+plumbing layout and planning each add their layer to the **base model** too: layer blocks on the building's elements
+and placements, so a new subdomain is an addition to the building and the catalogue, never a change to them. Every product has the **base layer** (the catalogue's core), and
 the **Material layer** and the **Render layer** hold what the renderers and the animation need (D51). The **catalogue engine** (D53) searches and resolves
 products for the engines that call it (Quantities, the World builder, the renderers, Design, the agents), each declaring
 the layers it is interested in, so no engine reads a layer it does not own. It also searches by meaning, through an
