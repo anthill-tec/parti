@@ -449,7 +449,9 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   geometry) and **product variants** (each what the maker sells: size × kind × finish, with its price, MRP, discount and page, pointing at
   its version); **finish options** name a material slot and the finish they switch it to; an **asset class** says which
   models may be swapped at an **anchor**; the record keeps the maker's links, care, warranty, returns and texture samples.
-  The Catalogue holds it from 0.2.0; 0.1.0's product types (CR-PRT-005) leave room for it.
+  Every product record follows one schema (the house's own designs included; what is particular goes under `notes`); a
+  finish option names the models it is sold on; a version may be sold but not modelled. The Catalogue holds it from
+  0.2.0; 0.1.0's product types (CR-PRT-005) leave room for it.
 - **Applications only realise it:** a CAD material, a Blender or Unreal shader is its translator's realisation of the
   material, finish and texture, kept linked by id (PRD-parti D29).
 - **Plain words** ("light UV-filtered pane glass", "red stainless-steel water bottle"), from the user, a drawing note or a
