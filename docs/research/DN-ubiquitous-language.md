@@ -99,7 +99,7 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Finish | A product of the finishes layer, of one kind: a tile, a wood veneer, a laminate, a paint, a metal, an exposed material (a material left as built: concrete, plaster, brick) or a glaze. It sits on the outside of a build-up. | Catalogue |
 | Source scan | The texture a wood veneer or laminate is made from, with the real size it covers, its grain direction and its maps; one scan can back several finishes. | Catalogue |
 | Stain | A tint applied over a source scan; a finish is a scan plus its stain, and its colour is the colour after the stain. | Catalogue |
-| Catalogue | The products available to a layer, with the facts used to filter and match them. | Catalogue |
+| Catalogue | The products available to a layer, with the facts used to filter and match them. Searched and resolved through the catalogue engine (D53). | Catalogue |
 | Product draft | A product found and described from an outside source (a maker's site or feed, another system), with its source and the terms its data and images come under, waiting for a person to accept it into the catalogue; a draft is never placed or counted (D41). | Catalogue |
 | Intake agent | An agent of the project's harness that fills the catalogue from outside sources when the project agent calls it up: it searches, fetches and extracts, and writes product drafts (D41). | — |
 | Suitable use | Where a product may be used: room use (bathroom, interior, outdoor) and surface kind (wall, floor). *Proposed*: the JohnnyHouse tile records call the room use `zone`; their translator maps it here. | Catalogue |

@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53; FR-CAT-1
 
 ## Context
 
@@ -79,7 +79,9 @@ Each class may carry **aliases** the asset browser and the agent search by (D50:
 - `classes()`, `classById(id)`, `ancestors(id)`, `isA(id, ancestorId)`.
 - `ifcOf(id, context?)`: the class's entity, predefined type and object type; for a finish, `context.surface` gives the
   predefined type (§S1).
-- `resolve(node, layer)` (D52): a layer's attributes resolved through the attribute graph, from the product classes
+- `resolve(node, layers)` (D52, D53): the requested layers' attributes resolved through the attribute graph (the first
+  slice of the catalogue engine: a calling engine names the layers it is interested in, and only those are resolved and
+  returned), from the product classes
   through the product, its version and its product variant (and, from 0.2.0, the placement), the deepest definition
   winning attribute by attribute, each value with the node it came from; two parents at one depth setting the same
   attribute without the node settling it give `attribute-conflict` naming both.
@@ -113,6 +115,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] A paint's look (colour, sheen) is in its `layers.material` block and validates against `parti.layer.material/1`; its quantities are in its base layer; `attributesFor("finishes.paint", "material")` gives the material attributes with their defaults; an empty `layers.render` is valid.
 - [ ] A material slot named in a product's build-up, finish options or versions but absent from its `layers.material` makes the product invalid (`unknown-slot`), naming the slot and where it was named.
 - [ ] (D52) A synthetic piece of furniture declaring solid wood (density 700 kg/m³) with one version and two product variants, each with its own finish and texture: `resolve` gives both variants the same geometry and density (from the product and the version) and each its own finish, every value naming its source node; a variant overriding the density wins for itself only; two finish options setting the same slot on one variant without the variant settling it give `attribute-conflict`.
+- [ ] (D53) `resolve(variant, ["base", "material"])` returns the base and Material layers only, with no `render` or `electrical` keys; `resolve(variant, ["electrical"])` on a product without that layer returns an empty block, not an error.
 - [ ] A product with a `layers.electrical` block validates it against a registered test schema for the electrical layer (a voltage and a power draw); a block for an unregistered layer is invalid (`unknown-layer`); a product without layers is valid.
 - [ ] A product naming an unknown class is invalid (`unknown-class`); a paint whose class is `finishes.tile` is invalid (`class-mismatch`).
 - [ ] A paint without `sheen` is invalid (`missing-field`); a metal with `metallic` 1.5 is invalid (`invalid-value`); a paint `effect` of one colour is invalid (`invalid-value`).
