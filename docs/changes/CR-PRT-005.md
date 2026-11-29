@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51; FR-CAT-1
 
 ## Context
 
@@ -27,7 +27,7 @@ domain (R1: no input or output, no imports beyond `@parti/schema`).
 `classification.schema.json`, read by `@parti/schema` and by `parti.schema` from the same file (CR-PRT-002's route).
 One versioned tree (`version: 1`) of **product classes**, each with: `id` (dotted, `<branch>.<class>`), `name` (Parti's
 words), `parent`, `ifc` (`entity`, `predefinedType`, and `objectType` when the type is `USERDEFINED`), optional
-`references` (Uniclass 2015 or OmniClass codes), and `attributes` per aspect (§S2), inherited down the tree.
+`references` (Uniclass 2015 or OmniClass codes), and `attributes` per layer (§S2, D51), inherited down the tree.
 
 **Proposed classes of version 1** (for the owner's approval at the spec review: a new class is his change, D32). Every
 IFC name below is from the IFC 4.3 schema's published enumerations (buildingSMART, `IFC4.x-development`); the gap
@@ -56,11 +56,14 @@ Each class may carry **aliases** the asset browser and the agent search by (D50:
 
 - **`Product`**: identity (`id`, `class`, `name`, maker or source and `licence`, `series`, `set`, maker's code, suitable
   use and surfaces), **`animatable`** (a core attribute, defaulted by the class: true for appliances, cabinetry and
-  furniture, doors and gates; D46) with its **`motion`** slot (a motion definition's reference, empty in 0.1.0), **`form`** (shape and dimensions; for tiles `sizeIncludesJoint`, `piecesPerBox`), **`buildUp`**
-  (materials, coatings and finishes from the core outwards, each naming its `Material`), and **`aspects`**:
-  `appearance` (colour, sheen, finish class, `scan` and `stain`, `effect`, `metallic`, `roughness`, images and asset
-  references, never data), `quantities` (counting unit, pieces per box, coverage), and `physical` and `interaction`,
-  present as optional, empty in 0.1.0 (they come with the world builder).
+  furniture, doors and gates; D46) with its **`motion`** slot in the Render layer (a motion definition's reference, empty in 0.1.0), **`form`** (shape and dimensions; for tiles `sizeIncludesJoint`, `piecesPerBox`), **`buildUp`**
+  (materials, coatings and finishes from the core outwards, each naming its `Material`), and `quantities` (counting
+  unit, pieces per box, coverage): together the **base layer** (D51).
+- The **Material layer** (`layers.material`, `parti.layer.material/1`; D51): the look (colour, sheen, finish class,
+  `scan` and `stain`, `effect`, `metallic`, `roughness`, images and asset references, never data) in 0.1.0; material
+  slots and the physical properties (density, friction, mass) optional and empty in 0.1.0.
+- The **Render layer** (`layers.render`, `parti.layer.render/1`; D51): meshes, motion definitions, physics and
+  collision, realisation hints, all optional and empty in 0.1.0 (they come with the renderers and the world builder).
 - **`layers`**: a map from a layer (a subdomain: `electrical`, `plumbing`, …) to its **layer block**, the instance of
   that subdomain's own schema (`parti.layer.<subdomain>/1`; D50): an appliance with the electrical layer carries its
   operating voltage and power draw. 0.1.0 defines the map and validates a block against its layer's schema when one is
@@ -76,7 +79,7 @@ Each class may carry **aliases** the asset browser and the agent search by (D50:
 - `classes()`, `classById(id)`, `ancestors(id)`, `isA(id, ancestorId)`.
 - `ifcOf(id, context?)`: the class's entity, predefined type and object type; for a finish, `context.surface` gives the
   predefined type (§S1).
-- `attributesFor(id, aspect)`: the aspect's attributes with their defaults, inherited down the tree, the nearest class's
+- `attributesFor(id, layer)`: the layer's attributes with their defaults (`base`, `material`, `render`, or a subdomain), inherited down the tree, the nearest class's
   definition winning.
 - `effective(material, overrides)`: a property of an element takes the material's value **by default, unless updated**
   on that element (DM-10); removing an override restores the default.
@@ -103,6 +106,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] A Python test loads the same file through `parti.schema` and gets the same class ids and IFC mappings as the TypeScript test (a shared expected list).
 - [ ] `effective(teak, { sheen: "gloss" })` gives teak's colour and a gloss sheen; with the override removed, teak's sheen.
 - [ ] A product of an animatable class (`openings.door`, an appliance, furniture) is `animatable` by default and one of `finishes.tile` is not; a product may override its class's default; a `motion` reference on a product that is not animatable is invalid (`not-animatable`).
+- [ ] A paint's look (colour, sheen) is in its `layers.material` block and validates against `parti.layer.material/1`; its quantities are in its base layer; `attributesFor("finishes.paint", "material")` gives the material attributes with their defaults; an empty `layers.render` is valid.
 - [ ] A product with a `layers.electrical` block validates it against a registered test schema for the electrical layer (a voltage and a power draw); a block for an unregistered layer is invalid (`unknown-layer`); a product without layers is valid.
 - [ ] A product naming an unknown class is invalid (`unknown-class`); a paint whose class is `finishes.tile` is invalid (`class-mismatch`).
 - [ ] A paint without `sheen` is invalid (`missing-field`); a metal with `metallic` 1.5 is invalid (`invalid-value`); a paint `effect` of one colour is invalid (`invalid-value`).

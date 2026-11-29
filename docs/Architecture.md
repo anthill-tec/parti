@@ -65,7 +65,7 @@ architects, designers and users. The system's own technical vocabulary is Part B
 **The language is the schema** (owner, 24 November 2026). Every glossary term that is data names a type or a field of
 the schema, so plain words are translated into glossary terms and the terms into schema records, validated before
 they are stored: "light UV-filtered pane glass" becomes a product of a class, with a form, a build-up and attributes by
-aspect. Search is then fast and structured (by class, by attribute), and by meaning later, with embeddings in the
+layer. Search is then fast and structured (by class, by attribute), and by meaning later, with embeddings in the
 knowledge base. The agent breaks words into records with its skills and the library's decomposers (D21, D27), not by
 reasoning it all out, to stay context- and token-efficient. The **product classification** (D32), one versioned tree of
 product classes in Parti's words, each mapped to an IFC entity type, is the backbone the catalogue, the tagging of the
@@ -80,7 +80,7 @@ Names follow the glossary, `research/DN-ubiquitous-language.md` (revised in the 
 | **Workflow** (frames the others) | Workflow definition (versioned data): phases, step definitions of twelve step kinds with their checks, caveats and invalidated-by edges, gates of four kinds. Workflow run (per target project): step runs with their to-dos, check results, corrections, decisions, variants, step records (D26, FR-WF-15) | start step; record check; pass gate; record decision; add, tick to-do; raise, resolve correction; branch, choose variant; checkpoint; set focus; show (a workspace command: a view or an editor, its subject and title) | step started / checked / completed / stale; correction raised / resolved; decision recorded; focus set; shown |
 | **Building** | Building: levels, rooms, elements, surfaces; each element's label (name, kind, id, tags), its 3D object and 2D drawing elements; the lesser primitives (a product's parts and faces, a surface's pieces) addressable under their parent (D31) | declare, revise, retire element or surface; label, tag element | element declared / revised / retired / labelled |
 | **Design** (core: layer planning) | Design: per layer a plan; per surface its zones (area, panel, band, border, …, defined from a selection and labelled); per zone its placement; schemes; shortlist; offers of options for the client, and the client's selections (D22) | define, resize, remove zone; place, clear product; save, apply scheme | zone defined / resized / removed; product placed / cleared; scheme saved / applied |
-| **Catalogue** | Product (per layer): its class, form, build-up and attributes by aspect (appearance, physical, quantities, interaction); material; texture; maker; set; matching facts (colour, suitable use); the product classification (D32) | (queries) filter, search, "goes with", by class, by palette; classify | product added / changed / withdrawn; class added |
+| **Catalogue** | Product (per layer): its class, its base layer (form, build-up, the catalogue's core) and its layers (Material: materials, looks, textures, physical properties; Render: meshes, motion, physics; the trades' subdomains; D51); material; texture; maker; set; matching facts (colour, suitable use); the product classification (D32) | (queries) filter, search, "goes with", by class, by palette; classify | product added / changed / withdrawn; class added |
 | **Quantities** (computational module) | The engine behind every product layer's bills of materials (construction, finishes, lighting, furnishing, plumbing, appliances, D30): quantities per plan; bill of materials per work-contract role; estimates later | (queries) quantities, bill of materials | — (derived from plans) |
 | **World builder** (module) | Scenario: conditions (time, date, weather, light, site), moving parts, experience mode, routes, viewpoints | choose scenario; set time; set weather; animate moving part; choose experience mode | conditions changed; scenario changed |
 | **Session** | Session: participants (users and agents), selection, viewpoint, the shared context of interaction events (D29) | join, leave; select element / surface / zone / group; clear selection; point; clip | participant joined / left; selection changed; pointed, selected, clipped (interaction events) |
@@ -94,7 +94,8 @@ is allowed through their published facts, never by reading their storage.
 subdomain with its own schema of attributes, added to a product's schema when the product has that layer (an
 appliance's operating voltage and power draw for electrical). Subdomain functionality (electrical loads and circuits,
 plumbing flows, a lighting plan) is added later as modules, each reading only its own layer's attributes, without
-changing the product model or the other layers.
+changing the product model or the other layers. Every product has the **base layer** (the catalogue's core), and
+the **Material layer** and the **Render layer** hold what the renderers and the animation need (D51).
 
 ## A3. Context map
 

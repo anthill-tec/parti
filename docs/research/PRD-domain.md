@@ -16,6 +16,7 @@ release. Items marked **DM-n** are decisions for the owner; the text shows the r
 | 2026-11-23 | First draft, for 0.1.0. |
 | 2026-11-24 | **Version 0.4, re-sliced for the roadmap** (PRD-parti D33, owner): 0.1.0 is the building from CAD. §1 rewritten; §2.6 the model and its inventory (DM-12); §2.7 the derived declaration; §2.1a labels from the model; §4.4 0.1.0 ships the first level of every branch; §6 model revisions; §7 and §8 the new message families and logs; §11 widened to the first three phases. The design (§3), the finishes catalogue (§4.1 to §4.3), setting-out and quantities move to 0.2.0, the conditions to 0.4.0; their text stays as the draft for those releases, re-reviewed before each. |
 | 2026-11-24 | From the storyboard review (owner): elements and labels (§2.1a); zones defined by a selection and labelled (§3.2); the product model and the classification (§4.4, DM-10, PRD-parti D32), so 0.1.0's finish records are structured as form, build-up, appearance and quantities; interaction events (§5, §7); the Workflow context's 0.1.0 slice (§11, DM-11); version 0.3. |
+| 2026-11-29 | §4.4: the base layer and the Render layer; aspects retired into layers (PRD-parti D51, owner). |
 | 2026-11-29 | §4.4: fitted and loose; product, version, product variant (PRD-parti D48, D49, owner). |
 | 2026-11-26 | §4.4: animatable products and their motion definitions, kept with the product (PRD-parti D46, owner). |
 | 2026-11-24 | "Setting" renamed "Conditions" (owner). |
@@ -402,7 +403,7 @@ ceramic; one entry for a tile, a paint or an exposed material), **appearance** (
 and stain, effect, metallic and roughness, images, asset references) and **quantities** (the counting unit, pieces per
 box, coverage when known). The fields are those of §4.1 and the table above, grouped; the identity fields (id, kind,
 class, maker or source and licence, name, series, set, maker's code, suitable use and surfaces) stay at the top. The
-physical and interaction aspects come with the world builder.
+Render layer's physics and motion come with the world builder (D51).
 
 ### 4.3 Queries (FR-CAT-2, FR-CAT-3)
 
@@ -414,7 +415,7 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
 
 ### 4.4 The product model and the classification (DM-10; PRD-parti D32; owner, 24 November 2026)
 
-**A product is its form, its build-up and its attributes by aspect.**
+**A product is its base layer (form, build-up and the catalogue's core) and its other layers** (D51, 29 November 2026).
 
 - **Form:** its shape and dimensions.
 - **Build-up:** its materials, coatings and finishes in order from the core outwards (concrete, plaster, paint). The
@@ -428,14 +429,20 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   and its texture.
 - **Texture:** the image maps a renderer uses (colour, normal, roughness) with the real size they cover. A source scan
   is one kind; a finish is a texture plus its stain (DM-8).
-- **Aspects:** sets of attributes each module reads: **appearance** (the renderers), **physical** (Unreal's world
-  physics), **quantities** (the bill of materials), **interaction** (motion, states, what can be picked up or opened).
-  One schema per aspect, shared by every product layer; attributes are **optional, with defaults**, so a static product
-  carries few physical attributes and an object one can pick up carries them all. Most state changes are updates of
-  these attributes.
+- **Layers, not aspects** (owner, 29 November 2026; PRD-parti D51): the **base layer**, on every product, is the
+  catalogue's core: identity, class, form, build-up, versions and product variants with prices, the `animatable` flag,
+  and the quantities every bill of materials counts by. The **Material layer** holds the product's materials as the
+  renderers and the animation read them: each material slot with its material and look (finish rows, textures and the
+  real size they cover) and the physical properties motion and physics need (density, friction, mass). The **Render
+  layer** holds meshes and asset references, motion definitions, physics and collision, and each renderer's realisation
+  hints, reading the Material layer. The trades' layers carry their subdomains' attributes. Each
+  layer's attributes are **optional, with defaults**, so a static product carries little in its Render layer and an
+  object one can pick up carries its physics. Most state changes are updates of these attributes. (The aspects
+  of the first draft of DM-10 are retired into these layers: appearance into Material, interaction and physical into
+  Render, quantities into the base layer.)
 - **Animatable** (owner, 26 November 2026; PRD-parti D46): a product's core attributes carry `animatable`, defaulted by
   its class (appliances, cabinetry and furniture, doors and gates, mechanisms), and a product that is animatable carries
-  its **motion definition**: its motion table (which bodies move, the motion primitive, direction, travel, pivot or hinge
+  its **motion definition**, in its Render layer (D51): its motion table (which bodies move, the motion primitive, direction, travel, pivot or hinge
   line and sense, what rides along, the stops), measured from the CAD once and kept with the product, so every placement
   and every project reuses it. It also carries **interlocks** (a body moves only while another body's motion is within a
   range: `lock: [other body, lowest, highest]`) and **mechanisms** (one input driving linked motions). Applications
@@ -454,7 +461,7 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   0.2.0; 0.1.0's product types (CR-PRT-005) leave room for it.
 - **Organised by room; layer blocks** (owner, 29 November 2026; PRD-parti D50): the catalogue is organised by room type
   (the declaration's room uses), then the classification, then the products, a product filed under each room type it
-  serves by its id, its record kept once. Besides the aspects, each product layer (construction, joinery, plumbing,
+  serves by its id, its record kept once. Beside the base layer, each product layer (construction, joinery, plumbing,
   electrical, finishes, furnishing, lighting, appliances) adds its own attribute block, on the record and, where an
   instance differs, on its placement.
 - **A layer is a subdomain** (owner, 29 November 2026; PRD-parti D50): each layer has its own schema
@@ -469,7 +476,7 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   records the user confirms.
 
 **The product classification** (PRD-parti D32): one versioned tree of **product classes** in Parti's words. A class
-defines the attributes of each aspect, inherited down the tree; it drives the tagging of CAD objects (D31), the asset
+defines the attributes of each layer, inherited down the tree; it drives the tagging of CAD objects (D31), the asset
 browser's tree and filters, the grouping of bills of materials by trade, the agent's context and search. Each class maps
 to an IFC entity type and predefined type (IFC 4.3, ISO 16739-1:2024; `IfcCovering` · `FLOORING`); attributes map to
 IFC property sets by a declared mapping; Uniclass 2015 or OmniClass codes may be carried as references. A new class is a
@@ -571,7 +578,7 @@ rename). All of it sits behind the design-store and building-store ports, so Nai
 | DM-8 | A stained veneer | **Decided (owner, 23 November 2026):** a finish is a source scan plus its stain; the catalogue shows the stained look; one scan can back several finishes |
 | DM-9 | Placements on parts | **Decided (owner, 23 November 2026):** with the world builder; 0.1.0 places finishes on room surfaces only. Widened by PRD-parti D31 (owner, 24 November 2026): a product's parts and faces and a surface's pieces are addressable and take their own finish, with the CAD connection |
 | DM-6 | Face frame origin | **Decided (owner, 23 November 2026):** bottom-left as seen from inside the room; x along the face, y up |
-| DM-10 | Material, texture and the product model | **Decided (owner, 24 November 2026):** a product is its form, build-up and attributes by aspect (appearance, physical, quantities, interaction), optional with defaults; materials carry their own properties, taken by default unless updated separately; textures are the renderers' maps; 0.1.0's finish records are structured this way (§4.2a, §4.4) |
+| DM-10 | Material, texture and the product model | **Decided (owner, 24 November 2026):** a product is its form, build-up and attributes by layer (the base layer and its subdomain layers, Render among them; aspects retired into layers 29 November 2026, PRD-parti D51), optional with defaults; materials carry their own properties, taken by default unless updated separately; textures are the renderers' maps; 0.1.0's finish records are structured this way (§4.2a, §4.4) |
 | DM-12 | The model and its inventory | **Decided (owner, 24 November 2026, with the roadmap, PRD-parti D33):** the CAD model is read live into a model inventory (`parti.model/1`) and read again when its revision moves; its objects are products of their class (stored class, else project rules, else unclassified), with materials taken by default unless updated, and faces as lesser primitives; a Parti id kept in the design survives renames (§2.6) |
 | DM-11 | The workflow in 0.1.0 | **Decided (owner, 24 November 2026):** the Workflow context's slice of §11: a definition shipped with the template and an event-sourced run; the step drives the workspace until the agent does |
 
