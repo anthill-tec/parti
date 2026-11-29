@@ -107,6 +107,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] `effective(teak, { sheen: "gloss" })` gives teak's colour and a gloss sheen; with the override removed, teak's sheen.
 - [ ] A product of an animatable class (`openings.door`, an appliance, furniture) is `animatable` by default and one of `finishes.tile` is not; a product may override its class's default; a `motion` reference on a product that is not animatable is invalid (`not-animatable`).
 - [ ] A paint's look (colour, sheen) is in its `layers.material` block and validates against `parti.layer.material/1`; its quantities are in its base layer; `attributesFor("finishes.paint", "material")` gives the material attributes with their defaults; an empty `layers.render` is valid.
+- [ ] A material slot named in a product's build-up, finish options or versions but absent from its `layers.material` makes the product invalid (`unknown-slot`), naming the slot and where it was named.
 - [ ] A product with a `layers.electrical` block validates it against a registered test schema for the electrical layer (a voltage and a power draw); a block for an unregistered layer is invalid (`unknown-layer`); a product without layers is valid.
 - [ ] A product naming an unknown class is invalid (`unknown-class`); a paint whose class is `finishes.tile` is invalid (`class-mismatch`).
 - [ ] A paint without `sheen` is invalid (`missing-field`); a metal with `metallic` 1.5 is invalid (`invalid-value`); a paint `effect` of one colour is invalid (`invalid-value`).

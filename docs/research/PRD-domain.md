@@ -16,6 +16,7 @@ release. Items marked **DM-n** are decisions for the owner; the text shows the r
 | 2026-11-23 | First draft, for 0.1.0. |
 | 2026-11-24 | **Version 0.4, re-sliced for the roadmap** (PRD-parti D33, owner): 0.1.0 is the building from CAD. §1 rewritten; §2.6 the model and its inventory (DM-12); §2.7 the derived declaration; §2.1a labels from the model; §4.4 0.1.0 ships the first level of every branch; §6 model revisions; §7 and §8 the new message families and logs; §11 widened to the first three phases. The design (§3), the finishes catalogue (§4.1 to §4.3), setting-out and quantities move to 0.2.0, the conditions to 0.4.0; their text stays as the draft for those releases, re-reviewed before each. |
 | 2026-11-24 | From the storyboard review (owner): elements and labels (§2.1a); zones defined by a selection and labelled (§3.2); the product model and the classification (§4.4, DM-10, PRD-parti D32), so 0.1.0's finish records are structured as form, build-up, appearance and quantities; interaction events (§5, §7); the Workflow context's 0.1.0 slice (§11, DM-11); version 0.3. |
+| 2026-11-29 | §2: a room's use becomes a list of uses (an open-plan space serves several room types; PRD-parti D50, owner, from the pilot's evidence #1727). §4.4: material slots named in a record exist once in its Material layer (D51). |
 | 2026-11-29 | §4.4: the base layer and the Render layer; aspects retired into layers (PRD-parti D51, owner). |
 | 2026-11-29 | §4.4: fitted and loose; product, version, product variant (PRD-parti D48, D49, owner). |
 | 2026-11-26 | §4.4: animatable products and their motion definitions, kept with the product (PRD-parti D46, owner). |
@@ -67,8 +68,9 @@ All terms are the glossary's. A term used here and not yet in the glossary is ad
 The building's base for the finishes layer: **rooms**, and the **surfaces** that can take a finish, each with its
 **openings** and its **regions**.
 
-- **Room:** a declared id (for example `FF_bath1`), a name, a level (storey) and its floor level; optionally its **use**
-  (bedroom, bathroom, porch), **aliases** ("master bedroom") and its floor **outline**, which the assistant needs to resolve
+- **Room:** a declared id (for example `FF_bath1`), a name, a level (storey) and its floor level; optionally its **uses**
+  (bedroom, bathroom, porch; a list, since an open-plan space serves several room types at once, such as a hall,
+  kitchen and dining room: owner, 29 November 2026, PRD-parti D50), **aliases** ("master bedroom") and its floor **outline**, which the assistant needs to resolve
   and measure rooms (PRD-parti D24). Cheap to declare now; required later.
 - **Site** (the first entries of the site and geospatial *information layer*, PRD-parti D17): the building's geo-reference (latitude, longitude, elevation) and the angle from plan north (the world
   frame's +Y) to true north; optional in 0.1.0, needed for compass questions, the sun position and map data (PRD-parti D24).
@@ -151,7 +153,7 @@ configuration names. Parti defines the format; the target project fills it; `par
             "true_north_deg": null, "note": "angle from plan +Y to true north, clockwise; to be given by the target project" },
   "rooms": [
     { "id": "FF_bath1", "name": "First-floor bath 1", "level": "FF", "floor_z": 3100,
-      "use": "bathroom", "aliases": ["bath 1", "upstairs bathroom"] }
+      "uses": ["bathroom"], "aliases": ["bath 1", "upstairs bathroom"] }
   ],
   "surfaces": [
     {
@@ -275,7 +277,7 @@ offset (x, y) of the pattern's origin, rotation (0 or 90 degrees) (FR-DES-2).
 - **Laying patterns in 0.1.0 (DM-4, recommended):** stack (grid), offset by a fraction (half, third: brick bonds),
   each at 0 or 90 degrees. Herringbone and diagonal come later.
 - **Validity (DM-2, recommended):** a product whose suitable surfaces exclude the zone's surface kind is **refused**
-  (a wall-only tile on a floor, FR-CAT-6). A product whose **suitable use** is another room use (an outdoor tile in a
+  (a wall-only tile on a floor, FR-CAT-6). A product whose **suitable use** is none of the room's uses (an outdoor tile in a
   bathroom) is **placed with a warning**, since a designer may choose it on purpose.
 - **Setting-out** (owner, 24 November 2026): every tile, veneer or laminate placement has a setting-out, which is data: the **rule** that
   places the grid, the grid **origin** it gives in the face frame, and the **edge cuts** it leaves (left, right, bottom,
@@ -435,7 +437,8 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   renderers and the animation read them: each material slot with its material and look (finish rows, textures and the
   real size they cover) and the physical properties motion and physics need (density, friction, mass). The **Render
   layer** holds meshes and asset references, motion definitions, physics and collision, and each renderer's realisation
-  hints, reading the Material layer. The trades' layers carry their subdomains' attributes. Each
+  hints, reading the Material layer. Every material slot named anywhere in a record (its build-up, its finish options, a version)
+  exists once in its Material layer (the pilot's first check found a slot with no entry, #1727). The trades' layers carry their subdomains' attributes. Each
   layer's attributes are **optional, with defaults**, so a static product carries little in its Render layer and an
   object one can pick up carries its physics. Most state changes are updates of these attributes. (The aspects
   of the first draft of DM-10 are retired into these layers: appearance into Material, interaction and physical into

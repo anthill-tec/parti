@@ -51,7 +51,7 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Skill | One useful step an agent can take: it wraps one or more tools and changes the state of one thing the project holds (a source's calibration, a data table, a feature group in the model, a check result, the declaration) (D43). | — |
 | Building | The architectural model of one building: its geometry, referenced through labelled elements. The base every layer sits on. (Replaces "Model", which had three meanings.) | Building |
 | Room | A declared space of the building (a bathroom, a bedroom), with its id, name, storey and floor level. Rooms are declared before their surfaces. | Building |
-| Room use | What a room is for (bedroom, bathroom, porch, kitchen), with the names people call it by (aliases). | Building |
+| Room use | What a room is for (bedroom, bathroom, porch, kitchen), with the names people call it by (aliases). A room may have several (an open-plan hall, kitchen and dining room) (D50). | Building |
 | Site area | A part of the site outside the rooms: the drive, the garden, the approach. | Building |
 | True north | The geographic north, given as an angle from the drawings' north (plan north); with the site's latitude and longitude it places the building on the map and the sun in the sky. | Building |
 | Element | Any bounded unit Parti identifies and labels, with a name, a kind, an id and tags: a part of the building (level, room, wall, floor, ceiling, opening, stair), a surface, a zone, a region, a product in the model, and their lesser primitives (a product's parts and faces, a surface's pieces), each with an id under its parent. Tied to its 3D object and to its 2D drawing elements; what the pointer points at (D31). | Building |
