@@ -90,6 +90,12 @@ Names follow the glossary, `research/DN-ubiquitous-language.md` (revised in the 
 Design refers to products and to building elements by id; it asks Catalogue and Building whether a placement
 is allowed through their published facts, never by reading their storage.
 
+**Layers as subdomains** (owner, 29 November 2026; PRD D50): each layer (electrical, plumbing, joinery, lighting, …) is a
+subdomain with its own schema of attributes, added to a product's schema when the product has that layer (an
+appliance's operating voltage and power draw for electrical). Subdomain functionality (electrical loads and circuits,
+plumbing flows, a lighting plan) is added later as modules, each reading only its own layer's attributes, without
+changing the product model or the other layers.
+
 ## A3. Context map
 
 How the contexts relate. Design is the core; the others serve it or are derived from it.

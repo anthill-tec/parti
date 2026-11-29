@@ -457,6 +457,11 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   serves by its id, its record kept once. Besides the aspects, each product layer (construction, joinery, plumbing,
   electrical, finishes, furnishing, lighting, appliances) adds its own attribute block, on the record and, where an
   instance differs, on its placement.
+- **A layer is a subdomain** (owner, 29 November 2026; PRD-parti D50): each layer has its own schema
+  (`parti.layer.<subdomain>/1`), the subdomain-specific attributes a product carries when it has that layer: an
+  appliance with the electrical layer has its operating voltage and power draw in watts; a basin with the plumbing
+  layer, its waste and supply. Each subdomain's functionality (electrical loads and circuits, plumbing flows, a
+  lighting plan) is added later as a module reading only its own layer.
 - **Applications only realise it:** a CAD material, a Blender or Unreal shader is its translator's realisation of the
   material, finish and texture, kept linked by id (PRD-parti D29).
 - **Plain words** ("light UV-filtered pane glass", "red stainless-steel water bottle"), from the user, a drawing note or a
