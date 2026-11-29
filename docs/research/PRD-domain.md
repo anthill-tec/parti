@@ -453,7 +453,7 @@ to an IFC entity type and predefined type (IFC 4.3, ISO 16739-1:2024; `IfcCoveri
 IFC property sets by a declared mapping; Uniclass 2015 or OmniClass codes may be carried as references. A new class is a
 change the owner approves. **0.1.0 ships the first level of every branch** (owner, 24 November 2026, PRD-parti D33), so
 the model's objects can be tagged: Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Landscape,
-each with its first-level classes, and the **Finishes** branch (Tile, Wood veneer, Laminate, Paint, Metal, Exposed,
+Props and decoratives (owner, 28 November 2026; PRD-parti D47), each with its first-level classes, and the **Finishes** branch (Tile, Wood veneer, Laminate, Paint, Metal, Exposed,
 Glaze; mapped to `IfcCovering`), each class mapped to its IFC entity type, as data in the schema (CR-PRT-005). Deeper
 levels and the materials beyond those named grow with their layers (0.2.0, 0.5.0).
 

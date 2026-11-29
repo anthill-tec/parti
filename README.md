@@ -32,7 +32,7 @@ interior designers, and the **client viewer**, a self-contained walkthrough view
 builds and hands to the consumer, packaged with that project's options, stills and films.
 
 At its heart is the **asset browser**. Across every class of product (finishes, structure, openings, joinery,
-sanitary ware, lighting, furniture, services, landscape) you find and choose what goes into the building, place it on
+sanitary ware, lighting, furniture, services, landscape, props and decoratives) you find and choose what goes into the building, place it on
 the model's walls, floors and parts, count what to buy by trade, and see it in the walkthrough at any time of day and
 in any weather. Its first layer is the **finish tool**: point at a wall, browse finishes (tiles, wood veneers,
 laminates, paints, metals and more), set them out as a tiler would and apply one. The page and the 3D scene always show
@@ -113,7 +113,7 @@ their order and the target dates are held on the Crucible board.
 | Document | What it holds |
 |---|---|
 | [`docs/Architecture.md`](docs/Architecture.md) | Overview; Part A, the domain-driven logical architecture; Part B, the system architecture |
-| [`docs/research/PRD-parti.md`](docs/research/PRD-parti.md) | The design contract: the owner's decisions (D1–D46, the roadmap among them), requirements, open questions |
+| [`docs/research/PRD-parti.md`](docs/research/PRD-parti.md) | The design contract: the owner's decisions (D1–D47, the roadmap among them), requirements, open questions |
 | [`docs/research/PRD-domain.md`](docs/research/PRD-domain.md) | The domain: building, design and catalogue (reviewed, 0.1.0 slice) |
 | [`docs/research/DN-ubiquitous-language.md`](docs/research/DN-ubiquitous-language.md) | The living glossary: the business language |
 | [`docs/research/DN-test-strategy.md`](docs/research/DN-test-strategy.md) | How Parti is tested |

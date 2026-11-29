@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47; FR-CAT-1
 
 ## Context
 
@@ -42,6 +42,7 @@ analysis re-checks them.
 | **Lighting** | Downlight → `IfcLightFixture` · `DIRECTIONSOURCE`; Pendant, Wall light, Lamp → `IfcLightFixture` · `POINTSOURCE`; Strip light → `IfcLightFixture` · `USERDEFINED` |
 | **Furniture** | Seat → `IfcFurniture` · `CHAIR`; Sofa → `SOFA`; Table → `TABLE`; Desk → `DESK`; Bed → `BED`; Storage → `USERDEFINED` |
 | **Services** | Power outlet → `IfcOutlet` · `POWEROUTLET`; Data outlet → `IfcOutlet` · `DATAOUTLET`; Switch → `IfcSwitchingDevice` · `TOGGLESWITCH`; Dimmer → `IfcSwitchingDevice` · `DIMMERSWITCH`; Air terminal → `IfcAirTerminal` · `NOTDEFINED`; Fan → `IfcFan` · `NOTDEFINED`; Appliance → `IfcElectricAppliance` · `NOTDEFINED` (its predefined type from the product: `FRIDGE_FREEZER`, `DISHWASHER`, …) |
+| **Props and decoratives** (owner, 28 November 2026; D47) | Tableware, Kitchenware, Bottles and jars, Books, Ornaments → `IfcFurniture` · `USERDEFINED` (their names as object type) |
 | **Landscape** | Planting → `IfcGeographicElement` · `VEGETATION`; Terrain → `IfcGeographicElement` · `TERRAIN`; Paving → `IfcSlab` · `PAVING`; Fence → `IfcRailing` · `FENCE` |
 | **Finishes** | Tile, Wood veneer, Laminate, Paint, Metal, Exposed, Glaze → `IfcCovering`, the predefined type **by the surface covered**: floor `FLOORING`, wall `CLADDING`, ceiling `CEILING` |
 
@@ -87,7 +88,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 ## Acceptance criteria
 
 - [ ] `classification.json` validates against `classification.schema.json`; ids are unique; every `parent` exists; the tree has no cycle.
-- [ ] The nine branches exist (Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Landscape, Finishes), and each has the first-level classes the owner approved at the spec review.
+- [ ] The ten branches exist (Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Landscape, Props and decoratives, Finishes), and each has the first-level classes the owner approved at the spec review.
 - [ ] Every class below a branch root names an IFC entity and a predefined type found in the test's list of IFC 4.3 names (names only, taken from the published enumerations); every `USERDEFINED` type carries an `objectType`.
 - [ ] `ifcOf("finishes.tile", { surface: "floor" })` gives `IfcCovering` · `FLOORING`; on a wall `CLADDING`; on a ceiling `CEILING`.
 - [ ] `isA("sanitary-ware.wc", "sanitary-ware")` is true; `isA("sanitary-ware.wc", "furniture")` is false; `ancestors` returns the chain to the root.

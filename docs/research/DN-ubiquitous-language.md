@@ -37,6 +37,7 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Agent role | A kind of agent the project agent calls up for a set of tasks, with its own context, tools and rights: the sheet reader, the CAD builder, the model checker, and so on through the phases. A checker never shares a maker's reasoning (D43). | — |
 | Authoring skill | A skill by which an agent writes code the project needs, within its role, against the library's extension points, tested and reviewed by a checker before use (D44). | — |
 | Project tool | Code written for one project by an authoring skill, checked and registered in the project, so later steps call it instead of writing it again (D44). | — |
+| Props and decoratives | Small things that make a scene look lived in (bottles and jars, tableware, books, ornaments): a branch of the product classification, placed in the renderer as an asset pack with variants, never linked into the CAD model (D47). | Catalogue |
 | Product catalogue | The products a project uses, each with its type, maker, model, sources, assumptions and every place it is used, so the bills of materials count from placements (D45). | Catalogue |
 | Size source | Where a size in the data tables came from: read from a sheet, taken from a rule, or an assumption for the owner to ratify (D42). | Workflow |
 | Skill | One useful step an agent can take: it wraps one or more tools and changes the state of one thing the project holds (a source's calibration, a data table, a feature group in the model, a check result, the declaration) (D43). | — |
@@ -131,7 +132,7 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Clip | An area taken with the rectangle clip, or any selection, sent into the guided chat with the elements it holds, for a question or an action by the agent (D22). | Session |
 | Settings | The menu where a project is configured: the project, units and display, world defaults, design defaults, backend connections, the agent and skills, layout, telemetry (D22). | — |
 | Guided chat | The Project Environment's conversation with the project agent: it follows the embedded workflow and guides the design workflow, puts each decision as options with pictures, in the user's own terms (D22). | — |
-| Asset browser | Parti's central feature (D40): where every kind of product is found and chosen, across the whole product classification (finishes first; then structure, openings, joinery, sanitary ware, lighting, furniture, services, landscape, appliances and library assets), each choice made for a target. A tree of the product classes scoped to the agent's context, a filter bar with a palette over the results, a detail and the shortlist; it can be detached to its own window (D22). | Catalogue |
+| Asset browser | Parti's central feature (D40): where every kind of product is found and chosen, across the whole product classification (finishes first; then structure, openings, joinery, sanitary ware, lighting, furniture, services, landscape, props and decoratives, appliances and library assets), each choice made for a target. A tree of the product classes scoped to the agent's context, a filter bar with a palette over the results, a detail and the shortlist; it can be detached to its own window (D22). | Catalogue |
 | Palette | A few colours picked by the user, taken from a scheme or proposed by the agent, on which every kind of asset in the asset browser can be filtered (D22). | Catalogue |
 | Consumer | A person who consumes a project's deliverables, above all the walkthrough with or without VR: a home buyer, a business buyer, or the client who commissioned the project (D28). | — |
 | Client viewer | Parti for the consumer: a self-contained walkthrough viewer, on a monitor or in VR, with the offered options, on Windows or Linux. | — |
@@ -221,3 +222,4 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | 2026-11-25 | Added Agent role, Skill; Project agent is the orchestrator (D43). Added Human-use check, Check figure, Widening survey (D42). |
 | 2026-11-26 | Added Authoring skill, Project tool (D44), Product catalogue (D45), Size source (D42). |
 | 2026-11-26 | Added Animatable, Motion definition; Motion table kept with the product (D46). |
+| 2026-11-28 | Added Props and decoratives; the classification's tenth branch (D47). |
