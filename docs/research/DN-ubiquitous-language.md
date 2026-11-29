@@ -10,8 +10,10 @@
 
 The business language of Parti: the words used to discuss the project with the people it serves, namely
 architects, designers and the project's beneficiaries (its users), and the words the domain model is named
-with. It holds no software terms: the system-design words (page, gateway, adapter, port, event, aggregate, …)
-are listed in `Architecture.md` B8 and are never needed to discuss the product.
+with. It also holds the words of Parti's growth (domain, base model, subdomain, layer, engine; `Architecture.md`
+A8), which are used with the people Parti serves as much as in its design (owner, 29 November 2026). It holds no other
+software terms: the system-design words (page, gateway, adapter, port, event, aggregate, …) are listed in
+`Architecture.md` B8 and are never needed to discuss the product.
 
 ## Rules
 
@@ -77,6 +79,11 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Declaration | The file in which a target project declares its rooms, surfaces, openings and regions, in the format Parti defines; reading it again gives a building revision. | Building |
 | Zone | A part of a surface, described by numbers in its face frame. Kinds: field (the whole surface), band (a height range on a wall), panel (a rectangle on a wall), area (a rectangle on a floor), border (an edge inset on a floor). Zones lie in tiers; the upper shows. | Design |
 | Tier | The stacking order of zones on a surface: the field below, bands and borders above, panels and areas on top. Not to be confused with a layer. | Design |
+| Domain | Parti's one model of a building project: its contexts (Building, Design, Catalogue, Workflow, Session, …) and their rules, the single source of truth every engine and agent works from (A8). | — |
+| Base model | What every project has and every subdomain builds on: the building (its elements and placements) and, for each product, its base layer (A8, D17, D51). | — |
+| Subdomain | A specialised field within the domain, with its own vocabulary, rules and schema of attributes (its layer): Material, Render, electrical, plumbing, joinery, lighting; added as Parti evolves, as an addition, never a change to the base model (A8, D50). | — |
+| Engine | The logic that serves one part of the domain or one subdomain, reading only the layers it declares: the catalogue engine, Quantities, the World builder, later electrical planning and design (A8, D53). | — |
+| Catalogue engine | The engine of the Catalogue: it searches (by facts and by meaning), resolves products through the attribute graph for the layers a caller declares, and acquires, mines and stores what the catalogue holds, for the other engines and the agents (D53, D54). | Catalogue |
 | Layer | One kind of information on the building, and a subdomain of Parti's domain with its own schema of attributes (D50). A *product layer* places products from a catalogue (finishes, furniture and cabinetry, electrical, plumbing), yields quantities, and adds its subdomain's attributes to the products that have it (electrical: operating voltage, power draw in watts); an *information layer* describes the building's context and places no products (the site and geospatial layer). | Design |
 | Design | The user's layer planning for the building: one plan per layer, with its schemes and shortlist. What the user is making. (Not the architect's design of the building, which is "the building".) The business word; in code, each layer's plan is a `LayerPlan`. | Design |
 | Plan | The placements of one layer within a design (the finishes plan, the furniture plan). In code: `LayerPlan`. | Design |
@@ -243,3 +250,4 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | 2026-11-29 | Added Attribute graph (D52). |
 | 2026-11-29 | Added Maintenance agent (D55). |
 | 2026-11-29 | Added Shared catalogue, Maker integration (D56). |
+| 2026-11-29 | Added Domain, Base model, Subdomain, Engine, Catalogue engine: the architecture's growth terms are part of the ubiquitous language (owner). |

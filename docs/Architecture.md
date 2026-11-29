@@ -1,7 +1,7 @@
 # Parti — Architecture
 
 **Date:** 2026-11-22
-**Status:** Reviewed by the owner on 22 November 2026: every section agreed, and the review's decisions applied (D16 to D19 in `research/PRD-parti.md` §3). Restructured 24 November 2026 into the logical (Part A) and system (Part B) architecture, and updated for D26 (the workflow's shape), D27 (the `parti` library), D28 (the ecosystem), D29 (the message bus) and D30 (project types and templates); updated from the storyboard review for D22's interaction model, D29's event stream, D31 (products classified in the model) and D32 (the product classification). The architecture and features for 1.0.0 are covered (owner, 24 November 2026). Updated 26 November 2026 for the roadmap's re-plan (D33: four Tracks, 1.0.0 by 31 March 2027), the three uses of Nai's DSL (D41), the AXI standard for `parti-axi` and Parti's scripts (D16), the complete scripts and adoption (D27, FR-AXI-2), the human-use checks (D42), agent roles and skills (D43), authoring skills and project tools (D44), products as linked part files (D45), animatable products with their motion definitions (D46), props and decoratives (D47), fitted against loose (D48), and product placement with versions and product variants (D49). Structure is settled where a decision number (D…) is cited; the rest is proposed.
+**Status:** Reviewed by the owner on 22 November 2026: every section agreed, and the review's decisions applied (D16 to D19 in `research/PRD-parti.md` §3). Restructured 24 November 2026 into the logical (Part A) and system (Part B) architecture, and updated for D26 (the workflow's shape), D27 (the `parti` library), D28 (the ecosystem), D29 (the message bus) and D30 (project types and templates); updated from the storyboard review for D22's interaction model, D29's event stream, D31 (products classified in the model) and D32 (the product classification). The architecture and features for 1.0.0 are covered (owner, 24 November 2026). Updated 26 to 29 November 2026 for the roadmap's re-plan (D33: four Tracks, 1.0.0 by 31 March 2027), the three uses of Nai's DSL (D41), the AXI standard for `parti-axi` and Parti's scripts (D16), the complete scripts and adoption (D27, FR-AXI-2), the human-use checks (D42), agent roles and skills (D43), authoring skills and project tools (D44), products as linked part files (D45), animatable products with their motion definitions (D46), props and decoratives (D47), fitted against loose (D48), product placement with versions and product variants (D49), and the domain, its subdomains, layers and engines (A8; D50 to D56). Structure is settled where a decision number (D…) is cited; the rest is proposed.
 **Author:** antonyj (owner)
 **Co-author:** JohnnyHouse session agent (first consumer of Parti)
 
@@ -162,6 +162,33 @@ translates it, through Blueprint templates per motion primitive, and later pre-b
 A project is residential or commercial, each with sub-types; its type's template is data that sets the layers present
 (and so the bills of materials), the workflow's phases and steps, catalogues, default rules and gates, chosen at
 scaffolding and adaptable after (D30).
+
+## A8. Domain, subdomains, layers and engines (how Parti grows)
+
+These words belong to Parti's ubiquitous language (`research/DN-ubiquitous-language.md`; owner, 29 November 2026): they
+are used with architects, designers and the team alike, not only in the system's design. They are how Parti stays one model while it grows from the building from CAD (0.1.0) to electrical
+planning, plumbing layout and whatever comes after (owner, 24 to 29 November 2026; PRD D17, D30, D50 to D56).
+
+| Term | What it is | Example | Decided |
+|---|---|---|---|
+| **Domain** | Parti's one model of a building project: the bounded contexts of A2 and the rules of A4, its single source of truth. | Building, Design, Catalogue, Workflow, Session | D8, R1 |
+| **Base model** | What every project has and every subdomain builds on: the building (its elements and placements) and, for each product, its **base layer** (identity, class, form, build-up, versions and product variants, prices, quantities). | a room, a wall, a product's class and form | D17, D51 |
+| **Subdomain** | A specialised field within the domain, with its own vocabulary, rules and schema; added as Parti evolves. | Material, Render, electrical, plumbing, joinery, lighting | D50 |
+| **Layer** | A subdomain's set of attributes, in its own schema (`parti.layer.<subdomain>/1`), added to the base model where it applies: on a product, on a placement where the instance differs, on a building element where the subdomain plans. A layer block is one such instance. | an appliance's electrical layer: operating voltage, power draw | D50, D51 |
+| **Engine** | The logic that serves one part of the domain or one subdomain, reading only the layers it declares. The **catalogue engine** serves the others: it searches, resolves through the attribute graph, acquires, mines and stores. | the catalogue engine; Quantities; the World builder; later electrical planning | D53, D54 |
+
+**How they compose.** The base model never changes to make room for a subdomain. A new subdomain arrives as an
+addition: its schema registered (its own subdomain of Parti's namespace in Nai's registry), its layer blocks added where
+they apply, and its engine added as a client of the catalogue engine, declaring the layers it reads. So electrical
+planning and design reads base and electrical; the World builder reads base, Material and Render; Quantities reads base
+and the trades it counts. Attributes resolve through one graph, deepest wins (class, product, project, version, product
+variant, placement; D52, D56), whichever engine asks. Agents work the same way: a role agent calls the engines with the
+layers its role needs (D43, D53), and maintenance agents keep the sources and pipelines behind the catalogue engine
+current (D55).
+
+**Why it is architecture, not data modelling.** Each future capability then costs one schema, one engine and its
+agents' skills, tested on its own, while the base model, the catalogue and the other subdomains stay untouched; the
+releases after 1.0.0 add subdomains rather than rework the model.
 
 ## Part B — System architecture
 
@@ -447,7 +474,6 @@ architects, designers or users.
 | Gateway | The local Bun process the page, the scene adapter, `parti-axi` and agents connect to. |
 | Scene adapter | Whatever connects a 3D scene to the gateway: the mock scene, or the Unreal plugin. |
 | Agent API | The gateway's local interface through which an agent takes part in a session (D16). |
-| Catalogue engine | The Catalogue context's logic: search and resolution of products, called by the other engines (Quantities, the World builder, the renderers, Design, the agents), each declaring the layers it needs (D53). |
 | Brief, report | What the orchestrator gives a role agent at a step (the step, its goal, what it may read by reference, the checklist), and what the role returns (what it changed as commands, its findings, what needs the user), the only part of its work the orchestrator keeps (D43). |
 | Extension point | A place in the `parti` library a project's own code may extend (a check, a feature group's generator, a sheet reader); the only places an authoring skill writes to (D44). |
 | AXI | Agent eXperience Interface (<https://axi.md/>): the standard Parti's command-line tools follow for agents (TOON output, next steps, structured errors, no prompts; D16). |
