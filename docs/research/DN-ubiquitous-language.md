@@ -35,6 +35,7 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Project template | The configuration a project type brings at scaffolding: its workflow's phases and steps, its layers, catalogues, default rules and gates; adaptable afterwards (D30). | — |
 | Project agent | The agent working in one target project with Parti's framework: it turns the architect's or designer's intent into data, rules and tool calls, and writes the project's own logic (D28). It is the **orchestrator** the user talks to in the guided chat: it follows the workflow and calls up the role agents at their steps (D43). | — |
 | Agent role | A kind of agent the project agent calls up for a set of tasks, with its own context, tools and rights: the sheet reader, the CAD builder, the model checker, and so on through the phases. A checker never shares a maker's reasoning (D43). | — |
+| Maintenance agent | An agent role that works in the background, on the server beside Nai, keeping a project's data pipelines and sources current: it watches the scheduled pipelines and, when a real-world source changes, updates the pipeline or the connector's configuration and tests it (D55). | — |
 | Authoring skill | A skill by which an agent writes code the project needs, within its role, against the library's extension points, tested and reviewed by a checker before use (D44). | — |
 | Project tool | Code written for one project by an authoring skill, checked and registered in the project, so later steps call it instead of writing it again (D44). | — |
 | Fitted, loose | Said of a product: fitted into the building (cabinetry and joinery, sanitary ware, doors, windows, built-ins), so modelled or linked in the CAD model; or loose (furniture, free-standing appliances, props and decoratives), so loaded from an asset pack and placed in the renderer (D48). | Catalogue |
@@ -238,3 +239,4 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | 2026-11-29 | Added Layer block; the catalogue organised by room type (D50). |
 | 2026-11-29 | Added Base layer, Material layer, Render layer; Aspect retired, its sets moved into layers (D51). |
 | 2026-11-29 | Added Attribute graph (D52). |
+| 2026-11-29 | Added Maintenance agent (D55). |

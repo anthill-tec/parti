@@ -96,6 +96,7 @@ Drafted 24 November 2026 and **sent to Nai's Mainline over Sandesh as soon as Na
 | 4 Jan 2027 | 0.2.0 (CR-PRT-074, Parti's SolidCraft plugin and its endpoint) | 10 (SolidCraft's endpoint configured) |
 | 25 Jan 2027 | 0.3.0 (CR-PRT-044, Blender through Nai) | 10 (Blender's endpoint configured) |
 | 5 Feb 2027 | 0.4.0 (CR-PRT-049, the Unreal plugin) | 10 (Unreal's endpoint configured), 11 |
+| 19 Feb 2027 | 0.5.0 (CR-PRT-087, maintenance agents) | 20 (scheduling, monitoring, agents beside Nai) |
 | 19 Feb 2027 | 0.5.0 (CR-PRT-058; CR-PRT-075, project pipelines; CR-PRT-078, intake for the other layers) | 8 (the IFC translator), 17 (more sources) |
 | 8 Mar 2027 | 0.6.0 (CR-PRT-064, telemetry) | 7 (D9's layer roles: telemetry and its distillation) |
 
@@ -183,6 +184,12 @@ The items:
     TypeScript domain engines and Python agents. Can Nai host such an engine whole: its rules (the attribute graph's
     resolution, D52) in the DSL or in a Rust provider, its API served to Parti's processes, its storage in EntityStore
     or Nai's own; what it would cost; and how Parti tests it against CR-PRT-005's TypeScript contract.
+
+20. **Maintenance agents beside Nai** (owner, 29 November 2026; PRD-parti D55): scheduled pipelines (acquisition,
+    normalising, embeddings) and how their runs, failures and output shape are observed (events or REST); how an agent
+    running on the server beside Nai changes a project's pipeline or a connector instance's configuration and schema
+    mapping, tests it with `nai test` and deploys it, with a record of the change; whether Nai hosts agent processes or
+    they run as their own service beside it. Needed for 0.5.0 (CR-PRT-087).
 
 Parti asks for: a CReq id and a date for each item; Nai's release schedule; and a notice when each lands in an
 installable Nai release. Nai's Mainline needs a cross-project grant to reply over Sandesh (an owner action).

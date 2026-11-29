@@ -239,6 +239,7 @@ runs call it instead of writing it again; a generic part is offered back to Part
 | World | world builder (Unreal) | world checker | 0.4.0 |
 | Deliver | packager | the scene and world checkers | 0.6.0 |
 | Every phase | — | auditor (the audit loop) | 0.6.0 |
+| In the background, on the server beside Nai | catalogue maintainer, bus engineer (repair pipelines and connector configurations when a source changes, D55) | `nai test`; the project's owner for a change to what the catalogue holds | 0.5.0 |
 
 The harness compiles the workflow definition (A6) into its LangGraph graph; the graph's state is a projection of the
 workflow run, and LangGraph's own checkpointer holds the agent's state only, never the project's. Ports (R2) are
