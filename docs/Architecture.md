@@ -133,6 +133,7 @@ How the contexts relate. Design is the core; the others serve it or are derived 
 | R4 | Contexts know one another by identifier and published events only. | NFR-3 |
 | R5 | One **published language**: one versioned message schema (commands, events, queries, snapshots) is the only contract between the domain and everything outside it. | NFR-6 |
 | R6 | Commands are safe to repeat; every change is an event with an id and a per-aggregate sequence number; state is rebuilt from events; a stale change is refused. | NFR-2 |
+| R7 | **Subdomain boundaries are anti-corruption boundaries** (owner, 29 November 2026). Each subdomain keeps its own vocabulary, rules and schema in its layer; an engine reads only the layers it declares, and no subdomain's terms or rules leak into the base model or another subdomain. A term means one thing within its subdomain, and where two subdomains need the same word, each keeps its own meaning behind its layer and the glossary names them apart (as *variant* and *product variant*). What one subdomain needs from another crosses as resolved values through the catalogue engine, never as a shared field. | D50, D53, A8 |
 
 ## A5. Versioning and the forward chain
 
@@ -189,6 +190,13 @@ current (D55).
 **Why it is architecture, not data modelling.** Each future capability then costs one schema, one engine and its
 agents' skills, tested on its own, while the base model, the catalogue and the other subdomains stay untouched; the
 releases after 1.0.0 add subdomains rather than rework the model.
+
+**It is also Parti's anti-corruption mechanism** (owner, 29 November 2026; R7). The same boundaries that let Parti grow
+keep its design from leaking and its words from blurring: a subdomain's terms, rules and attributes stay in its layer,
+an engine sees only the layers it declares, and one subdomain reaches another only through resolved values from the
+catalogue engine. So the electrical module cannot reshape a product's base, the World builder cannot redefine a
+material, and a word such as *load* or *run* keeps one meaning in each subdomain, with the glossary naming any two
+apart. Outside systems are kept out the same way by their translators (R3).
 
 ## Part B — System architecture
 
