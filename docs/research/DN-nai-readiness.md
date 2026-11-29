@@ -91,6 +91,7 @@ Drafted 24 November 2026 and **sent to Nai's Mainline over Sandesh as soon as Na
 | 21 Dec 2026 | 0.1.0 (CR-PRT-031, Nai integration; CR-PRT-012 gateway; CR-PRT-029 harness; CR-PRT-013 `parti-axi init`) | 1 (the generic WebSocket source and sink), 3 (latency), 9 (interaction events), 13 (pipelines from Parti's repository), 14 (the Parti template) |
 | 6 Jan 2027 | 0.2.0 (CR-PRT-038, EntityStore for the design and the catalogue) | 5 (R1, R2), 6 (Q13), 7 (queries outside a pipeline, the event store for D19) |
 | 6 Jan 2027 | 0.2.0 (CR-PRT-076, derived views; CR-PRT-077, intake of finishes) | 16 (derived views), 17 (intake from outside sources) |
+| 6 Jan 2027 | 0.2.0 (CR-PRT-086, the catalogue's semantic search) | 18 (the embeddings pipeline) |
 | 4 Jan 2027 | 0.2.0 (CR-PRT-074, Parti's SolidCraft plugin and its endpoint) | 10 (SolidCraft's endpoint configured) |
 | 25 Jan 2027 | 0.3.0 (CR-PRT-044, Blender through Nai) | 10 (Blender's endpoint configured) |
 | 5 Feb 2027 | 0.4.0 (CR-PRT-049, the Unreal plugin) | 10 (Unreal's endpoint configured), 11 |
@@ -167,6 +168,12 @@ The items:
     started on request by the harness's intake agents (request and reply) as well as on a schedule; the normalising
     pipelines are Parti's; each source's rate limits and terms recorded with what it brings. First for the finishes
     (0.2.0), then the other product layers (0.5.0).
+
+18. **The embeddings pipeline** (owner, 29 November 2026; PRD-parti D53): a pipeline that embeds Parti's product records
+    as they change (their text, class and layers' text; later their images) and keeps the vectors; a nearest-neighbour
+    query from outside a pipeline (the catalogue engine and the agents call it), combined with the record's id so Parti
+    filters and resolves the hits itself; which embedding models Nai runs or reaches, where the vectors live (Nai, or
+    EntityStore), and how they are rebuilt when the model changes. Needed for 0.2.0's catalogue (CR-PRT-086).
 
 Parti asks for: a CReq id and a date for each item; Nai's release schedule; and a notice when each lands in an
 installable Nai release. Nai's Mainline needs a cross-project grant to reply over Sandesh (an owner action).

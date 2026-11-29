@@ -455,7 +455,8 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
 - **The catalogue engine** (owner, 29 November 2026; PRD-parti D53): the Catalogue's search and resolution are one
   engine its client engines call (Quantities, the World builder, the renderers, Design and the asset browser, the agents),
   each declaring the layers it is interested in; the engine searches and resolves only those layers and returns each
-  value with its source. The trades' layers carry their subdomains' attributes. Each
+  value with its source. It searches by meaning too, through an embeddings pipeline in Nai, and agents call it
+  directly as a tool, especially for semantic search (D53). The trades' layers carry their subdomains' attributes. Each
   layer's attributes are **optional, with defaults**, so a static product carries little in its Render layer and an
   object one can pick up carries its physics. Most state changes are updates of these attributes. (The aspects
   of the first draft of DM-10 are retired into these layers: appearance into Material, interaction and physical into

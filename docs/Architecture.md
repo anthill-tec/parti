@@ -97,7 +97,9 @@ plumbing flows, a lighting plan) is added later as modules, each reading only it
 changing the product model or the other layers. Every product has the **base layer** (the catalogue's core), and
 the **Material layer** and the **Render layer** hold what the renderers and the animation need (D51). The **catalogue engine** (D53) searches and resolves
 products for the engines that call it (Quantities, the World builder, the renderers, Design, the agents), each declaring
-the layers it is interested in, so no engine reads a layer it does not own. Attributes
+the layers it is interested in, so no engine reads a layer it does not own. It also searches by meaning, through an
+**embeddings pipeline in Nai** that embeds each record as it changes, and agents query it directly as a tool through the
+agent API and `parti-axi catalogue search|resolve` (D53). Attributes
 resolve through a graph, like a scene graph: classes, product, version, product variant, placement, the deepest
 definition winning (D52): one geometry and one physical set, many finishes.
 
