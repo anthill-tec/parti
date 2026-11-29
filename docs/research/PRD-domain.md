@@ -16,6 +16,7 @@ release. Items marked **DM-n** are decisions for the owner; the text shows the r
 | 2026-11-23 | First draft, for 0.1.0. |
 | 2026-11-24 | **Version 0.4, re-sliced for the roadmap** (PRD-parti D33, owner): 0.1.0 is the building from CAD. §1 rewritten; §2.6 the model and its inventory (DM-12); §2.7 the derived declaration; §2.1a labels from the model; §4.4 0.1.0 ships the first level of every branch; §6 model revisions; §7 and §8 the new message families and logs; §11 widened to the first three phases. The design (§3), the finishes catalogue (§4.1 to §4.3), setting-out and quantities move to 0.2.0, the conditions to 0.4.0; their text stays as the draft for those releases, re-reviewed before each. |
 | 2026-11-24 | From the storyboard review (owner): elements and labels (§2.1a); zones defined by a selection and labelled (§3.2); the product model and the classification (§4.4, DM-10, PRD-parti D32), so 0.1.0's finish records are structured as form, build-up, appearance and quantities; interaction events (§5, §7); the Workflow context's 0.1.0 slice (§11, DM-11); version 0.3. |
+| 2026-11-29 | §4.4: finish options in the base layer, pointing to looks in the Material layer by name (Mainline's reading of D49 and D51, confirmed to the pilot, #1729). |
 | 2026-11-29 | §4.4: attributes resolve through a graph, deepest wins (PRD-parti D52, owner). |
 | 2026-11-29 | §2: a room's use becomes a list of uses (an open-plan space serves several room types; PRD-parti D50, owner, from the pilot's evidence #1727). §4.4: material slots named in a record exist once in its Material layer (D51). |
 | 2026-11-29 | §4.4: the base layer and the Render layer; aspects retired into layers (PRD-parti D51, owner). |
@@ -439,7 +440,10 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   real size they cover) and the physical properties motion and physics need (density, friction, mass). The **Render
   layer** holds meshes and asset references, motion definitions, physics and collision, and each renderer's realisation
   hints, reading the Material layer. Every material slot named anywhere in a record (its build-up, its finish options, a version)
-  exists once in its Material layer (the pilot's first check found a slot with no entry, #1727).
+  exists once in its Material layer (the pilot's first check found a slot with no entry, #1727). **Finish options stay in the
+  base layer**, beside the product variants that name them, since they are what is sold (the maker's name for the
+  choice, its option tile, the models it is sold on); each points to a **look** in the Material layer by name, where
+  the finish rows and textures live. So the base says what may be chosen, and the Material layer says how it looks.
 - **Resolution, deepest wins** (owner, 29 November 2026; PRD-parti D52): attributes resolve through a graph, like a
   scene graph: the product classes (each inheriting from its ancestors), then the product, its version, its product
   variant, and the placement, a deeper definition overriding a shallower one attribute by attribute. A piece of furniture
