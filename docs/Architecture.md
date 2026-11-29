@@ -99,7 +99,10 @@ the **Material layer** and the **Render layer** hold what the renderers and the 
 products for the engines that call it (Quantities, the World builder, the renderers, Design, the agents), each declaring
 the layers it is interested in, so no engine reads a layer it does not own. It also searches by meaning, through an
 **embeddings pipeline in Nai** that embeds each record as it changes, and agents query it directly as a tool through the
-agent API and `parti-axi catalogue search|resolve` (D53). Attributes
+agent API and `parti-axi catalogue search` and `resolve` (D53). It is the
+layer over Parti's data **acquisition** (web search, scraping, makers' feeds, the intake agents), **mining** (pipelines,
+embeddings) and **storage** (records, vectors, pictures), with a rich API for the domain engines and the agents; it may
+be built entirely in Nai's ecosystem, decided at the review after 0.1.0 (D54). Attributes
 resolve through a graph, like a scene graph: classes, product, version, product variant, placement, the deepest
 definition winning (D52): one geometry and one physical set, many finishes.
 

@@ -92,6 +92,7 @@ Drafted 24 November 2026 and **sent to Nai's Mainline over Sandesh as soon as Na
 | 6 Jan 2027 | 0.2.0 (CR-PRT-038, EntityStore for the design and the catalogue) | 5 (R1, R2), 6 (Q13), 7 (queries outside a pipeline, the event store for D19) |
 | 6 Jan 2027 | 0.2.0 (CR-PRT-076, derived views; CR-PRT-077, intake of finishes) | 16 (derived views), 17 (intake from outside sources) |
 | 6 Jan 2027 | 0.2.0 (CR-PRT-086, the catalogue's semantic search) | 18 (the embeddings pipeline) |
+| 5 Jan 2027 | the review after 0.1.0 (where the catalogue engine is built, PRD-parti D54) | 19 (the catalogue engine in Nai) |
 | 4 Jan 2027 | 0.2.0 (CR-PRT-074, Parti's SolidCraft plugin and its endpoint) | 10 (SolidCraft's endpoint configured) |
 | 25 Jan 2027 | 0.3.0 (CR-PRT-044, Blender through Nai) | 10 (Blender's endpoint configured) |
 | 5 Feb 2027 | 0.4.0 (CR-PRT-049, the Unreal plugin) | 10 (Unreal's endpoint configured), 11 |
@@ -174,6 +175,14 @@ The items:
     query from outside a pipeline (the catalogue engine and the agents call it), combined with the record's id so Parti
     filters and resolves the hits itself; which embedding models Nai runs or reaches, where the vectors live (Nai, or
     EntityStore), and how they are rebuilt when the model changes. Needed for 0.2.0's catalogue (CR-PRT-086).
+
+19. **The catalogue engine in Nai's ecosystem?** (owner, 29 November 2026; PRD-parti D54, to be decided at the review after
+    0.1.0): the catalogue engine is the layer over acquisition (web search, scraping, makers' feeds through connectors),
+    mining (normalising pipelines, embeddings) and storage (records with layers, vectors, pictures), with a rich API
+    (search by facts and meaning, resolve by layers through an attribute graph, acquire, follow changes) for Parti's
+    TypeScript domain engines and Python agents. Can Nai host such an engine whole: its rules (the attribute graph's
+    resolution, D52) in the DSL or in a Rust provider, its API served to Parti's processes, its storage in EntityStore
+    or Nai's own; what it would cost; and how Parti tests it against CR-PRT-005's TypeScript contract.
 
 Parti asks for: a CReq id and a date for each item; Nai's release schedule; and a notice when each lands in an
 installable Nai release. Nai's Mainline needs a cross-project grant to reply over Sandesh (an owner action).

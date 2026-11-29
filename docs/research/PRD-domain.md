@@ -459,7 +459,9 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   engine its client engines call (Quantities, the World builder, the renderers, Design and the asset browser, the agents),
   each declaring the layers it is interested in; the engine searches and resolves only those layers and returns each
   value with its source. It searches by meaning too, through an embeddings pipeline in Nai, and agents call it
-  directly as a tool, especially for semantic search (D53). The trades' layers carry their subdomains' attributes. Each
+  directly as a tool, especially for semantic search (D53). It is the layer over acquisition (web search, scraping,
+  feeds, intake), mining (pipelines, embeddings) and storage, and may be built in Nai's ecosystem (D54, decided at the
+  review after 0.1.0; CR-PRT-005's types and `resolve` are its contract either way). The trades' layers carry their subdomains' attributes. Each
   layer's attributes are **optional, with defaults**, so a static product carries little in its Render layer and an
   object one can pick up carries its physics. Most state changes are updates of these attributes. (The aspects
   of the first draft of DM-10 are retired into these layers: appearance into Material, interaction and physical into
