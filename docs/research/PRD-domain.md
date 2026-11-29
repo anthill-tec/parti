@@ -452,6 +452,11 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   Every product record follows one schema (the house's own designs included; what is particular goes under `notes`); a
   finish option names the models it is sold on; a version may be sold but not modelled. The Catalogue holds it from
   0.2.0; 0.1.0's product types (CR-PRT-005) leave room for it.
+- **Organised by room; layer blocks** (owner, 29 November 2026; PRD-parti D50): the catalogue is organised by room type
+  (the declaration's room uses), then the classification, then the products, a product filed under each room type it
+  serves by its id, its record kept once. Besides the aspects, each product layer (construction, joinery, plumbing,
+  electrical, finishes, furnishing, lighting, appliances) adds its own attribute block, on the record and, where an
+  instance differs, on its placement.
 - **Applications only realise it:** a CAD material, a Blender or Unreal shader is its translator's realisation of the
   material, finish and texture, kept linked by id (PRD-parti D29).
 - **Plain words** ("light UV-filtered pane glass", "red stainless-steel water bottle"), from the user, a drawing note or a

@@ -45,6 +45,7 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | Asset class | Which products may be swapped for each other at an anchor (a queen bed on its head wall) (D49). | Catalogue |
 | Anchor | The place in a room a product of an asset class stands at, so one may be swapped for another there (D49). | Design |
 | Props and decoratives | Small things that make a scene look lived in (bottles and jars, tableware, books, ornaments): a branch of the product classification, placed in the renderer as an asset pack with variants, never linked into the CAD model (D47). | Catalogue |
+| Layer block | The attributes one product layer (a trade: plumbing, electrical, joinery, …) adds to a product's record, and to a placement where the instance differs; beside the aspects, which say which module reads an attribute (D50). | Catalogue |
 | Product catalogue | The products a project uses, each with its type, maker, model, sources, assumptions and every place it is used, so the bills of materials count from placements (D45). | Catalogue |
 | Size source | Where a size in the data tables came from: read from a sheet, taken from a rule, or an assumption for the owner to ratify (D42). | Workflow |
 | Skill | One useful step an agent can take: it wraps one or more tools and changes the state of one thing the project holds (a source's calibration, a data table, a feature group in the model, a check result, the declaration) (D43). | — |
@@ -231,3 +232,4 @@ are listed in `Architecture.md` B8 and are never needed to discuss the product.
 | 2026-11-26 | Added Animatable, Motion definition; Motion table kept with the product (D46). |
 | 2026-11-28 | Added Props and decoratives; the classification's tenth branch (D47). |
 | 2026-11-29 | Added Fitted and loose, Asset pack (D48); Version, Product variant (*proposed*, kept apart from Variant), Finish option, Asset class, Anchor (D49). |
+| 2026-11-29 | Added Layer block; the catalogue organised by room type (D50). |

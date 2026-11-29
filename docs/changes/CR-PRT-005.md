@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50; FR-CAT-1
 
 ## Context
 
@@ -46,7 +46,8 @@ analysis re-checks them.
 | **Landscape** | Planting → `IfcGeographicElement` · `VEGETATION`; Terrain → `IfcGeographicElement` · `TERRAIN`; Paving → `IfcSlab` · `PAVING`; Fence → `IfcRailing` · `FENCE` |
 | **Finishes** | Tile, Wood veneer, Laminate, Paint, Metal, Exposed, Glaze → `IfcCovering`, the predefined type **by the surface covered**: floor `FLOORING`, wall `CLADDING`, ceiling `CEILING` |
 
-The branch roots carry no IFC mapping of their own. An object the project's rules cannot place is **unclassified**
+Each class may carry **aliases** the asset browser and the agent search by (D50: *Sanitaryware* for Sanitary ware,
+*Cabinetry* for Joinery). The branch roots carry no IFC mapping of their own. An object the project's rules cannot place is **unclassified**
 (PRD-domain §2.6, M-2), never put in a class by guess.
 
 ### §S2 The product model (types)
@@ -88,6 +89,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 ## Acceptance criteria
 
 - [ ] `classification.json` validates against `classification.schema.json`; ids are unique; every `parent` exists; the tree has no cycle.
+- [ ] `classById("joinery").aliases` includes `Cabinetry` and `classById("sanitary-ware").aliases` includes `Sanitaryware`; a search by an alias finds its class.
 - [ ] The ten branches exist (Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Landscape, Props and decoratives, Finishes), and each has the first-level classes the owner approved at the spec review.
 - [ ] Every class below a branch root names an IFC entity and a predefined type found in the test's list of IFC 4.3 names (names only, taken from the published enumerations); every `USERDEFINED` type carries an `objectType`.
 - [ ] `ifcOf("finishes.tile", { surface: "floor" })` gives `IfcCovering` · `FLOORING`; on a wall `CLADDING`; on a ceiling `CEILING`.
