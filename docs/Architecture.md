@@ -337,7 +337,10 @@ Only adapters change between stages. The domain, the schema and the page do not.
 same messages, each is hosted where it suits. Typically the page, the gateway, the application plugins and the
 orchestrator in the guided chat run on the user's machine, while the catalogue engine and the shared catalogue, the
 maintenance agents and Nai run on a server; moving a component between the two changes its transport and configuration,
-not its code.
+not its code. Later the **applications** themselves may run in remote containers, with only their interface rendered
+in the browser: SolidCraft can run as a WebAssembly application in a web browser (a reason it was chosen, D34);
+Blender and Unreal have no browser client, Unreal's path being Pixel Streaming (stage E). An open question, looked into
+as Parti goes (PRD Q19).
 
 ### Editions (D22)
 

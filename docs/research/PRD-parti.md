@@ -13,6 +13,7 @@
 | Date | Change |
 |---|---|
 | 2026-11-29 | D50: subdomain functionality (electrical planning and design, plumbing layout and planning) arrives with later releases, each adding its layer to the base model (the building's elements and placements) as well as to products (owner). |
+| 2026-11-29 | Q19: applications in remote containers with only the UI in the browser; SolidCraft's WebAssembly browser capability a reason for D34; Unreal's path through Pixel Streaming to be weighed (owner). |
 | 2026-11-29 | D57: events, commands and queries as message-passing RPC between components and subcomponents wherever the domain's definitions apply; Nai provides part of the infrastructure, the harness and the engines use it within their APIs too; D29's 'call each other directly' within a process revised (owner). |
 | 2026-11-29 | D56: maker integrations built by Parti in the catalogue engine on Nai's generic connectors; one shared catalogue for every target project, each project with its own placements and overrides (a project node in the attribute graph) (owner). |
 | 2026-11-29 | D55: maintenance agents (catalogue maintainer, bus engineer) in the background on the server beside Nai, repairing pipelines and connector configurations when sources change (CR-PRT-087, 0.5.0) (owner). |
@@ -624,3 +625,11 @@ slice of the stages the roadmap assigns it, and 1.0.0 needs the full designer wo
     a whole house straight from the CAD are not yet checked. Parti's 0.3.0 (Present) is built on Blender (D37); if Blender
     drops out of the pipeline, 0.3.0 is re-planned at that review (Present in Unreal, or Blender kept for presentation
     only).
+19. **Applications in remote containers, only the UI in the browser** (owner, 29 November 2026; to be looked into as Parti
+    goes, with D57). Parti runs locally first: the page in the browser beside the applications installed on the user's
+    machine. Later the applications may run in remote containers, with only their interface rendered in the user's
+    browser. This was a reason to choose SolidCraft (D34): it can run as a WebAssembly application in a web browser,
+    remotely. Blender has no browser client of its own. Unreal has none either; its known path is Pixel Streaming, a
+    picture rendered on a server with a GPU and streamed to the browser (B5's stage E), whose cost, latency and
+    interaction are to be weighed. Because components already talk by message passing (D57), the page and the domain
+    need no change for this; the open questions are the applications'.
