@@ -152,6 +152,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Material layer | The World builder's and renderers' layer of a product's materials: each material slot with its material, look (finish rows, textures and their real size) and the physical properties motion and physics need (density, friction, mass) (D51, D71). | Catalogue |
 | Render layer | The renderers' layer of a product's metadata for the Unreal world: meshes and asset references, motion definitions, physics and collision, realisation hints; it reads the Material layer (D51, D71). | Catalogue |
 | Finish | The covering on a surface zone or on a product's material slot: an attribute whose value is a finish record of one kind (a tile, a wood veneer, a laminate, a paint, a metal, an exposed material left as built, or a glaze), on the outside of a build-up. The asset browser filters the whole tree by it (D69). | Catalogue |
+| Stone | A class of Finishes: natural stone (granite, marble, limestone, slate) sold as slabs, cut pieces and tiles, each record with its stone, trade name, source, form, sizes, thicknesses and surface finish. A tile that only looks like stone is a Tile (D82). | Catalogue |
 | Finish record | One finish a maker sells (a tile, a paint, a veneer), with its code, price and pieces per box; held in the finish catalogue, bought, counted and priced (D69). | Catalogue |
 | Finish catalogue | The Finishes branch of the classification: the finish records a finish attribute takes its value from, kept apart from the product branches (D69). | Catalogue |
 | Building element | What the building is made of and modelled in CAD, never chosen from a maker: a wall, a partition, a slab, a roof, a column, a beam, a lintel, a stair, a ramp, a railing, an opening as a hole. Classified under Structure; carries attributes (its surfaces' finishes, build-up, setting) but no maker or price (D69). | Building |
@@ -324,3 +325,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-30 | Added Cabinetry, Vanity unit, Bathroom accessory, Ladder chassis; Storage cabinet and Carpentry reworded (D79). |
 | 2026-11-30 | Added Property; Placed in and Contains sharpened; Fixtures gains Mirrors (D80). |
 | 2026-11-30 | Added Space (D81). |
+| 2026-12-01 | Added Stone (D82). |
