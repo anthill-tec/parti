@@ -49,7 +49,7 @@ synthetic example in the library's docstring and in Parti's catalogue skill (CR-
 ### §S5 Queries and *goes with* (moved here from CR-PRT-005, 24 November 2026)
 
 In `packages/domain/src/catalogue/` (pure, R1): `queryCatalogue(products, filter)` with the filter fields of PRD-domain
-§4.3 (kind, licence, product class among them; each optional, lists meaning any-of), free text over name, series and
+§4.3 (kind, licence, class among them; each optional, lists meaning any-of), free text over name, series and
 maker's code (case- and accent-insensitive), a **palette** (a finish matches when its colour is near one of the
 palette's), and `sort: "colour-wheel" | "name" | "size"`; colour-wheel order sorts by hue, the products under the
 `minStrength` threshold after the coloured ones, by lightness. `goesWith(products, id)` returns the same `set`'s
@@ -67,7 +67,7 @@ at most 24 in all.
 - [ ] `RecordWriter` refuses a tile without a size, naming the field.
 - [ ] `read_shortlist` reads a synthetic file of three entries, one with a target.
 - [ ] (reviewed, not tested; workstation) JohnnyHouse's orchestrator's output in `parti.catalogue/1` builds, its report read; no file under the repository changes.
-- [ ] On `makeProducts(200, 1)`, each single-field filter returns exactly the products holding that value (one test per field); filtering by a product class returns the class's and its descendants' products.
+- [ ] On `makeProducts(200, 1)`, each single-field filter returns exactly the products holding that value (one test per field); filtering by a class returns the class's and its descendants' products.
 - [ ] Free text `"cafe"` matches a product named `Café Latte`; `kind: ["paint"]` returns only paints; `licence: ["CC0"]` only finishes with that licence.
 - [ ] A palette of one red matches a red tile and a red paint, and no blue product.
 - [ ] Colour-wheel order is non-decreasing in hue for the coloured products, and every product under the strength threshold comes after them.

@@ -38,7 +38,7 @@ walkthrough. A user and an agent work through its steps together, and each step 
 22 November 2026). It has three parts:
 
 1. **Guided workflow and toolbase** (the goal). A guided sequence of steps, each with tested tools, from drawings to CAD model, Blender scene and Unreal walkthrough.
-2. **Asset browser** (its central feature, D40). Find and choose every kind of product by the product classification (D32): finishes, structure, openings, carpentry, sanitary ware, utilities (power with its lighting, data, water, gas, air), furniture, services, landscape, and decor and accessories; place what is chosen on the model's elements and surfaces, by zone and scheme; count it into bills of materials by trade; see it in an Unreal walkthrough under the chosen time of day and weather; one state shared by the interface and the scene. The **finish tool** is its first layer.
+2. **Asset browser** (its central feature, D40). Find and choose every kind of product by the product classification (D32): finishes, structure, openings, fixtures (sanitary ware, lighting, switches and outlets, appliances, equipment), fittings, furniture, landscape, decor and accessories; place what is chosen on the model's elements and surfaces, by zone and scheme; count it into bills of materials by trade; see it in an Unreal walkthrough under the chosen time of day and weather; one state shared by the interface and the scene. The **finish tool** is its first layer.
 3. **Installer and agent interface** (`parti-axi`). Installs Parti, scaffolds it into a target project, and gives agents everything a person can do, including joining a live session alongside the user (D16).
 
 Parti's Python side is one library, `parti` (D27, LGPL-3.0-only): the architectural SDK every target project imports,
@@ -68,7 +68,7 @@ they are stored: "light UV-filtered pane glass" becomes a product of a class, wi
 layer. Search is then fast and structured (by class, by attribute), and by meaning later, with embeddings in the
 knowledge base. The agent breaks words into records with its skills and the library's decomposers (D21, D27), not by
 reasoning it all out, to stay context- and token-efficient. The **product classification** (D32), one versioned tree of
-product classes in Parti's words, each mapped to an IFC entity type, is the backbone the catalogue, the tagging of the
+classes in Parti's words, each mapped to an IFC entity type, is the backbone the catalogue, the tagging of the
 model, the asset browser and the bills of materials hang on.
 
 ## A2. Bounded contexts
@@ -175,8 +175,8 @@ planning, plumbing layout and whatever comes after (owner, 24 to 29 November 202
 |---|---|---|---|
 | **Domain** | Parti's one model of a building project: the bounded contexts of A2 and the rules of A4, its single source of truth. | Building, Design, Catalogue, Workflow, Session | D8, R1 |
 | **Base model** | What every project has and every subdomain builds on: the building (its elements and placements) and, for each product, its **base layer** (identity, class, form, build-up, versions and product variants, prices, quantities). | a room, a wall, a product's class and form | D17, D51 |
-| **Subdomain** | A specialised field within the domain, with its own vocabulary, rules and schema; added as Parti evolves. | Material, Render, electrical, plumbing, joinery, lighting | D50 |
-| **Layer** | A subdomain's set of attributes, in its own schema (`parti.layer.<subdomain>/1`), added to the base model where it applies: on a product, on a placement where the instance differs, on a building element where the subdomain plans. A layer block is one such instance. | an appliance's electrical layer: operating voltage, power draw | D50, D51 |
+| **Subdomain** | An area of knowledge within the domain, with its own vocabulary, rules and layer, served by a trade; added as Parti evolves. | electrical, plumbing, gas, data, ventilation, carpentry, finishes; Material, Render | D50, D60, D71 |
+| **Layer** | A trade's view of the catalogue (D71): a selection across the classification of the classes relevant to the trade, and the attributes the trade expects on them, in its own schema (`parti.layer.<trade>/1`), added to the base model where it applies: on a product, on a placement where the instance differs, on a building element where the subdomain plans. A layer block is one such instance; layers overlap, so a product may have several. | a water heater's electrical layer (load) and plumbing layer (connection size, pressure) | D50, D51, D71 |
 | **Engine** | The logic that serves one part of the domain or one subdomain, reading only the layers it declares. The **catalogue engine** serves the others: it searches, resolves through the attribute graph, acquires, mines and stores. | the catalogue engine; Quantities; the World builder; later electrical planning | D53, D54 |
 
 **How they compose.** The base model never changes to make room for a subdomain. A new subdomain arrives as an
@@ -192,14 +192,34 @@ current (D55).
 
 | Relation | Between | Example | Used for |
 |---|---|---|---|
-| **is a** | a product and its class | the WC is a Sanitary ware › WC | attributes inherited down the classification (D52) |
+| **is a** | a thing and its one class | the WC is a Fixtures › Sanitary ware › WC | the classification; attributes inherited down it (D52, D70) |
 | **contains** | a product and the products it is made of | a kitchen unit contains its carcass, doors and cabinet fittings; a point its plate and modules | bills of materials walk down it (D49) |
 | **placed in** | an instance and its parent instance | the fan on its bracket on the beam | position and movement (D58) |
-| **has layer** | a product and a subdomain's block | an appliance's electrical layer | each engine reads its layers (D50, D51) |
+| **has layer** | a product and a trade's layer (its view of the catalogue) | a water heater's electrical and plumbing layers | each trade's attributes; each engine reads the layers it declares (D50, D51, D71) |
 
-The classification, the subdomains and the trades are **linked, not nested**: a branch is owned by a subdomain, a subdomain
-serves one or more trades, and a trade's bill of materials gathers the products of the subdomains it serves and walks their
-*contains* links (D60, D61). Inheritance follows *is a* only; *contains* and *placed in* never pass attributes down.
+**The classification follows these relations** (owner, 30 November 2026; PRD D70): *is a* alone decides it, by what a thing
+physically is (branches Structure, Openings, Finishes, Fixtures, Fittings, Furniture, Decor and accessories, Landscape); the
+utilities (Power, Data, Water, Gas, Air) and the trades' subdomains (carpentry, …) are layers, each a trade's view of the
+catalogue: a selection of classes and the attributes the trade expects on them (D71), never branches; layers overlap, so a
+water heater is seen by Electrical and Plumbing; the building is the root of *placed in*; composites follow *contains*.
+
+**How the terms relate** (owner, 30 November 2026; PRD D60, D70, D71). The language of the Catalogue is built from these
+relations, and the software is named after them:
+
+| Term | Relates to | How |
+|---|---|---|
+| **Classification** | class, branch | *is a*: one tree of classes in eight branches; every product, finish record and building element is in exactly one class |
+| **Subdomain** | trade, layer | an area of knowledge (electrical, plumbing, carpentry) served by a **trade** (the electrician, the plumber, the carpenter) |
+| **Layer** | subdomain, classification, product | the trade's view of the catalogue: a selection of classes and the attributes the trade expects on them; a product has a block for every layer that selects it, so layers overlap |
+| **Utility** | subdomain, layer | a supply (Power, Data, Water, Gas, Air) whose trade's layer selects what provisions it |
+| **Engine** | layer | reads only the layers it declares; the catalogue engine resolves them for the others |
+| **Building** | placement, building element | the root of *placed in*: storey › room or exterior area › building element › placement |
+| **Composite** | product | *contains*: a product made of products; bills of materials and cut lists walk it |
+| **Trade's bill of materials** | layer, composite | what the trade's layer selects, walked through *contains* |
+| **Finish** | surface zone, material slot, finish record | an attribute whose value is a finish record; a facet across the tree |
+
+So the classification, the subdomains and the trades are **linked, not nested**; inheritance follows *is a* only, and a
+trade or a utility is never a branch.
 
 **Why it is architecture, not data modelling.** Each future capability then costs one schema, one engine and its
 agents' skills, tested on its own, while the base model, the catalogue and the other subdomains stay untouched; the
@@ -466,7 +486,7 @@ Inverse:  Parti runtime ─► EntityStore (CDC) ─► Nai ─► DSL transform
 
 **IFC through Nai** (owner, 24 November 2026; D32). Parti's objects transform to and from IFC-based objects (IFC 4.3,
 ISO 16739-1:2024) through an **IFC translator** Nai provides, built by Nai's team from Parti's request
-(`research/DN-nai-readiness.md` §5): each product class maps to an IFC entity type and Parti's attributes to IFC property
+(`research/DN-nai-readiness.md` §5): each class maps to an IFC entity type and Parti's attributes to IFC property
 sets by a declared mapping, so external systems (BIM tools, structural and services models, cost estimating, facility
 management) connect without Parti's model taking IFC's shape.
 
@@ -540,7 +560,7 @@ reviewed as storyboards with the owner (24 November 2026; D22):
   (B4, workspace commands): it shows a **view** (the project, the BOM, the walkthrough, offers) or an **editor** of what
   Parti owns (labels and tags, zones and placements on a surface, Settings), titled by what it shows (*Design · Bath 1 ›
   East wall*). The project opens first.
-- **The asset browser:** a tree of the product classes (D32) scoped to the agent's context, with "show all classes"; a
+- **The asset browser:** a tree of the classification (D32) scoped to the agent's context, with "show all classes"; a
   filter bar (search, palette, a drop-down per filter); results with their path, count and sorts; a detail with
   "goes with" and the shortlist; the agent's signals (filters, palette, marked assets, a note).
 - **The 2D tools** on every 2D display: pointer, select, rectangle select, rectangle clip, tag. The pointer and selection

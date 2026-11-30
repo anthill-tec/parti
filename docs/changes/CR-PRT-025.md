@@ -28,7 +28,7 @@ frame in millimetres (D25), the design's **document id** and **revision**, and
 - **bodies**: CAD name (a reference only), volume, bounds, closed or not, the **feature group** that made it (from
   CR-PRT-024's body names, else none), its material, and its stored Parti id and class when it has them;
 - **components** and their **placements** (a part file at a position and rotation);
-- **part properties** (name and value; the product class among them);
+- **part properties** (name and value; the class among them);
 - **materials** with their looks (colour, texture reference, roughness);
 - **faces**, each with an id under its body (`<body id>/f<index>`), its kind (plane, cylinder, other), normal, area,
   a point on it and, for a plane, its outline's bounds: the lesser primitives of D31.

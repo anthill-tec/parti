@@ -124,7 +124,7 @@ The items:
    and derived views only; the domain's own rules stay in Parti. Which other static tooling suits the DSL is still open.
 7. The earlier open items: queries outside a pipeline, the event store for D19, D9's layer roles.
 8. **The IFC translator** as a CReq (owner, 24 November 2026; PRD-parti D32): Parti's objects transformed to and from
-   IFC-based objects (IFC 4.3, ISO 16739-1:2024), each product class mapped to an IFC entity type and predefined type
+   IFC-based objects (IFC 4.3, ISO 16739-1:2024), each class mapped to an IFC entity type and predefined type
    (0.1.0's Finishes branch to `IfcCovering`) and Parti's attributes to IFC property sets by a declared mapping Parti
    provides; for the releases that connect BIM tools, structural and services models, cost estimating and facility
    management. Its timing, and whether it runs as a pipeline on the bus.

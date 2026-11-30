@@ -225,7 +225,7 @@ Conventions settled with JohnnyHouse's first file (#1642):
   edits a table row and regenerates what depends on it; PRD-parti D26).
 - **The model inventory** (`parti.model/1`) is what the running CAD model holds, read through the application's
   translator (SolidCraft first): its **bodies** (name as a reference only, volume, bounds, the feature group that made
-  them), its **components** and their placements, **part properties** (among them the product class), **materials** with
+  them), its **components** and their placements, **part properties** (among them the class), **materials** with
   their looks, and **faces** (each with an id under its body, its plane or surface kind, normal and area: the lesser
   primitives of D31). It carries the application's units and the declared transform (D25), and the design's
   **revision**. The application's own report and Parti's inventory are two documents: the translator turns the first
@@ -428,137 +428,155 @@ Filter on: kind, licence, suitable use, surface, maker, main colour, colour stre
 role in a set, size; free text on name, series and code; sorted round the colour wheel (with the colour-strength filter
 the prototype found necessary). "Goes with": the maker's set and pairs, and finishes of complementary colour.
 **Palette** (owner, 24 November 2026): a few colours, picked or taken from a scheme; a finish matches when its colour is
-near one of them, whatever its kind. Results can be narrowed to a **product class** (§4.4).
+near one of them, whatever its kind. Results can be narrowed to a **class** (§4.4).
 
-### 4.4 The product model and the classification (DM-10; PRD-parti D32; owner, 24 November 2026)
+### 4.4 The classification, the layers and the product model (DM-10; PRD-parti D32, D46 to D71; owner, 24 to 30 November 2026)
 
-**A product is its base layer (form, build-up and the catalogue's core) and its other layers** (D51, 29 November 2026).
+This section is the current design, written whole; the decisions it rests on are in PRD-parti §3.
 
-- **Form:** its shape and dimensions.
-- **Build-up:** its materials, coatings and finishes in order from the core outwards (concrete, plaster, paint). The
-  outermost exposed one gives the rendered look; the whole build-up gives the physical facts and the quantities (an
-  unpainted plastered concrete column looks like its plaster and is as strong as its concrete). *Build-up*, not *layer*,
-  which names a product layer.
-- **Material:** what an element or a part is made of (teak, MDF, brick, concrete, granite, ceramic, glass, steel). Every
-  material carries its own properties (texture, colour, roughness, sheen; later density, fire class), which an element
-  made of it takes **by default, unless updated separately**: a finish placed on it, or a property changed on that
-  element, overrides the default there only. So assigning a material brings a default finish (natural, or *exposed*)
-  and its texture.
-- **Texture:** the image maps a renderer uses (colour, normal, roughness) with the real size they cover. A source scan
-  is one kind; a finish is a texture plus its stain (DM-8).
-- **Layers, not aspects** (owner, 29 November 2026; PRD-parti D51): the **base layer**, on every product, is the
-  catalogue's core: identity, class, form, build-up, versions and product variants with prices, the `animatable` flag,
-  and the quantities every bill of materials counts by. The **Material layer** holds the product's materials as the
-  renderers and the animation read them: each material slot with its material and look (finish rows, textures and the
-  real size they cover) and the physical properties motion and physics need (density, friction, mass). The **Render
-  layer** holds meshes and asset references, motion definitions, physics and collision, and each renderer's realisation
-  hints, reading the Material layer. Every material slot named anywhere in a record (its build-up, its finish options, a version)
-  exists once in its Material layer (the pilot's first check found a slot with no entry, #1727). **Finish options stay in the
-  base layer**, beside the product variants that name them, since they are what is sold (the maker's name for the
-  choice, its option tile, the models it is sold on); each points to a **look** in the Material layer by name, where
-  the finish rows and textures live. So the base says what may be chosen, and the Material layer says how it looks.
-- **Resolution, deepest wins** (owner, 29 November 2026; PRD-parti D52): attributes resolve through a graph, like a
-  scene graph: the product classes (each inheriting from its ancestors), then the product, its version, its product
-  variant, and the placement, a deeper definition overriding a shallower one attribute by attribute. A piece of furniture
-  declares solid wood and its physical attributes once; each product variant gives its own finish and textures: one
-  geometry and one physical set, many finishes. A node may have more than one parent (a variant stands on its version and
-  on a finish option); two parents at the same depth setting the same attribute, unresolved by the node itself, are a
-  conflict reported with both sources (*proposed*). Each resolved value names the node it came from. A product variant names one
-  finish option per material slot (unnamed slots take the default) and has an id of its own (the maker's SKU or page id,
-  else its version and options). A list resolves whole unless its items carry ids, in which case it is merged by id (a
-  deeper node adds, overrides or removes an item); a map (slots, meshes keyed by name) merges key by key through the
-  dotted paths; the counting unit is inherited from the class and may be overridden deeper (conduit by length, D58).
-- **The catalogue engine** (owner, 29 November 2026; PRD-parti D53): the Catalogue's search and resolution are one
-  engine its client engines call (Quantities, the World builder, the renderers, Design and the asset browser, the agents),
-  each declaring the layers it is interested in; the engine searches and resolves only those layers and returns each
-  value with its source. It searches by meaning too, through an embeddings pipeline in Nai, and agents call it
-  directly as a tool, especially for semantic search (D53). It is the layer over acquisition (web search, scraping,
-  feeds, intake), mining (pipelines, embeddings) and storage, and may be built in Nai's ecosystem (D54, decided at the
-  review after 0.1.0; CR-PRT-005's types and `resolve` are its contract either way). One **shared catalogue** serves every
-  target project; a project keeps its own placements, choices and project-only products, and may pin or override a
-  shared product for itself (a project node in the attribute graph). Maker integrations (a maker's API, configurator or
-  PIM) are built by Parti in the engine on Nai's generic connectors (D56). The other subdomains' layers carry their subdomains' attributes. Each
-  layer's attributes are **optional, with defaults**, so a static product carries little in its Render layer and an
-  object one can pick up carries its physics. Most state changes are updates of these attributes. (The aspects
-  of the first draft of DM-10 are retired into these layers: appearance into Material, interaction and physical into
-  Render, quantities into the base layer.)
-- **Animatable** (owner, 26 November 2026; PRD-parti D46): a product's core attributes carry `animatable`, defaulted by
-  its class (appliances, cabinetry and furniture, doors and gates, mechanisms), and a product that is animatable carries
-  its **motion definition**, in its Render layer (D51): its motion table (which bodies move, the motion primitive, direction, travel, pivot or hinge
-  line and sense, what rides along, the stops), measured from the CAD once and kept with the product, so every placement
-  and every project reuses it. It also carries **interlocks** (a body moves only while another body's motion is within a
-  range: `lock: [other body, lowest, highest]`) and **mechanisms** (one input driving linked motions). Applications
-  realise it (Unreal through Blueprint templates per motion primitive, a mechanism as one Blueprint). 0.1.0 carries the
-  flag and an empty motion slot; the definitions come with the world builder (0.4.0).
-- **Fitted and loose** (owner, 28 November 2026; PRD-parti D48): a fitted product (cabinetry and joinery, sanitary ware,
-  doors, windows, built-ins) is modelled or linked in the CAD model; a loose one (furniture, free-standing appliances,
-  decor and accessories) comes from an asset pack and is placed in the renderer. A look may belong to faces as well as
-  bodies, and a product's mesh keeps one material slot per look.
-- **Product, version, product variant** (owner, 29 November 2026; PRD-parti D49): a product has **versions** (each a
-  geometry) and **product variants** (each what the maker sells: size × kind × finish, with its price, MRP, discount and page, pointing at
-  its version); **finish options** name a material slot and the finish they switch it to; an **asset class** says which
-  models may be swapped at an **anchor**; the record keeps the maker's links, care, warranty, returns and texture samples.
-  Every product record follows one schema (the house's own designs included; what is particular goes under `notes`); a
-  finish option names the models it is sold on; a version may be sold but not modelled. The Catalogue holds it from
-  0.2.0; 0.1.0's product types (CR-PRT-005) leave room for it.
-- **Composition** (owner, 29 November 2026; PRD-parti D49): a product may be made up of other products, each with its own
-  maker's code, price and variants (a point = a plate and its modules); its parts are counted by their trades and resolved
-  within the composite. A composite may be described by **function**, independent of any maker (a plate of four
-  modules: a two-way switch, a 16 A socket, a USB charger), and resolved into a **maker's series** by the catalogue
-  engine; a series that cannot fill it as laid out is reported, never forced (D58).
-- **Part models** (owner, 30 November 2026; PRD-parti D63): one version is one part model, with its **geometry source**
-  (the maker's 3D file, rebuilt from the maker's mesh, ours from the maker's drawings or pictures, a stand-in, or for our
-  own designs the design itself, D64); an own design is **cut-ready** when every panel is its own body with a board, a
-  grain and edgings, and its cut list is derived from the model; a part
-  model belongs to exactly one product; handed copies are versions of one product; a different drawing of the same thing
-  is a version, not another product; poses, dated copies and demonstration files are never catalogue models. A
-  **default set** is what is placed when the building is first furnished; a **stand-in** is shown, never priced.
-- **The world reads products, not parts** (owner, 30 November 2026; PRD-parti D65, Architecture R13): below the product
-  the world sees only motion groups. The end user chooses between **configurations** (a product variant with its finish
-  options set, or a room's scheme), each packed into an **asset pack** before the world is built; an option holds one.
-- **Interior and exterior** (owner, 30 November 2026; PRD-parti D67): the catalogue's top level is the **setting**,
-  interior or exterior; a class gives a default, a product records the settings it suits, and an exterior product
-  carries a **weather rating**; a placement's setting follows from where it is placed (a room or an exterior area).
-- **Four relations** (owner, 30 November 2026; PRD-parti D62): *is a* (product to class; inheritance), *contains* (a product
-  made up of products; bills of materials walk it), *placed in* (an instance in a parent instance), *has layer* (one block
-  per subdomain). Classification, subdomains and trades are linked, not nested.
-- **Fixtures and fittings, hardware, fixing sets, in use and offered, origin** (owner, 30 November 2026; PRD-parti
-  D59): a fixture is a fitted product a room is furnished or served with; a fitting joins, mounts or operates a fixture or
-  a run and sits in the branch of its subdomain (cabinet fittings in Carpentry, door and window fittings in Openings); a Hardware
-  branch keeps mounting fittings and fasteners; a hardware item is a product only when seen, chosen, priced or needed by a trade; fasteners travel as a
-  **fixing set** (lines of what, size, count) in the base layer's quantities; a purpose-made fixture is one product; a
-  mechanism enters as one product. The catalogue holds products **in use** and products **offered** for swapping, both
-  full records. A product records its **origin** (a maker's product or our own design, with the source project) apart
-  from its **maker** (the studio for its own designs).
-- **Organised by room; layer blocks** (owner, 29 November 2026; PRD-parti D50): the catalogue is organised by room type
-  (the declaration's room uses), then the classification, then the products, a product filed under each room type it
-  serves by its id, its record kept once. Beside the base layer, each product layer (construction, joinery, plumbing,
-  electrical, finishes, furnishing, lighting, appliances) adds its own attribute block, on the record and, where an
-  instance differs, on its placement.
-- **A layer is a subdomain** (owner, 29 November 2026; PRD-parti D50): each layer has its own schema
-  (`parti.layer.<subdomain>/1`), the subdomain-specific attributes a product carries when it has that layer: an
-  appliance with the electrical layer has its operating voltage and power draw in watts; a basin with the plumbing
-  layer, its waste and supply. Each subdomain's functionality (electrical loads and circuits, plumbing flows, a
-  lighting plan) is added later as a module reading only its own layer. Such a module also adds its layer to the
-  **base model**, the building: layer blocks on the building's elements (a room's circuits, a wall's runs, an opening's
-  switch) and on placements, in its subdomain's schema, so electrical planning and design or plumbing layout and
-  planning arrive as additions, never as changes to the base or to other layers (PRD-parti D50).
+#### 4.4.1 Four relations, four structures (D62, D70, D71)
+
+Everything the Catalogue holds is organised by four relations, each giving one structure and nothing else:
+
+| Relation | Between | The structure it gives | Used for |
+|---|---|---|---|
+| **is a** | a thing and its class | the **classification**: one tree of what things physically are | inheritance of attributes; the IFC type; the asset browser's tree |
+| **has layer** | a product and a trade's layer | the **layers**: each trade's view of the catalogue | the attributes each trade expects; what each engine reads; the trades' bills of materials |
+| **placed in** | an instance and its parent | the **building**: building › storey › room or exterior area › building element › placement | position, movement, setting; what is in use |
+| **contains** | a product and the products it is made of | **composites**: a kitchen of cabinets, a worktop and their fittings; a point of a plate and modules | bills of materials and cut lists walk it |
+
+Only *is a* passes attributes down; *has layer* adds a trade's attributes; *placed in* and *contains* never pass attributes.
+The four never stand in for one another: a trade or a utility is never a branch of the classification, and the building
+is the root of *placed in*, not of the classification.
+
+#### 4.4.2 The classification (is a)
+
+One versioned tree of **classes** in Parti's words (D32, D70). Every product, finish record and building element sits in
+**exactly one class**, chosen by what it physically is. The tree has eight **branches**:
+
+| Branch | What it holds | Kind |
+|---|---|---|
+| **Structure** | wall, partition, slab, roof slab, roof, column, beam, lintel, stair, ramp, railing | building elements |
+| **Openings** | the opening and recess (holes in the structure); the door, gate, window and skylight that fill them | building elements; products |
+| **Finishes** | tile, wood veneer, laminate, paint, metal, exposed, glaze, roof covering, coping, panelling, skirting | finish records (the finish catalogue) |
+| **Fixtures** | chosen for the room in their own right, in five groups: Sanitary ware, Lighting, Switches and outlets, Appliances, Equipment | products |
+| **Fittings** | there only because something else needs it: cabinet, door and window, and mounting fittings, fasteners, conduit and pipe fittings, junction boxes, valves, regulators, and the runs (conduit, pipe, gutter, downpipe) | products |
+| **Furniture** | fitted or loose: wardrobe, kitchen cabinet, vanity unit, storage cabinet, chest of drawers, shelving, worktop, seat, sofa, table, desk, bed | products |
+| **Decor and accessories** | loose things that dress a room: tableware, kitchenware, bottles and jars, books, ornaments | products |
+| **Landscape** | planting, terrain, paving, fence | products |
+
+- **Three kinds of thing** (D69): a **building element** is what the building is made of and modelled in CAD, never chosen
+  from a maker: it carries attributes (its surfaces' finishes, its build-up, its setting) but no maker or price
+  (`element-priced`). A **finish record** is one finish a maker sells (a tile, a paint, a veneer), bought, counted and
+  priced. A **product** is chosen, bought and placed.
+- **A finish is an attribute** (D69) of a surface zone and of a product's material slot; its value is a finish record.
+- **Classes** map to an IFC entity type and predefined type (IFC 4.3, ISO 16739-1:2024; `IfcCovering` · `FLOORING`), and
+  their attributes to IFC property sets by a declared mapping; Uniclass 2015 or OmniClass codes may be carried as
+  references. A class's ids follow its path (`fixtures.sanitary-ware.wc`, `fittings.cabinet-fitting`); a class carries
+  **aliases** (*Hardware* for Fittings; *Carpentry*, *Joinery* and *Cabinetry* for Furniture), sub types (D50), a default
+  **setting** (interior, exterior or both, D67), the default **layers** that select it (§4.4.3), and a default counting
+  unit. A new class is a change the owner approves. An object the project's rules cannot place is **unclassified**, never
+  put in a class by guess.
+- **0.1.0 ships the first level of every branch** (D33), so the model's objects can be tagged as their classes (D31), as
+  data in the schema (CR-PRT-005); deeper levels and the materials beyond those named grow with their layers (0.2.0,
+  0.5.0).
+
+#### 4.4.3 Layers (has layer)
+
+**A layer is a trade's view of the catalogue** (D71): a **selection** across the classification (the classes, and sub
+types, relevant to the trade) and the **attributes** the trade expects on every class it selects, in its own schema
+(`parti.layer.<trade>/1`). A layer belongs to a **subdomain**, the area of knowledge a trade works in (D60), and its
+boundary is an anti-corruption boundary (Architecture R11).
+
+- A product has a **layer block** for every layer that selects it, and may join a layer of its own accord (a washing
+  machine joins Plumbing). So layers overlap while each product sits in one class: a **water heater** is an electric
+  appliance seen by Electrical (its load and circuit) and by Plumbing (its connection size and pressure).
+- **Layers of version 1:** Electrical (the electrician; the Power utility), Plumbing (the plumber; the Water utility), Gas
+  (the gas fitter), Data (the network installer), Ventilation (the Air utility), Carpentry (the carpenter: furniture,
+  cabinet fittings, panelling, skirting, wood veneer, laminate, fasteners), and the finishing trades' (tiling, painting).
+  A **utility** is a supply the building is served with (Power, Data, Water, Gas, Air); its trade's layer selects what
+  provisions it, pipes, fittings and fixtures alike.
+- **The base layer** is on every product: identity, class, form, build-up, versions and product variants with their
+  prices, the `animatable` flag, the quantities every bill of materials counts by, and the fixing set (D51, D59).
+- **Material and Render** are the World builder's and the renderers' layers (D51): the **Material layer** holds each
+  material slot with its material and look (finish rows, textures and the real size they cover) and the physical
+  properties motion and physics need (density, friction, mass); the **Render layer** holds meshes and asset references,
+  motion definitions, physics and collision, and each renderer's realisation hints, reading the Material layer. Every
+  material slot named anywhere in a record exists once in its Material layer (`unknown-slot`). **Finish options stay in
+  the base layer**, beside the product variants that name them, each pointing to a look in the Material layer by name.
+- Each layer's attributes are **optional, with defaults**. A subdomain's module (electrical planning, plumbing layout)
+  adds its layer's blocks to the building's elements and to placements as well (a room's circuits, a wall's runs), as an
+  addition, never a change to the base model or to another layer (D50). An **engine** reads only the layers it declares.
+- **A trade's bill of materials** is drawn from what its layer selects, walking their *contains* links (D61): the
+  carpentry contract's takes the furniture, its fittings and fixing sets, the wood finishes, and each own design's cut
+  list (D64).
+
+#### 4.4.4 The building (placed in)
+
+The building is the root of *placed in*: building › storey › room or **exterior area** › building element › placement
+(§2, D67). A placement may sit in a parent placement and move with it (D58). A placement's **setting** (interior or
+exterior) follows from where it is placed; an exterior product carries a **weather rating** (D67). A product with at
+least one placement is **in use**; with none, **offered**, and complete in every respect (D59). The **default set** is
+what is placed when the building is first furnished (D63).
+
+#### 4.4.5 Composition (contains)
+
+A product may be made up of other products, each with its own maker's code, price and variants (a point is a plate and
+its modules; a kitchen is its cabinets, worktop and fittings); its parts are counted by their trades and resolved within
+the composite (D49). A composite may be described by **function**, independent of any maker, and resolved into a
+**maker's series** by the catalogue engine; a series that cannot fill it as laid out is reported, never forced (D58).
+Fasteners never stand alone: they travel as a **fixing set** (lines of class, size and count) in the base layer's
+quantities (D59).
+
+#### 4.4.6 The product record
+
+- **Form, build-up, material, texture** (DM-10). Form is shape and dimensions. The **build-up** is the materials,
+  coatings and finishes from the core outwards (concrete, plaster, paint): the outermost exposed one gives the look, the
+  whole gives the physical facts and the quantities. A **material** (teak, MDF, brick, concrete, granite, ceramic, glass,
+  steel) carries its own properties, which an element made of it takes by default unless updated separately. A
+  **texture** is the image maps a renderer uses with the real size they cover; a finish's look is a texture plus its
+  stain (DM-8).
+- **Versions and part models** (D49, D63, D64): a product has **versions**, each one geometry and **one part model**, with
+  its **geometry source** (`maker-3d`, `maker-mesh-rebuilt`, `own-from-drawings`, `stand-in`, or `own-design` for our own
+  designs). A part model belongs to exactly one product; handed copies are versions; a different drawing of the same thing
+  is a version; poses, dated copies and demonstration files are never catalogue models. A **stand-in** is shown, never
+  priced. An own design is **cut-ready** when every panel is its own body with a board, a grain and edgings.
+- **Product variants and finish options** (D49): a **product variant** is what the maker sells (size × kind × finish,
+  with its price and page) standing on one version; a **finish option** names a material slot and the finish it switches
+  it to; an **asset class** says which products may be swapped at an **anchor**. Every product record follows one schema,
+  our own designs included.
+- **Origin and maker** (D59, D66): a product's **origin** (a maker's product or our own design, with its source project)
+  is recorded apart from its **maker**; a **maker's series** (product line, range) groups matching products, our own
+  included (the pilot's *Emora*).
+- **Fitted and loose** (D45, D48): a fitted product is modelled or linked in the CAD model; a loose one comes from an
+  asset pack and is placed in the renderer. A look may belong to faces as well as bodies; a mesh keeps one material slot
+  per look.
+- **Animatable** (D46): `animatable`, defaulted by the class, and a **motion definition** in the Render layer (its motion
+  table, interlocks and mechanisms), measured from the CAD once and reused by every placement. 0.1.0 carries the flag and
+  an empty motion slot; the definitions come with the world builder (0.4.0).
+- **The world reads products, not parts** (D65, Architecture R13): below the product the world sees only motion groups;
+  the end user chooses between **configurations**, each packed into an **asset pack** before the world is built.
+
+#### 4.4.7 Resolution and the catalogue engine
+
+- **Deepest wins** (D52): attributes resolve through the **attribute graph**, like a scene graph: the classes (each
+  inheriting from its ancestors, *is a*), then the product, its version, its product variant and the placement, a deeper
+  definition overriding a shallower one attribute by attribute; one geometry and one physical set, many finishes. A
+  node may have more than one parent (a variant stands on its version and on a finish option); two parents at the same
+  depth setting one attribute, unresolved by the node, are a conflict reported with both sources (*proposed*). Each
+  resolved value names its source. A list resolves whole unless its items carry ids (then merged by id); a map merges
+  key by key; the counting unit is inherited from the class and may be overridden deeper (conduit by length, D58).
+- **The catalogue engine** (D53, D54, D56): one engine its clients call (Quantities, the World builder, the renderers,
+  Design and the asset browser, the agents), each declaring the layers it reads; it searches (by facts and by meaning,
+  through an embeddings pipeline in Nai) and resolves only those layers, returning each value with its source, and it is
+  the layer over acquisition, mining and storage. One **shared catalogue** serves every target project; a project keeps
+  its own placements, choices and project-only products, and may pin or override a shared product (a project node in
+  the attribute graph). Maker integrations are built by Parti on Nai's generic connectors.
+- **The asset browser's facets** (D40, D50, D67, D69, D71): the tree is the classification; it is filtered by layer
+  (trade), setting, room type or exterior area, finish, maker's series, origin and status.
 - **Applications only realise it:** a CAD material, a Blender or Unreal shader is its translator's realisation of the
-  material, finish and texture, kept linked by id (PRD-parti D29).
-- **Plain words** ("light UV-filtered pane glass", "red stainless-steel water bottle"), from the user, a drawing note or a
-  maker's sheet, are decomposed by the agent into these parts, with the library's decomposers (PRD-parti D21, D27), as
-  records the user confirms.
-
-**The product classification** (PRD-parti D32): one versioned tree of **product classes** in Parti's words. A class
-defines the attributes of each layer, inherited down the tree; it drives the tagging of CAD objects (D31), the asset
-browser's tree and filters, the grouping of bills of materials by trade, the agent's context and search. Each class maps
-to an IFC entity type and predefined type (IFC 4.3, ISO 16739-1:2024; `IfcCovering` · `FLOORING`); attributes map to
-IFC property sets by a declared mapping; Uniclass 2015 or OmniClass codes may be carried as references. A new class is a
-change the owner approves. **0.1.0 ships the first level of every branch** (owner, 24 November 2026, PRD-parti D33), so
-the model's objects can be tagged: Structure, Openings, Carpentry, Sanitary ware, Utilities (Power with its lighting, Data, Water, Gas, Air; D68), Furniture, Landscape,
-Decor and accessories (owner, 28 November 2026; PRD-parti D47), each with its first-level classes, and the **Finishes** branch (Tile, Wood veneer, Laminate, Paint, Metal, Exposed,
-Glaze; mapped to `IfcCovering`), each class mapped to its IFC entity type, as data in the schema (CR-PRT-005). Deeper
-levels and the materials beyond those named grow with their layers (0.2.0, 0.5.0).
+  material, finish and texture, kept linked by id (D29). **Plain words** ("red stainless-steel water bottle") are
+  decomposed by the agent into these parts, as records the user confirms (D21, D27).
 
 ## 5. Session (context) and the conditions
 

@@ -19,7 +19,7 @@ shell (CR-PRT-021), detachable to its own window. It shows finishes of every kin
 
 ### §S1 Tree and filters
 
-On the left, a **tree of the product classes** (D32; 0.1.0's Finishes branch: Tile, Wood veneer, Laminate, Paint, Metal,
+On the left, a **tree of the classification** (D32; 0.1.0's Finishes branch: Tile, Wood veneer, Laminate, Paint, Metal,
 Exposed, Glaze) with counts, scoped to the context the step sets (the focus's surface), with *Show all classes*. Above
 the results, a **filter bar** following the chosen class: free-text search, the **palette** (a few colours, picked or
 taken from a scheme, CR-PRT-007; a finish matches when its colour is near one of them, whatever its kind) and a
