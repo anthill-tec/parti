@@ -201,7 +201,7 @@ current (D55).
 physically is (branches Structure, Openings, Finishes, Fixtures, Fittings, Furniture, Decor and accessories, Landscape); the
 utilities (Power, Data, Water, Gas, Air) and the trades' subdomains (carpentry, …) are layers, each a trade's view of the
 catalogue: a selection of classes and the attributes the trade expects on them (D71), never branches; layers overlap, so a
-water heater is seen by Electrical and Plumbing; the building is the root of *placed in*; composites follow *contains*.
+water heater is seen by Electrical and Plumbing; the property is the root of *placed in* (D80); composites follow *contains*, between products only.
 
 **How the terms relate** (owner, 30 November 2026; PRD D60, D70, D71). The language of the Catalogue is built from these
 relations, and the software is named after them:
@@ -213,7 +213,7 @@ relations, and the software is named after them:
 | **Layer** | subdomain, classification, product | the trade's view of the catalogue: a selection of classes and the attributes the trade expects on them; a product has a block for every layer that selects it, so layers overlap |
 | **Utility** | subdomain, layer | a supply (Power, Data, Water, Gas, Air) whose trade's layer selects what provisions it |
 | **Engine** | layer | reads only the layers it declares; the catalogue engine resolves them for the others |
-| **Building** | placement, building element | the root of *placed in*: storey › room or exterior area › building element › placement |
+| **Property** | building, placement | the root of *placed in*: building › storey › room or exterior area › building element › placement (D80) |
 | **Composite** | product | *contains*: a product made of products; bills of materials and cut lists walk it |
 | **Trade's bill of materials** | layer, composite | what the trade's layer selects, walked through *contains* |
 | **Trade agent** | trade, layer, skill, step | one of a trade's agent definitions, working only through its trade's layer; a step names the agents and skills that fulfil it, and the skills are loaded when it runs (D72) |

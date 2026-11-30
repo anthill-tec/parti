@@ -442,7 +442,7 @@ Everything the Catalogue holds is organised by four relations, each giving one s
 |---|---|---|---|
 | **is a** | a thing and its class | the **classification**: one tree of what things physically are | inheritance of attributes; the IFC type; the asset browser's tree |
 | **has layer** | a product and a trade's layer | the **layers**: each trade's view of the catalogue | the attributes each trade expects; what each engine reads; the trades' bills of materials |
-| **placed in** | an instance and its parent | the **building**: building › storey › room or exterior area › building element › placement | position, movement, setting; what is in use |
+| **placed in** | an instance and its parent | the **property**: property › building › storey › room or exterior area › building element › placement (D80) | position, movement, setting; what is in use |
 | **contains** | a product and the products it is made of | **composites**: a kitchen of cabinets, a worktop and their fittings; a point of a plate and modules | bills of materials and cut lists walk it |
 
 Only *is a* passes attributes down; *has layer* adds a trade's attributes; *placed in* and *contains* never pass attributes.
@@ -459,7 +459,7 @@ One versioned tree of **classes** in Parti's words (D32, D70). Every product, fi
 | **Structure** | wall, partition, slab, roof slab, roof, column, beam, lintel, stair, ramp, railing | building elements |
 | **Openings** | the opening and recess (holes in the structure); the door, gate, window and skylight that fill them | building elements; products |
 | **Finishes** | tile, wood veneer, laminate, paint, metal, exposed, glaze, roof covering, coping, panelling, skirting | finish records (the finish catalogue) |
-| **Fixtures** | chosen for the room in their own right, in five groups: Sanitary ware, Lighting, Switches and outlets, Appliances, Equipment | products |
+| **Fixtures** | chosen for the room in their own right, in six groups: Sanitary ware, Lighting, Switches and outlets, Appliances, Equipment, Mirrors (D80) | products |
 | **Fittings** | there only because something else needs it: cabinet, door and window, and mounting fittings, fasteners, conduit and pipe fittings, junction boxes, valves, regulators, and the runs (conduit, pipe, gutter, downpipe) | products |
 | **Furniture** | fitted or loose; the group **Cabinetry** (built to the room: wardrobe, kitchen cabinet, vanity unit with its basin unit and mirror cabinet, storage cabinet, shelving, worktop; D79), and chest of drawers, seat, sofa, table, desk, bed | products |
 | **Decor and accessories** | loose things that dress a room: tableware, kitchenware, bottles and jars, books, ornaments | products |
@@ -514,9 +514,10 @@ boundary is an anti-corruption boundary (Architecture R11).
   carpentry contract's takes the furniture, its fittings and fixing sets, the wood finishes, and each own design's cut
   list (D64).
 
-#### 4.4.4 The building (placed in)
+#### 4.4.4 The property and the building (placed in)
 
-The building is the root of *placed in*: building › storey › room or **exterior area** › building element › placement
+The **property** (the plot with its buildings and site) is the root of *placed in*: property › building › storey › room or
+**exterior area** › building element › placement (D80)
 (§2, D67). A placement may sit in a parent placement and move with it (D58). A placement's **setting** (interior or
 exterior) follows from where it is placed; an exterior product carries a **weather rating** (D67). A product with at
 least one placement is **in use**; with none, **offered**, and complete in every respect (D59). The **default set** is
@@ -528,7 +529,9 @@ A product may be made up of other products, each with its own maker's code, pric
 its modules; a kitchen is its cabinets, worktop and fittings); its parts are counted by their trades and resolved within
 the composite (D49). A composite may be described by **function**, independent of any maker, and resolved into a
 **maker's series** by the catalogue engine; a series that cannot fill it as laid out is reported, never forced (D58).
-Fasteners never stand alone: they travel as a **fixing set** (lines of class, size and count) in the base layer's
+*Contains* links products only; a product's own parts are bodies of its part model, read from it by the bills of
+materials and cut lists, and a record carries the relation in its base layer as `contains: [{ product, version, count }]`
+(D80). Fasteners never stand alone: they travel as a **fixing set** (lines of class, size and count) in the base layer's
 quantities (D59).
 
 #### 4.4.6 The product record

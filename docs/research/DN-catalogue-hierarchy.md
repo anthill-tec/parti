@@ -2,7 +2,7 @@
 
 **Status:** reference, generated 2026-11-30 (owner, 30 November 2026). It records where the classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1785), and the owner's review of the tree (PRD-parti D67 to D71), with the products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
 
-**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `ea3c74e 2026-11-30`; how to read them: its DN-014), its class ids mapped onto Parti's.
+**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `cb534a4 2026-11-30`; how to read them: its DN-014), its class ids mapped onto Parti's.
 
 ## 1. Four relations, four structures (D62, D70)
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | **is a** | the classification: what a thing physically is | the branches and classes of §3 |
 | **has layer** | each layer a trade's view of the catalogue: a selection of classes and the attributes the trade expects (D71); layers overlap, so a water heater is seen by Electrical and Plumbing | each class's layers in §3 |
-| **placed in** | the building as root: building › storey › room or exterior area › building element › placement | the pilot's placements (in use) |
+| **placed in** | the property as root (D80): property › building › storey › room or exterior area › building element › placement | the pilot's placements (in use) |
 | **contains** | composites: a kitchen of cabinets, a worktop and their fittings; a point of a plate and modules | bills of materials walk it |
 
 A **finish** is an attribute of a surface zone and of a product's material slot, its value a finish record from the finish catalogue (Finishes), and a facet that filters the whole tree (D69). The **setting** (interior, exterior) is a facet too (D67); exterior things are located by exterior areas: facade (north, south, east, west elevations); roof; terrace and balcony; entrance and porch; compound (garden, driveway, parking, boundary wall and gate); utility yard.
@@ -22,13 +22,13 @@ A **finish** is an attribute of a surface zone and of a product's material slot,
 | Structure | interior and exterior | — | 11 | 0 | building elements: what the building is made of and modelled in CAD, never bought; attributes, no maker or price (D69) |
 | Openings | interior and exterior | — | 6 | 9 | the opening and recess are building elements (holes); the door, gate, window and skylight that fill them are products |
 | Finishes | interior and exterior | — | 11 | 0 | the finish catalogue: the records a finish attribute takes its value from (a surface zone's, a product's material slot's); finish is also a facet that filters the whole tree (D69) |
-| Fixtures | interior and exterior | — | 33 | 27 | chosen for the room in their own right (D59, D63); each carries its utilities as layers |
+| Fixtures | interior and exterior | — | 34 | 29 | chosen for the room in their own right (D59, D63); each carries its utilities as layers |
 | Fittings | interior and exterior | Hardware | 13 | 7 | there only because something else needs it: joins, mounts or operates a fixture or a run; and the runs (D59, D63) |
 | Furniture | interior | — | 12 | 23 | fitted or loose, an attribute (D48); the group Cabinetry is what the cabinet maker builds to the room, carrying the Carpentry layer (D79) |
 | Decor and accessories | interior | Props, Decor, Accessories | 5 | 6 | loose: placed in the renderer from asset packs, never linked into the CAD model (D47, D48) |
 | Landscape | exterior | — | 4 | 0 | — |
 
-**8 branches, 95 classes, 72 products** defined by the pilot (34 in use, 38 offered). Layers by default: Electrical (Power); Plumbing (Water); Gas; Data (Communications, Low voltage); Ventilation (Air); Carpentry (Joinery, Cabinetry); Tiling; Painting.
+**8 branches, 96 classes, 74 products** defined by the pilot (38 in use, 36 offered). Layers by default: Electrical (Power); Plumbing (Water); Gas; Data (Communications, Low voltage); Ventilation (Air); Carpentry (Joinery, Cabinetry); Tiling; Painting.
 
 ## 3. The tree
 
@@ -155,6 +155,10 @@ Chosen for the room in their own right (D59, D63); each carries its utilities as
   - **Fan** `fixtures.equipment.fan` → `IfcFan · NOTDEFINED` (product; layers Ventilation, Electrical; sub types: ceiling fan, exhaust fan)
     - ceiling fan: Energion Groove Regulator BLDC ceiling fan (`crompton_fan_energion_groove_regulator`) · Crompton Energion · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
   - **Air terminal** `fixtures.equipment.air-terminal` → `IfcAirTerminal · NOTDEFINED` (product; layers Ventilation)
+- *Mirrors*:
+  - **Wall mirror** `fixtures.mirrors.wall-mirror` → `IfcFurniture · USERDEFINED` (product; sub types: framed mirror)
+    - framed mirror: Wall mirror (`anthill_wall_mirror`) · Anthill Design Studio · own-design · fitted · in use (4) · 3 versions (3 modelled) · own-design
+    - framed mirror: Wall mirror, stainless steel frame (`anthill_wall_mirror_steel`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
 
 ### Fittings (aliases: Hardware)
 
@@ -194,13 +198,13 @@ Fitted or loose, an attribute (D48); the group Cabinetry is what the cabinet mak
     - wall unit: Emora kitchen wall cabinet (`anthill_kitchen_wall_cabinet`) · Emora, by Anthill Design Studio · own-design · fitted · in use (3) · 3 versions (3 modelled) · own-design
   - **Vanity unit** `furniture.cabinetry.vanity-unit` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; sub types: basin unit, mirror cabinet)
     - basin unit: Emora vanity unit (`anthill_vanity_unit_emora`) · Emora, by Anthill Design Studio · own-design · fitted · in use (5) · 5 versions (5 modelled) · own-design, stand-in
-    - mirror cabinet: Emora mirror cabinet (`anthill_mirror_cabinet`) · Emora, by Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
+    - mirror cabinet: Emora mirror cabinet (`anthill_mirror_cabinet`) · Emora, by Anthill Design Studio · own-design · fitted · in use (4) · 1 version (1 modelled) · stand-in
   - **Storage cabinet** `furniture.cabinetry.storage-cabinet` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; sub types: tall cupboard, base unit, dressing unit, desk unit, media cabinet)
-    - base unit: Emora base unit (`anthill_storage_base_unit_emora`) · Emora, by Anthill Design Studio · own-design · fitted · in use (1) · 5 versions (1 modelled) · own-design
+    - base unit: Emora base unit (`anthill_storage_base_unit_emora`) · Emora, by Anthill Design Studio · own-design · fitted · in use (4) · 4 versions (4 modelled) · own-design
     - desk unit: Emora desk unit (`anthill_storage_desk_unit_emora`) · Emora, by Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
     - dressing unit: Emora dressing unit (`anthill_storage_dressing_unit_emora`) · Emora, by Anthill Design Studio · own-design · fitted · in use (3) · 2 versions (2 modelled) · own-design
     - media cabinet: Emora hi-fi cabinet (`anthill_media_cabinet_emora`) · Emora, by Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
-    - tall cupboard: Emora tall cupboard (`anthill_storage_tall_cupboard_emora`) · Emora, by Anthill Design Studio · own-design · fitted · offered · 2 versions (0 modelled) · own-design
+    - tall cupboard: Emora tall cupboard (`anthill_storage_tall_cupboard_emora`) · Emora, by Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
   - **Shelving** `furniture.cabinetry.shelving` → `IfcFurniture · SHELF` (product; layers Carpentry; sub types: wall shelving)
     - wall shelving: Emora wall shelving (`anthill_wall_shelving_emora`) · Emora, by Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
   - **Worktop** `furniture.cabinetry.worktop` → `IfcSystemFurnitureElement · WORKSURFACE` (product; layers Carpentry)

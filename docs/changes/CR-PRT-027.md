@@ -12,7 +12,7 @@
 
 In the prototype the target project wrote its building declaration by hand. From 0.1.0 Parti **derives a draft**
 (`parti.building/1`) from the model, the project agent labels it and the user **confirms or corrects** it surface by
-surface; the confirmed declaration becomes a building revision under the same rules (PRD-domain §2.7). Rooms are not
+surface; a room label or use read from a drawing is a **proposal** until the owner confirms it (D80); the confirmed declaration becomes a building revision under the same rules (PRD-domain §2.7). Rooms are not
 bodies, so the derivation takes the data tables' rooms (CR-PRT-024) as its rooms, and finds the rest in the model. The
 domain is pure (R1).
 
