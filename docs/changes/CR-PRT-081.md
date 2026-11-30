@@ -51,9 +51,10 @@ built. The report is all the orchestrator keeps.
 
 ### §S4 The model runner
 
-A port `ModelRunner` with two adapters: the **Claude Code runner** (the user's own Claude Code login, as a subprocess,
-for Anthropic Max accounts) and an **API provider** (a LangChain chat model with a key from the environment); a
-scripted fake serves the tests. The runner is chosen in `parti.toml`, by default for all roles and optionally per role;
+A port `ModelRunner` with two adapters, both model APIs called by Parti's own agents (D75: no Claude Code runner): the
+**Anthropic API** and an **OpenAI-compatible endpoint**, each a LangChain chat model with its key's environment variable
+named in `parti.toml`; a scripted fake serves the tests. The harness owns each agent's context: LangChain v1 middleware
+gives the summarisation of long runs and prompt caching where the provider supports it. The runner is chosen in `parti.toml`, by default for all roles and optionally per role;
 no credential is stored by Parti.
 
 ## Acceptance criteria

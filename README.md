@@ -87,8 +87,8 @@ JohnnyHouse is its first user, and the test bed for Parti's library.
   (phases, step kinds, checks, gates, the correction loop), with Parti's agent definitions and skills, drives the CAD
   system, Blender and Unreal. It and the tools generalised from the prototype's scripts (the step cycle, and a
   translator per application, SolidCraft first) ship as the `parti` Python library, which every project imports. It
-  hides the programming from the architect or designer. The model is chosen in Settings: the Anthropic API, an
-  OpenAI-compatible endpoint, or the user's own installed Claude Code, signed in with their own subscription.
+  hides the programming from the architect or designer. The model is chosen in Settings: the Anthropic API or an
+  OpenAI-compatible endpoint, called by Parti's own harness.
 - **Agent-first interface.** `parti-axi` installs Parti, sets it up inside a target project, and gives an
   agent every action a person has, including joining a live session. A Pi plugin wakes the agent when the
   user acts.
@@ -113,7 +113,7 @@ their order and the target dates are held on the Crucible board.
 | Document | What it holds |
 |---|---|
 | [`docs/Architecture.md`](docs/Architecture.md) | Overview; Part A, the domain-driven logical architecture; Part B, the system architecture |
-| [`docs/research/PRD-parti.md`](docs/research/PRD-parti.md) | The design contract: the owner's decisions (D1–D74, the roadmap among them), requirements, open questions |
+| [`docs/research/PRD-parti.md`](docs/research/PRD-parti.md) | The design contract: the owner's decisions (D1–D75, the roadmap among them), requirements, open questions |
 | [`docs/research/PRD-domain.md`](docs/research/PRD-domain.md) | The domain: building, design and catalogue (reviewed, 0.1.0 slice) |
 | [`docs/research/DN-ubiquitous-language.md`](docs/research/DN-ubiquitous-language.md) | The living glossary: the business language |
 | [`docs/research/DN-test-strategy.md`](docs/research/DN-test-strategy.md) | How Parti is tested |
