@@ -259,9 +259,18 @@ How Parti is built and run: the technical components are defined here, not in Pa
                                                  │  adapters out (v1): local files               │
                                                  │  adapters out (later): EntityStore · Nai      │
                                                  └───────────────────────────────────────────────┘
+                                                         ▲ commands · ▼ events (R12)
+   NAI (operations and data, D74)                ┌──────────── AGENT HARNESS (Python) ───────────┐
+   ordered event history · registry ── handle ─▶ │  LangGraph graph: owns the control flow (D74) │
+   routes by duration class         ── resume ─▶ │  Parti's own role and trade agents (D76)      │
+   checkpoint · replay · views  ◀─ step events ─ │  model port: Anthropic · OpenAI-compat. (D75) │
+                                                 └───────────────────────────────────────────────┘
 
    CAD · Blender · Unreal editor  ◀── their own agent interfaces ── PIPELINE TOOLS (Python)
 ```
+
+The **harness** owns the workflow's control flow; **Nai** keeps the events and is the single path by which they reach
+the harness (D74, D76; R14, R15).
 
 ## B2. System rules
 
@@ -272,6 +281,8 @@ How Parti is built and run: the technical components are defined here, not in Pa
 | R9 | The domain is implemented as pure TypeScript with no imports beyond the schema's generated types; types for every stack are generated from the one schema (R5). | D8, NFR-1, NFR-6 |
 | R10 | Between stages only adapters change; the domain, the schema and the page do not. | D9 |
 | R12 | **Components talk by message passing** (owner, 29 November 2026; D57). Wherever the domain's definitions apply, components and their subcomponents (the gateway, the harness and its role agents, the catalogue engine, the engines, the plugins) exchange the domain's messages (commands, events, queries and their replies, R5) as request-and-reply RPC, inside their own APIs as well as between processes; only the transport differs (an in-process dispatcher, a WebSocket, Nai's bus), so a component can move behind the bus, or onto the server, without its API changing; this is what lets Parti host some components remotely and others on the user's machine. | D29, D35, R5, D57 |
+| R14 | **One owner of the workflow's control flow; the events through Nai** (owner, 30 November 2026; D74, D76). The harness's LangGraph graph alone holds the order of steps and their preconditions, the gates, the correction loop and the variants; Nai keeps the run's events (their order and causality, staleness as a view, checkpoint and replay) and is the single path by which events reach the harness: `handle` for short events, answered inline, and `resume` for long steps and gates, reported back by events, routed by each step's declared duration class. No call is held open across a long run or a person's wait, and every call carries an idempotency key. | D74, D76, D77 |
+| R15 | **The harness runs its own agents** (owner, 30 November 2026; D75, D76). Every role and trade agent is Parti's own code on plain LangGraph, with LangChain v1 middleware for the context economy, calling a model API (the Anthropic API or an OpenAI-compatible endpoint) through the model port; no agent's task is handed to an outside agent product. | D43, D72, D75, D76 |
 
 ## B3. Components
 
@@ -283,7 +294,7 @@ How Parti is built and run: the technical components are defined here, not in Pa
 | `adapters-local` | TypeScript | ports | Catalogue from the target project's records; designs as an event log and a snapshot in a file. |
 | `page` | TypeScript, VanJS | `schema` | One page, two presentations (D22): in the designer edition, the **Parti Project Environment**: the **guided chat** with the project agent (through the harness, D21; it follows the embedded workflow and guides the design workflow) beside the workflow view, the **asset browser** (0.1.0: the catalogue browser, detail and shortlist), the zone editor and the conditions controls; in the client viewer, the offered options as an in-world panel with smart menus. Its state is a projection of the shared state. Works as overlay, VR panel and plain browser tab. |
 | `mock-scene` | TypeScript | `schema` | Stands in for Unreal: draws surfaces and zones, reports picks. The test partner. |
-| `parti` (library, D27) | Python, LGPL-3.0-only | `schema` (the generated Python types and validation) | The architectural SDK every target project imports. Modules: `parti.workflow` (the workflow-definition model, step kinds, step cycle, checks and check results, gates, the correction loop, D26); `parti.harness` (D21, D43, D44: the LangGraph builder that compiles a workflow definition; the orchestrator, which briefs the role agents at their steps and keeps their reports; the role catalogue (sheet reader, CAD builder, model checker in 0.1.0; a maker and a checker per later phase; catalogue intake; the auditor; the Nai agents, D29), each role's skills, tools and write rights; the authoring skills; the model runner port; MCP client connections to SolidCraft, Blender and Unreal; checkpoints and memory behind ports); `parti.project_tools` (D44: a project's own checks, generators and readers, written by the roles, reviewed by a checker and registered); `parti.axi` (D16: the AXI output shared by `parti-axi` and the scripts); `parti.scripts` (D27: the complete scripts installed into a project); `parti.catalogue` (catalogue tools: validate and build from records in Parti's format, which the project's own agent translates its records into; colour tags, thumbnails, picture orientation); `parti.tools` (generalised from the prototype's scripts: declared transforms (D25), selectors, rule tables with counts, checks with the worst value, the human-use checks (D42), declarations); `parti.translators` (one per application: SolidCraft, Blender, Unreal, the PDF reader); `parti.converters` (plan onboarding: incoming designs into Parti's metadata, D26); `parti.templates` (project types and templates, D30); `parti.units` (D25). A project customises by data and by extending step kinds, never by forking. |
+| `parti` (library, D27) | Python, LGPL-3.0-only | `schema` (the generated Python types and validation) | The architectural SDK every target project imports. Modules: `parti.workflow` (the workflow-definition model, step kinds, step cycle, checks and check results, gates, the correction loop, D26); `parti.harness` (D21, D43, D44, D72, D74 to D77: the LangGraph builder that compiles a workflow definition, its graph the sole owner of the control flow (one thread per run; gates as interrupts; the correction loop and variants as jumps and forks); the orchestrator, which briefs the role agents at their steps and keeps their reports; the role catalogue (sheet reader, CAD builder, model checker in 0.1.0; a maker and a checker per later phase; catalogue intake; the auditor; the Nai agents, D29), each role's skills, tools and write rights; the trades, each with its layer and its team of trade agents (D72); Parti's own agents on plain LangGraph with LangChain v1 middleware (D76); the authoring skills; the model runner port with two adapters, the Anthropic API and an OpenAI-compatible endpoint (D75); the endpoint Nai's provider calls, `handle` and `resume` (D76, D77); MCP client connections to SolidCraft, Blender and Unreal; checkpoints and memory behind ports); `parti.project_tools` (D44: a project's own checks, generators and readers, written by the roles, reviewed by a checker and registered); `parti.axi` (D16: the AXI output shared by `parti-axi` and the scripts); `parti.scripts` (D27: the complete scripts installed into a project); `parti.catalogue` (catalogue tools: validate and build from records in Parti's format, which the project's own agent translates its records into; colour tags, thumbnails, picture orientation); `parti.tools` (generalised from the prototype's scripts: declared transforms (D25), selectors, rule tables with counts, checks with the worst value, the human-use checks (D42), declarations); `parti.translators` (one per application: SolidCraft, Blender, Unreal, the PDF reader); `parti.converters` (plan onboarding: incoming designs into Parti's metadata, D26); `parti.templates` (project types and templates, D30); `parti.units` (D25). A project customises by data and by extending step kinds, never by forking. |
 | `parti-axi` | Python (installed with `uv`) | `parti` library; gateway (over its local interface and agent API) | Installer, scaffold (and adoption of an existing project in place, FR-AXI-2), agent commands, workflow guide; session verbs (state, watch, command) and a Pi plugin that wakes the agent (D16, FR-AXI-8, FR-AXI-9). Follows the AXI standard (<https://axi.md/>, D16): TOON output, next steps after every output, structured errors and exit codes, no prompts, live state with no arguments, a dry run and a flag for every question. |
 | `plugins/solidcraft` (D34; 0.2.0) | Rust: a WebAssembly component and a native server | `schema`, the endpoint definition | Parti's SolidCraft plugin: the component inside SolidCraft (ids and classes as plugin data, checks, table import, one-step builds) and the native WebSocket server beside it, SolidCraft's endpoint on the bus, driving the running application through its control protocol. |
 | `plugins/blender` (D37; 0.3.0) | Python, a Blender extension | `schema`, the `parti` library's Blender translator, the endpoint definition | Blender's endpoint, served in process on the main thread (timers with a window, its own loop headless); transfer, restore, apply by rule, compose, stills and films, variants. |
@@ -325,7 +336,14 @@ Carpentry and Electrical come first (CR-PRT-088, 0.2.0).
 | In the background, on the server beside Nai | catalogue maintainer, bus engineer (repair pipelines and connector configurations when a source changes, D55) | `nai test`; the project's owner for a change to what the catalogue holds | 0.5.0 |
 
 The harness compiles the workflow definition (A6) into its LangGraph graph; the graph's state is a projection of the
-workflow run, and LangGraph's own checkpointer holds the agent's state only, never the project's. Ports (R2) are
+workflow run, and LangGraph's own checkpointer holds the agent's state only, never the project's. **The graph alone owns
+the control flow** (R14): one LangGraph thread per run, a gate an interrupt that waits on the person's decision, the
+correction loop a jump back to the step that owns the data, a variant a fork from a checkpoint. **The agents are Parti's
+own** (R15): each built per step with exactly that step's skills and tools, on plain LangGraph, LangChain v1 middleware
+giving summarisation, prompt caching and human approval of chosen tool calls; LangChain's Deep Agents SDK is kept behind
+the agent port and re-assessed at the review of 0.2.0 (D76). The choice rests on an assessment of Nai and LangChain
+against the workflow's demands (30 November 2026): LangGraph fits the control flow and the agents, Nai the events, their
+order, the schemas and the integration, so each owns its half (D74). Ports (R2) are
 implemented by adapters: local files in version one, EntityStore and Nai later (B6).
 
 ## B4. How a change travels, and the message bus
@@ -340,6 +358,16 @@ Assigning a finish, version one:
 6. A link that joins late receives a snapshot, then events from that sequence number.
 
 The same path serves the CLI: `parti-axi` sends the command and prints the events or the refusal.
+
+**Into the harness (R14; D74, D76, D77).** Events reach the harness only through Nai, which wraps it as an **agentic
+provider** (a library plugin of Nai's Agent kind, written by Nai's team from Parti's requirements spec,
+`research/DN-nai-creq-harness-provider.md`). A stage keyed by the run routes each step's events by its **duration class**:
+**short** events by `handle`, answered inline and typed per call; **long** steps and **gates** by `resume`, accepted at once,
+the harness reporting `step-progress` and `step-completed` back through its endpoint. A call delivers events to a run; the
+run's graph decides what they mean. Each run has its own provider session (its LangGraph thread id); every call carries an
+idempotency key (run, step, attempt), so Nai's replay after a restart never repeats a step. In 0.1.0 the harness runs
+locally, the gateway delivering the same events through the in-process dispatcher (R12); Nai takes over in 0.2.0
+(CR-PRT-089).
 
 **The message bus and the applications (D29).** The fan-out of step 4 is the bus. Each system (SolidCraft,
 Blender, Unreal Engine, and Parti's own gateway and harness) serves a WebSocket endpoint, and Nai's one generic
@@ -437,8 +465,8 @@ registry-ready from 0.1.0, so each move changes adapters only.
 
 | Layer | What runs there | How |
 |---|---|---|
-| Interaction (near real time) | The validation rules (the domain, R1), the agentic workflows and skills (D21), and the work with the CAD system, Blender and Unreal Engine | The applications' Python APIs, alongside their MCP servers, driven through the LangChain SDK |
-| Operations | Queued operations kept consistent in time: the forward chain's follow-up actions (D19), the message bus between Parti and the applications (D29), background RAG and data-preprocessing pipelines | Nai: its queues and ordering per key, pipelines in its DSL |
+| Interaction (near real time) | The validation rules (the domain, R1), the agentic workflows and skills (D21) with the workflow's control flow (R14, D74), Parti's own agents (R15), and the work with the CAD system, Blender and Unreal Engine | LangGraph and LangChain v1 middleware in the harness; the applications' Python APIs, alongside their MCP servers |
+| Operations | Queued operations kept consistent in time: the forward chain's follow-up actions (D19), the message bus between Parti and the applications (D29), the workflow run's event history and the single path of events into the harness (R14, D74, D76), background RAG and data-preprocessing pipelines | Nai: its queues and ordering per key, pipelines in its DSL, the harness's agentic provider (D77) |
 | Data | The system of record, retrieval, the knowledge base, session context, the file catalogue, geospatial data, telemetry events (usage, timings such as NFR-11's responsiveness, agent runs), and later their distillation for data mining (a secondary need, D9) | Nai and EntityStore |
 
 **Nai, the platform in the middle (D29).** Between Parti's own processes (gateway, harness), the applications, the
@@ -546,6 +574,12 @@ architects, designers or users.
 
 | Term | Meaning |
 |---|---|
+| Agentic provider | Nai's way of calling an agent from a pipeline: a library plugin of its Agent kind with a manifest of call sites; the harness is one (D73, D77). |
+| `handle`, `resume` | The harness provider's two call shapes: `handle` answers a short event inline; `resume` accepts a long step's or a gate's events at once, the result following as events (D76). |
+| Idempotency key | The (run, step, attempt) a call carries, so a repeat (after a replay) is answered with the first result and never run twice (R6, D76). |
+| Thread, interrupt, checkpointer | LangGraph's run of a graph with its saved state; a pause that waits for an outside answer (a gate); the store of a thread's checkpoints, holding the agent's state only (D74). |
+| Middleware | LangChain v1's hooks around an agent's model and tool calls: summarisation, prompt caching, human approval (D76). |
+| Model port | The harness's port to a model API, with the Anthropic API and an OpenAI-compatible endpoint as adapters and a scripted fake for tests (D75). |
 | Page | The browser interface (TypeScript, VanJS): overlay, VR panel or browser tab. |
 | Gateway | The local Bun process the page, the scene adapter, `parti-axi` and agents connect to. |
 | Scene adapter | Whatever connects a 3D scene to the gateway: the mock scene, or the Unreal plugin. |
