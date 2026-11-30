@@ -16,6 +16,7 @@ release. Items marked **DM-n** are decisions for the owner; the text shows the r
 | 2026-11-23 | First draft, for 0.1.0. |
 | 2026-11-24 | **Version 0.4, re-sliced for the roadmap** (PRD-parti D33, owner): 0.1.0 is the building from CAD. §1 rewritten; §2.6 the model and its inventory (DM-12); §2.7 the derived declaration; §2.1a labels from the model; §4.4 0.1.0 ships the first level of every branch; §6 model revisions; §7 and §8 the new message families and logs; §11 widened to the first three phases. The design (§3), the finishes catalogue (§4.1 to §4.3), setting-out and quantities move to 0.2.0, the conditions to 0.4.0; their text stays as the draft for those releases, re-reviewed before each. |
 | 2026-11-24 | From the storyboard review (owner): elements and labels (§2.1a); zones defined by a selection and labelled (§3.2); the product model and the classification (§4.4, DM-10, PRD-parti D32), so 0.1.0's finish records are structured as form, build-up, appearance and quantities; interaction events (§5, §7); the Workflow context's 0.1.0 slice (§11, DM-11); version 0.3. |
+| 2026-11-30 | §4.4: hardware, fixing sets, in use and offered, origin apart from maker (PRD-parti D59, owner). |
 | 2026-11-29 | §3.3: placements nest; §4.4: composites by function, counting units inherited (PRD-parti D58, owner). |
 | 2026-11-29 | §4.4: the catalogue engine, called with the layers each engine needs (PRD-parti D53, owner). |
 | 2026-11-29 | §4.4: finish options in the base layer, pointing to looks in the Material layer by name (Mainline's reading of D49 and D51, confirmed to the pilot, #1729). |
@@ -498,6 +499,12 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   within the composite. A composite may be described by **function**, independent of any maker (a plate of four
   modules: a two-way switch, a 16 A socket, a USB charger), and resolved into a **maker's series** by the catalogue
   engine; a series that cannot fill it as laid out is reported, never forced (D58).
+- **Hardware, fixing sets, in use and offered, origin** (owner, 30 November 2026; PRD-parti D59): hardware is a branch
+  of its own; a hardware item is a product only when seen, chosen, priced or needed by a trade; fasteners travel as a
+  **fixing set** (lines of what, size, count) in the base layer's quantities; a purpose-made fixture is one product; a
+  mechanism enters as one product. The catalogue holds products **in use** and products **offered** for swapping, both
+  full records. A product records its **origin** (a maker's product or our own design, with the source project) apart
+  from its **maker** (the studio for its own designs).
 - **Organised by room; layer blocks** (owner, 29 November 2026; PRD-parti D50): the catalogue is organised by room type
   (the declaration's room uses), then the classification, then the products, a product filed under each room type it
   serves by its id, its record kept once. Beside the base layer, each product layer (construction, joinery, plumbing,

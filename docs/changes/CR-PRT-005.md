@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59; FR-CAT-1
 
 ## Context
 
@@ -43,6 +43,7 @@ analysis re-checks them.
 | **Furniture** | Seat → `IfcFurniture` · `CHAIR`; Sofa → `SOFA`; Table → `TABLE`; Desk → `DESK`; Bed → `BED`; Storage → `USERDEFINED` |
 | **Services** | Power outlet → `IfcOutlet` · `POWEROUTLET`; Data outlet → `IfcOutlet` · `DATAOUTLET`; Switch → `IfcSwitchingDevice` · `TOGGLESWITCH`; Dimmer → `IfcSwitchingDevice` · `DIMMERSWITCH`; Air terminal → `IfcAirTerminal` · `NOTDEFINED`; Fan → `IfcFan` · `NOTDEFINED`; Appliance → `IfcElectricAppliance` · `NOTDEFINED` (its predefined type from the product: `FRIDGE_FREEZER`, `DISHWASHER`, …); Conduit → `IfcCableCarrierSegment` · `CONDUITSEGMENT`; Conduit fitting → `IfcCableCarrierFitting` · `BEND` (`TEE`, `JUNCTION` by sub type); Junction box → `IfcJunctionBox` · `POWER` (D58) |
 | **Props and decoratives** (owner, 28 November 2026; D47) | Tableware, Kitchenware, Bottles and jars, Books, Ornaments → `IfcFurniture` · `USERDEFINED` (their names as object type) |
+| **Hardware** (owner, 30 November 2026; D59) | Mounting hardware → `IfcDiscreteAccessory` · `BRACKET` (`ANCHORPLATE`, `SHOE` by sub type); Door and window hardware → `IfcDiscreteAccessory` · `USERDEFINED` (`LOCK` for locks); Cabinet hardware → `IfcDiscreteAccessory` · `USERDEFINED`; Fasteners → `IfcMechanicalFastener` · `BOLT` (`SCREW`, `ANCHORBOLT`, … by sub type) |
 | **Landscape** | Planting → `IfcGeographicElement` · `VEGETATION`; Terrain → `IfcGeographicElement` · `TERRAIN`; Paving → `IfcSlab` · `PAVING`; Fence → `IfcRailing` · `FENCE` |
 | **Finishes** | Tile, Wood veneer, Laminate, Paint, Metal, Exposed, Glaze → `IfcCovering`, the predefined type **by the surface covered**: floor `FLOORING`, wall `CLADDING`, ceiling `CEILING` |
 
@@ -104,7 +105,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] `classification.json` validates against `classification.schema.json`; ids are unique; every `parent` exists; the tree has no cycle.
 - [ ] `classById("joinery").aliases` includes `Cabinetry` and `classById("sanitary-ware").aliases` includes `Sanitaryware`; a search by an alias finds its class.
 - [ ] (D58) `resolve` gives a conduit product its class's counting unit overridden to length (3 m lengths), while a junction box keeps `each` from its class; `services.conduit` maps to `IfcCableCarrierSegment` · `CONDUITSEGMENT`.
-- [ ] The ten branches exist (Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Landscape, Props and decoratives, Finishes), and each has the first-level classes the owner approved at the spec review.
+- [ ] The eleven branches exist (Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Hardware, Landscape, Props and decoratives, Finishes), and each has the first-level classes the owner approved at the spec review.
 - [ ] Every class below a branch root names an IFC entity and a predefined type found in the test's list of IFC 4.3 names (names only, taken from the published enumerations); every `USERDEFINED` type carries an `objectType`.
 - [ ] `ifcOf("finishes.tile", { surface: "floor" })` gives `IfcCovering` · `FLOORING`; on a wall `CLADDING`; on a ceiling `CEILING`.
 - [ ] `isA("sanitary-ware.wc", "sanitary-ware")` is true; `isA("sanitary-ware.wc", "furniture")` is false; `ancestors` returns the chain to the root.
@@ -119,6 +120,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] (D52) A list of texture samples keyed by id: a variant adding one sample and overriding another by id resolves to the product's samples plus the added one with the override, each naming its node; a whole (unkeyed) list set on the variant replaces the product's; a variant naming a finish option for one of two slots gets the default option on the other.
 - [ ] (D53) `resolve(variant, ["base", "material"])` returns the base and Material layers only, with no `render` or `electrical` keys; `resolve(variant, ["electrical"])` on a product without that layer returns an empty block, not an error.
 - [ ] A product with a `layers.electrical` block validates it against a registered test schema for the electrical layer (a voltage and a power draw); a block for an unregistered layer is invalid (`unknown-layer`); a product without layers is valid.
+- [ ] (D59) A product records `origin` (`maker-product` or `own-design`, with `sourceProject` when designed elsewhere) apart from `maker`, and a `status` of `in-use` or `offered`; a purpose-made fixture's `fixingSet` (lines of class, size and count, such as four `hardware.fasteners` anchor bolts M10 × 100) validates and its lines are in the base layer's quantities.
 - [ ] A product naming an unknown class is invalid (`unknown-class`); a paint whose class is `finishes.tile` is invalid (`class-mismatch`).
 - [ ] A paint without `sheen` is invalid (`missing-field`); a metal with `metallic` 1.5 is invalid (`invalid-value`); a paint `effect` of one colour is invalid (`invalid-value`).
 - [ ] Two veneers sharing a scan with different stains are two products whose main colours are their stains' colours, naming the same `scan.id`; a laminate with a colour and no scan is valid and `provisional`, and with a scan is not.
