@@ -512,9 +512,14 @@ boundary is an anti-corruption boundary (Architecture R11).
   properties motion and physics need (density, friction, mass); the **Render layer** holds meshes and asset references,
   motion definitions, physics and collision, and each renderer's realisation hints, reading the Material layer. Every
   material slot named anywhere in a record exists once in its Material layer (`unknown-slot`). **Finish options stay in
-  the base layer**, beside the product variants that name them, each pointing to a look in the Material layer by name. A slot's finish names its **finish record** by id (`finish: { id,
+  the base layer**, beside the product variants that name them, each pointing to a look in the Material layer by name. A slot carries a standard **slot role** (exterior, interior, counter top, …) and may be per face or per front where a
+  finish set needs it (D83). A slot's finish names its **finish record** by id (`finish: { id,
   catalogue, alternatives }`, D69), and the look's colour and roughness are derived from that record, never kept as a
-  second copy (the pilot's #1820 does the same).
+  second copy (the pilot's #1820 does the same). A finish record states its **swatch scale** (the real millimetres its
+  picture covers, or unknown; D83).
+- **Finish sets** (D83, Design context): the designer's named choice of one finish record per slot role, with the room
+  types and classes it suits, applied across products at once and checked by the designer's rules; the end user chooses
+  between them as configurations (D65), and the world builder packs each as a texture pack.
 - Each layer's attributes are **optional, with defaults**. A subdomain's module (electrical planning, plumbing layout)
   adds its layer's blocks to the building's elements and to placements as well (a room's circuits, a wall's runs), as an
   addition, never a change to the base model or to another layer (D50). An **engine** reads only the layers it declares.

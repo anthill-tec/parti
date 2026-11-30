@@ -131,6 +131,9 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Orphaned placement | A placement whose zone or surface is gone; flagged for the user to re-place or drop (D19). | Design |
 | Placement | A product put on an element, a surface or a zone, with its details (for a finish: laying pattern, grout, offset, rotation). A placement may have a parent placement and move with it (D58). (Generalises "assignment".) | Design |
 | Laying pattern | How the tiles of a placement are set out: stack (grid) or an offset bond (half, third), at 0 or 90 degrees; herringbone and diagonal later. | Design |
+| Finish set | The designer's named choice of one finish record per slot role (exterior, interior, counter top), with the room types and classes it suits, applied across products at once and checked by the designer's rules; chosen by the end user as a configuration and packed by the world builder as a texture pack (D83). Alias *finish bundle*; plain *bundle* is the client bundle. | Design |
+| Slot role | The standard role of a material slot across products (exterior, interior, counter top, …), by which a finish set addresses many products (D83). | Catalogue |
+| Swatch scale | The real size a finish record's picture covers, in millimetres, or unknown (a maker's printed swatch, a stone photograph) (D83). | Catalogue |
 | Scheme | A named, saved set of placements that can be applied again ("Bath 1, scheme A"). | Design |
 | Shortlist | Products set aside, each with a note and, optionally, its target: the room, surface and role (base, band, border, feature) it is chosen for. | Design |
 | Setting-out | How a placement's grid is fixed on its zone: a rule (centre, full start, manual), the origin it gives and the edge cuts it leaves. Data of the placement. | Design |
@@ -326,3 +329,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-30 | Added Property; Placed in and Contains sharpened; Fixtures gains Mirrors (D80). |
 | 2026-11-30 | Added Space (D81). |
 | 2026-12-01 | Added Stone (D82). |
+| 2026-12-01 | Added Finish set, Slot role, Swatch scale (D83). |
