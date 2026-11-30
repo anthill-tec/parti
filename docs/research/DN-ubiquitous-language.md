@@ -55,7 +55,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Fixing set | The fasteners a product or placement needs, as lines of what, size and count (four anchor bolts M10 × 100), counted in the bills of materials, never as products one by one (D59). | Catalogue |
 | In use, offered | Said of a product in the catalogue: in use, placed by default in the building and the world; or offered, held as a full record and packed for swapping (D59). | Catalogue |
 | Origin | Where a product comes from: a maker's product, or our own design (with the project it was designed in); recorded apart from its maker (D59). | Catalogue |
-| Composite product | A product made up of other products, each with its own maker's code, price and variants, following the maker's system: an electrical point of a plate and its modules, a kitchen unit of its carcass, doors and hinges ; it may be described by function, independent of any maker, and resolved into a maker's series (D49, D58). | Catalogue |
+| Composite product | A product that **contains** other products (the part-of relation, D62): made up of other products, each with its own maker's code, price and variants, following the maker's system: an electrical point of a plate and its modules, a kitchen unit of its carcass, doors and hinges ; it may be described by function, independent of any maker, and resolved into a maker's series (D49, D58). | Catalogue |
 | Maker's series | A maker's range of matching products, such as a switch and socket series with its plates and modules; a composite described by function is resolved into one (D58). | Catalogue |
 | Product variant | What a maker sells of a product: size, kind and finish, with its own price and page, standing on one of the product's versions (D49). *Proposed*: the makers' word is "variant", which names the designer's alternative here. | Catalogue |
 | Finish option | A choice a product offers: the material slot it applies to and the finish it switches that slot to (D49). | Catalogue |
@@ -269,3 +269,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-30 | Added Fixture, Fitting; Hardware narrowed; Props and decoratives renamed Decor and accessories (D47, D59). |
 | 2026-11-30 | Work-contract role renamed Trade; Trade, Subdomain and branch kept apart (D60). |
 | 2026-11-30 | Added Carpentry (Joinery renamed), Cut list; Trade's bill of materials across its subdomains (D61). |
+| 2026-11-30 | Composite product tied to the *contains* relation; the four relations between products named (D62, Architecture A8). |

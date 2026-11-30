@@ -187,6 +187,19 @@ variant, placement; D52, D56), whichever engine asks. Agents work the same way: 
 layers its role needs (D43, D53), and maintenance agents keep the sources and pipelines behind the catalogue engine
 current (D55).
 
+**Four relations between products** (owner, 30 November 2026; PRD D62), each with one meaning:
+
+| Relation | Between | Example | Used for |
+|---|---|---|---|
+| **is a** | a product and its class | the WC is a Sanitary ware › WC | attributes inherited down the classification (D52) |
+| **contains** | a product and the products it is made of | a kitchen unit contains its carcass, doors and cabinet fittings; a point its plate and modules | bills of materials walk down it (D49) |
+| **placed in** | an instance and its parent instance | the fan on its bracket on the beam | position and movement (D58) |
+| **has layer** | a product and a subdomain's block | an appliance's electrical layer | each engine reads its layers (D50, D51) |
+
+The classification, the subdomains and the trades are **linked, not nested**: a branch is owned by a subdomain, a subdomain
+serves one or more trades, and a trade's bill of materials gathers the products of the subdomains it serves and walks their
+*contains* links (D60, D61). Inheritance follows *is a* only; *contains* and *placed in* never pass attributes down.
+
 **Why it is architecture, not data modelling.** Each future capability then costs one schema, one engine and its
 agents' skills, tested on its own, while the base model, the catalogue and the other subdomains stay untouched; the
 releases after 1.0.0 add subdomains rather than rework the model.

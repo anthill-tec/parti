@@ -499,6 +499,9 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   within the composite. A composite may be described by **function**, independent of any maker (a plate of four
   modules: a two-way switch, a 16 A socket, a USB charger), and resolved into a **maker's series** by the catalogue
   engine; a series that cannot fill it as laid out is reported, never forced (D58).
+- **Four relations** (owner, 30 November 2026; PRD-parti D62): *is a* (product to class; inheritance), *contains* (a product
+  made up of products; bills of materials walk it), *placed in* (an instance in a parent instance), *has layer* (one block
+  per subdomain). Classification, subdomains and trades are linked, not nested.
 - **Fixtures and fittings, hardware, fixing sets, in use and offered, origin** (owner, 30 November 2026; PRD-parti
   D59): a fixture is a fitted product a room is furnished or served with; a fitting joins, mounts or operates a fixture or
   a run and sits in the branch of its subdomain (cabinet fittings in Carpentry, door and window fittings in Openings); a Hardware
