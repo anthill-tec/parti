@@ -53,4 +53,4 @@ A `quantities` query (scope: whole design, a room, or a finish) answers through 
 ## Non-goals
 
 Prices and cost estimates; paint litres and sheet counts (need coverage and sheet sizes in the catalogue); bills of
-materials grouped by work-contract role (later).
+materials grouped by trade (later).

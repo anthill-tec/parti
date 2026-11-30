@@ -302,7 +302,7 @@ offset (x, y) of the pattern's origin, rotation (0 or 90 degrees) (FR-DES-2).
 - A zone holds at most one placement; placing again replaces it (the replaced placement stays in the history).
 - **Placements nest** (owner, 29 November 2026; PRD-parti D58): a placement may have a parent placement (a point on the
   kitchen island, the island on the floor), positioned in its parent's frame and moving with it, like a scene graph; a
-  fitted product may require a change in its host, checked by the trade's rules.
+  fitted product may require a change in its host, checked by its subdomain's rules.
 - **Placements on parts come with the world builder** (DM-9, decided (owner, 23 November 2026)): a finish placed on a movable part (the
   louvre's slats, JohnnyHouse #1648) applies to every instance of the part, with its grain in the part's own frame so it
   follows a blade as it tilts. Parts arrive with their motion tables (PRD-parti D18); 0.1.0 places finishes on room
@@ -470,7 +470,7 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   review after 0.1.0; CR-PRT-005's types and `resolve` are its contract either way). One **shared catalogue** serves every
   target project; a project keeps its own placements, choices and project-only products, and may pin or override a
   shared product for itself (a project node in the attribute graph). Maker integrations (a maker's API, configurator or
-  PIM) are built by Parti in the engine on Nai's generic connectors (D56). The trades' layers carry their subdomains' attributes. Each
+  PIM) are built by Parti in the engine on Nai's generic connectors (D56). The other subdomains' layers carry their subdomains' attributes. Each
   layer's attributes are **optional, with defaults**, so a static product carries little in its Render layer and an
   object one can pick up carries its physics. Most state changes are updates of these attributes. (The aspects
   of the first draft of DM-10 are retired into these layers: appearance into Material, interaction and physical into
@@ -501,7 +501,7 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   engine; a series that cannot fill it as laid out is reported, never forced (D58).
 - **Fixtures and fittings, hardware, fixing sets, in use and offered, origin** (owner, 30 November 2026; PRD-parti
   D59): a fixture is a fitted product a room is furnished or served with; a fitting joins, mounts or operates a fixture or
-  a run and sits in its trade's branch (cabinet fittings in Joinery, door and window fittings in Openings); a Hardware
+  a run and sits in the branch of its subdomain (cabinet fittings in Joinery, door and window fittings in Openings); a Hardware
   branch keeps mounting fittings and fasteners; a hardware item is a product only when seen, chosen, priced or needed by a trade; fasteners travel as a
   **fixing set** (lines of what, size, count) in the base layer's quantities; a purpose-made fixture is one product; a
   mechanism enters as one product. The catalogue holds products **in use** and products **offered** for swapping, both
