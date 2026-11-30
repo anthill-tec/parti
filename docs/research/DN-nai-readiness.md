@@ -92,6 +92,7 @@ Drafted 24 November 2026 and **sent to Nai's Mainline over Sandesh as soon as Na
 | 6 Jan 2027 | 0.2.0 (CR-PRT-038, EntityStore for the design and the catalogue) | 5 (R1, R2), 6 (Q13), 7 (queries outside a pipeline, the event store for D19) |
 | 6 Jan 2027 | 0.2.0 (CR-PRT-076, derived views; CR-PRT-077, intake of finishes) | 16 (derived views), 17 (intake from outside sources) |
 | 6 Jan 2027 | 0.2.0 (CR-PRT-086, the catalogue's semantic search) | 18 (the embeddings pipeline) |
+| 6 Jan 2027 | 0.2.0 (CR-PRT-089, the workflow on Nai; CR-PRT-088, trade agents) | 21 (the workflow's definition in the registry, its run ordered in time, the harness as Nai's agentic provider) |
 | 5 Jan 2027 | the review after 0.1.0 (where the catalogue engine is built, PRD-parti D54) | 19 (the catalogue engine in Nai) |
 | 4 Jan 2027 | 0.2.0 (CR-PRT-074, Parti's SolidCraft plugin and its endpoint) | 10 (SolidCraft's endpoint configured) |
 | 25 Jan 2027 | 0.3.0 (CR-PRT-044, Blender through Nai) | 10 (Blender's endpoint configured) |
