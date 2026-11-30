@@ -48,7 +48,7 @@ Skills (D43), each in the trade's words and the display units:
 
 | Trade | Layer's selection (D71) | Expected attributes (in 0.2.0) | Agents | Skills |
 |---|---|---|---|---|
-| **Carpentry** | Furniture, Cabinet fitting, Panelling, Skirting, Wood veneer, Laminate, Fasteners | board (type, thickness), edging, grain, build-up | carpentry estimator (maker), carpentry checker | bill of materials, cut list, estimate, check |
+| **Carpentry** | Furniture › Cabinetry (D79), Cabinet fitting, Panelling, Skirting, Wood veneer, Laminate, Fasteners | board (type, thickness), edging, grain, build-up, the ladder chassis of floor-standing cabinets (D79) | carpentry estimator (maker), carpentry checker | bill of materials, cut list, estimate, check |
 | **Electrical** | Lighting, Switches and outlets but the data outlet, Electric appliance, Distribution board, Pump, Fan, Conduit, Conduit fitting, Junction box | load (W), voltage, circuit, phase | electrical estimator (maker), electrical checker | bill of materials, estimate, check |
 
 ### §S4 The workflow's binding

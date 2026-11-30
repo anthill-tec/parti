@@ -461,7 +461,7 @@ One versioned tree of **classes** in Parti's words (D32, D70). Every product, fi
 | **Finishes** | tile, wood veneer, laminate, paint, metal, exposed, glaze, roof covering, coping, panelling, skirting | finish records (the finish catalogue) |
 | **Fixtures** | chosen for the room in their own right, in five groups: Sanitary ware, Lighting, Switches and outlets, Appliances, Equipment | products |
 | **Fittings** | there only because something else needs it: cabinet, door and window, and mounting fittings, fasteners, conduit and pipe fittings, junction boxes, valves, regulators, and the runs (conduit, pipe, gutter, downpipe) | products |
-| **Furniture** | fitted or loose: wardrobe, kitchen cabinet, vanity unit, storage cabinet, chest of drawers, shelving, worktop, seat, sofa, table, desk, bed | products |
+| **Furniture** | fitted or loose; the group **Cabinetry** (built to the room: wardrobe, kitchen cabinet, vanity unit with its basin unit and mirror cabinet, storage cabinet, shelving, worktop; D79), and chest of drawers, seat, sofa, table, desk, bed | products |
 | **Decor and accessories** | loose things that dress a room: tableware, kitchenware, bottles and jars, books, ornaments | products |
 | **Landscape** | planting, terrain, paving, fence | products |
 
@@ -473,7 +473,7 @@ One versioned tree of **classes** in Parti's words (D32, D70). Every product, fi
 - **Classes** map to an IFC entity type and predefined type (IFC 4.3, ISO 16739-1:2024; `IfcCovering` · `FLOORING`), and
   their attributes to IFC property sets by a declared mapping; Uniclass 2015 or OmniClass codes may be carried as
   references. A class's ids follow its path (`fixtures.sanitary-ware.wc`, `fittings.cabinet-fitting`); a class carries
-  **aliases** (*Hardware* for Fittings; *Carpentry*, *Joinery* and *Cabinetry* for Furniture), sub types (D50), a default
+  **aliases** (*Hardware* for Fittings; *Carpentry* and *Joinery* for Furniture's group Cabinetry, D79), sub types (D50), a default
   **setting** (interior, exterior or both, D67), the default **layers** that select it (§4.4.3), and a default counting
   unit. A new class is a change the owner approves. An object the project's rules cannot place is **unclassified**, never
   put in a class by guess.
@@ -492,7 +492,7 @@ boundary is an anti-corruption boundary (Architecture R11).
   machine joins Plumbing). So layers overlap while each product sits in one class: a **water heater** is an electric
   appliance seen by Electrical (its load and circuit) and by Plumbing (its connection size and pressure).
 - **Layers of version 1:** Electrical (the electrician; the Power utility), Plumbing (the plumber; the Water utility), Gas
-  (the gas fitter), Data (the network installer), Ventilation (the Air utility), Carpentry (the carpenter: furniture,
+  (the gas fitter), Data (the network installer), Ventilation (the Air utility), Carpentry (the carpenter: cabinetry,
   cabinet fittings, panelling, skirting, wood veneer, laminate, fasteners), and the finishing trades' (tiling, painting).
   A **utility** is a supply the building is served with (Power, Data, Water, Gas, Air); its trade's layer selects what
   provisions it, pipes, fittings and fixtures alike.
