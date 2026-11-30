@@ -465,10 +465,10 @@ One versioned tree of **classes** in Parti's words (D32, D70). Every product, fi
 
 | Branch | What it holds | Kind |
 |---|---|---|
-| **Structure** | wall, partition, slab, roof slab, roof, column, beam, lintel, stair, ramp, railing | building elements |
+| **Structure** | wall, partition, slab, roof slab, roof, column, beam, lintel, stair, ramp | building elements |
 | **Openings** | the opening and recess (holes in the structure); the door, gate, window and skylight that fill them | building elements; products |
 | **Finishes** | tile, stone (D82), wood veneer, laminate, paint, metal, exposed, glaze, roof covering, coping, panelling, skirting | finish records (the finish catalogue) |
-| **Fixtures** | chosen for the room in their own right, in six groups: Sanitary ware, Lighting, Switches and outlets, Appliances, Equipment, Mirrors (D80) | products |
+| **Fixtures** | chosen for the room in their own right, in seven groups: Sanitary ware, Lighting, Switches and outlets, Appliances, Equipment, Mirrors (D80), Railings (D84) | products |
 | **Fittings** | there only because something else needs it: cabinet, door and window, and mounting fittings, fasteners, conduit and pipe fittings, junction boxes, valves, regulators, and the runs (conduit, pipe, gutter, downpipe) | products |
 | **Furniture** | fitted or loose; the group **Cabinetry** (built to the room: wardrobe, kitchen cabinet, vanity unit with its basin unit and mirror cabinet, storage cabinet, shelving, worktop; D79), and chest of drawers, seat, sofa, table, desk, bed | products |
 | **Decor and accessories** | loose things that dress a room: tableware, kitchenware, bottles and jars, books, ornaments | products |

@@ -2,7 +2,7 @@
 
 **Status:** reference, generated 2026-12-01 (owner, 30 November 2026). It records where the classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1785), and the owner's review of the tree (PRD-parti D67 to D71), with the products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
 
-**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `bf899ef 2026-12-01`; how to read them: its DN-014), its class ids mapped onto Parti's.
+**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `cc39e7c 2026-12-01`; how to read them: its DN-014), its class ids mapped onto Parti's.
 
 ## 1. Four relations, four structures (D62, D70)
 
@@ -19,16 +19,16 @@ A **finish** is an attribute of a surface zone and of a product's material slot,
 
 | Branch | Setting | Aliases | Classes | Products defined | Note |
 |---|---|---|---|---|---|
-| Structure | interior and exterior | — | 11 | 0 | building elements: what the building is made of and modelled in CAD, never bought; attributes, no maker or price (D69) |
+| Structure | interior and exterior | — | 10 | 0 | building elements: what the building is made of and modelled in CAD, never bought; attributes, no maker or price (D69) |
 | Openings | interior and exterior | — | 6 | 9 | the opening and recess are building elements (holes); the door, gate, window and skylight that fill them are products |
 | Finishes | interior and exterior | — | 12 | 0 | the finish catalogue: the records a finish attribute takes its value from (a surface zone's, a product's material slot's); finish is also a facet that filters the whole tree (D69) |
-| Fixtures | interior and exterior | — | 34 | 29 | chosen for the room in their own right (D59, D63); each carries its utilities as layers |
+| Fixtures | interior and exterior | — | 36 | 29 | chosen for the room in their own right (D59, D63); each carries its utilities as layers |
 | Fittings | interior and exterior | Hardware | 13 | 7 | there only because something else needs it: joins, mounts or operates a fixture or a run; and the runs (D59, D63) |
 | Furniture | interior | — | 12 | 23 | fitted or loose, an attribute (D48); the group Cabinetry is what the cabinet maker builds to the room, carrying the Carpentry layer (D79) |
 | Decor and accessories | interior | Props, Decor, Accessories | 5 | 6 | loose: placed in the renderer from asset packs, never linked into the CAD model (D47, D48) |
 | Landscape | exterior | — | 4 | 0 | — |
 
-**8 branches, 97 classes, 74 products** defined by the pilot (38 in use, 36 offered). Layers by default: Electrical (Power); Plumbing (Water); Gas; Data (Communications, Low voltage); Ventilation (Air); Carpentry (Joinery, Cabinetry); Tiling; Painting.
+**8 branches, 98 classes, 74 products** defined by the pilot (38 in use, 36 offered). Layers by default: Electrical (Power); Plumbing (Water); Gas; Data (Communications, Low voltage); Ventilation (Air); Carpentry (Joinery, Cabinetry); Tiling; Painting.
 
 ## 3. The tree
 
@@ -48,7 +48,6 @@ Building elements: what the building is made of and modelled in CAD, never bough
 - **Lintel** `structure.lintel` → `IfcBeam · LINTEL` (building element)
 - **Stair** `structure.stair` → `IfcStair · NOTDEFINED` (building element)
 - **Ramp** `structure.ramp` → `IfcRamp · NOTDEFINED` (building element)
-- **Railing** `structure.railing` → `IfcRailing · BALUSTRADE` (building element)
 
 ### Openings
 
@@ -160,6 +159,9 @@ Chosen for the room in their own right (D59, D63); each carries its utilities as
   - **Wall mirror** `fixtures.mirrors.wall-mirror` → `IfcFurniture · USERDEFINED` (product; sub types: framed mirror)
     - framed mirror: Wall mirror (`anthill_wall_mirror`) · Anthill Design Studio · own-design · fitted · in use (4) · 3 versions (3 modelled) · own-design
     - framed mirror: Wall mirror, stainless steel frame (`anthill_wall_mirror_steel`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
+- *Railings*:
+  - **Handrail** `fixtures.railings.handrail` → `IfcRailing · HANDRAIL` (product; sub types: post-and-rail, wall-mounted)
+  - **Guard rail** `fixtures.railings.guard-rail` → `IfcRailing · GUARDRAIL` (product; sub types: bar railing, glass balustrade)
 
 ### Fittings (aliases: Hardware)
 
