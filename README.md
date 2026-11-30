@@ -32,7 +32,7 @@ interior designers, and the **client viewer**, a self-contained walkthrough view
 builds and hands to the consumer, packaged with that project's options, stills and films.
 
 At its heart is the **asset browser**. Across every class of product (finishes, structure, openings, joinery,
-sanitary ware, lighting, furniture, services, landscape, props and decoratives) you find and choose what goes into the building, place it on
+sanitary ware, lighting, furniture, services, landscape, decor and accessories) you find and choose what goes into the building, place it on
 the model's walls, floors and parts, count what to buy by trade, and see it in the walkthrough at any time of day and
 in any weather. Its first layer is the **finish tool**: point at a wall, browse finishes (tiles, wood veneers,
 laminates, paints, metals and more), set them out as a tiler would and apply one. The page and the 3D scene always show

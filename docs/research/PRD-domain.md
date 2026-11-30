@@ -485,7 +485,7 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   flag and an empty motion slot; the definitions come with the world builder (0.4.0).
 - **Fitted and loose** (owner, 28 November 2026; PRD-parti D48): a fitted product (cabinetry and joinery, sanitary ware,
   doors, windows, built-ins) is modelled or linked in the CAD model; a loose one (furniture, free-standing appliances,
-  props and decoratives) comes from an asset pack and is placed in the renderer. A look may belong to faces as well as
+  decor and accessories) comes from an asset pack and is placed in the renderer. A look may belong to faces as well as
   bodies, and a product's mesh keeps one material slot per look.
 - **Product, version, product variant** (owner, 29 November 2026; PRD-parti D49): a product has **versions** (each a
   geometry) and **product variants** (each what the maker sells: size × kind × finish, with its price, MRP, discount and page, pointing at
@@ -499,8 +499,10 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   within the composite. A composite may be described by **function**, independent of any maker (a plate of four
   modules: a two-way switch, a 16 A socket, a USB charger), and resolved into a **maker's series** by the catalogue
   engine; a series that cannot fill it as laid out is reported, never forced (D58).
-- **Hardware, fixing sets, in use and offered, origin** (owner, 30 November 2026; PRD-parti D59): hardware is a branch
-  of its own; a hardware item is a product only when seen, chosen, priced or needed by a trade; fasteners travel as a
+- **Fixtures and fittings, hardware, fixing sets, in use and offered, origin** (owner, 30 November 2026; PRD-parti
+  D59): a fixture is a fitted product a room is furnished or served with; a fitting joins, mounts or operates a fixture or
+  a run and sits in its trade's branch (cabinet fittings in Joinery, door and window fittings in Openings); a Hardware
+  branch keeps mounting fittings and fasteners; a hardware item is a product only when seen, chosen, priced or needed by a trade; fasteners travel as a
   **fixing set** (lines of what, size, count) in the base layer's quantities; a purpose-made fixture is one product; a
   mechanism enters as one product. The catalogue holds products **in use** and products **offered** for swapping, both
   full records. A product records its **origin** (a maker's product or our own design, with the source project) apart
@@ -531,7 +533,7 @@ to an IFC entity type and predefined type (IFC 4.3, ISO 16739-1:2024; `IfcCoveri
 IFC property sets by a declared mapping; Uniclass 2015 or OmniClass codes may be carried as references. A new class is a
 change the owner approves. **0.1.0 ships the first level of every branch** (owner, 24 November 2026, PRD-parti D33), so
 the model's objects can be tagged: Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Landscape,
-Props and decoratives (owner, 28 November 2026; PRD-parti D47), each with its first-level classes, and the **Finishes** branch (Tile, Wood veneer, Laminate, Paint, Metal, Exposed,
+Decor and accessories (owner, 28 November 2026; PRD-parti D47), each with its first-level classes, and the **Finishes** branch (Tile, Wood veneer, Laminate, Paint, Metal, Exposed,
 Glaze; mapped to `IfcCovering`), each class mapped to its IFC entity type, as data in the schema (CR-PRT-005). Deeper
 levels and the materials beyond those named grow with their layers (0.2.0, 0.5.0).
 
