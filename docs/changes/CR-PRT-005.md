@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59, D60, D61; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59, D60, D61, D63; FR-CAT-1
 
 ## Context
 
@@ -38,7 +38,7 @@ analysis re-checks them.
 | **Structure** | Wall → `IfcWall` · `STANDARD`; Partition → `IfcWall` · `PARTITIONING`; Slab → `IfcSlab` · `FLOOR`; Roof slab → `IfcSlab` · `ROOF`; Roof → `IfcRoof` · `NOTDEFINED`; Column → `IfcColumn` · `COLUMN`; Beam → `IfcBeam` · `BEAM`; Lintel → `IfcBeam` · `LINTEL`; Stair → `IfcStair` · `NOTDEFINED`; Ramp → `IfcRamp` · `NOTDEFINED`; Railing → `IfcRailing` · `BALUSTRADE` |
 | **Openings** | Door → `IfcDoor` · `DOOR`; Gate → `IfcDoor` · `GATE`; Window → `IfcWindow` · `WINDOW`; Skylight → `IfcWindow` · `SKYLIGHT`; Opening → `IfcOpeningElement` · `OPENING`; Recess → `IfcOpeningElement` · `RECESS`; Door and window fitting → `IfcDiscreteAccessory` · `USERDEFINED` (`LOCK` for locks; D59) |
 | **Carpentry** (renamed from Joinery, owner, 30 November 2026; D61; aliases *Joinery*, *Cabinetry*) | Kitchen cabinet, Wardrobe, Vanity unit → `IfcFurniture` · `USERDEFINED` (their names as object type); Shelving → `IfcFurniture` · `SHELF`; Worktop → `IfcSystemFurnitureElement` · `WORKSURFACE`; Panelling → `IfcCovering` · `CLADDING`; Skirting → `IfcCovering` · `SKIRTINGBOARD`; Cabinet fitting → `IfcDiscreteAccessory` · `USERDEFINED` (D59) |
-| **Sanitary ware** | WC → `IfcSanitaryTerminal` · `TOILETPAN`; Wash basin → `WASHHANDBASIN`; Shower → `SHOWER`; Bath → `BATH`; Sink → `SINK`; Bidet → `BIDET`; Tap → `IfcValve` · `FAUCET`; Floor drain → `IfcWasteTerminal` · `FLOORTRAP` |
+| **Sanitary ware** | WC → `IfcSanitaryTerminal` · `TOILETPAN`; Wash basin → `WASHHANDBASIN`; Shower → `SHOWER`; Bath → `BATH`; Sink → `SINK`; Bidet → `BIDET`; Tap → `IfcValve` · `FAUCET`; Floor drain → `IfcWasteTerminal` · `FLOORTRAP`; Bathroom accessory (towel ring and rail, paper holder, soap dish, robe hook, mirror cabinet) → `IfcDiscreteAccessory` · `USERDEFINED` (D63); a shower screen is a sub type of Shower |
 | **Lighting** | Downlight → `IfcLightFixture` · `DIRECTIONSOURCE`; Pendant, Wall light, Lamp → `IfcLightFixture` · `POINTSOURCE`; Strip light → `IfcLightFixture` · `USERDEFINED` |
 | **Furniture** | Seat → `IfcFurniture` · `CHAIR`; Sofa → `SOFA`; Table → `TABLE`; Desk → `DESK`; Bed → `BED`; Storage → `USERDEFINED` |
 | **Services** | Power outlet → `IfcOutlet` · `POWEROUTLET`; Data outlet → `IfcOutlet` · `DATAOUTLET`; Switch → `IfcSwitchingDevice` · `TOGGLESWITCH`; Dimmer → `IfcSwitchingDevice` · `DIMMERSWITCH`; Air terminal → `IfcAirTerminal` · `NOTDEFINED`; Fan → `IfcFan` · `NOTDEFINED`; Appliance → `IfcElectricAppliance` · `NOTDEFINED` (its predefined type from the product: `FRIDGE_FREEZER`, `DISHWASHER`, …); Conduit → `IfcCableCarrierSegment` · `CONDUITSEGMENT`; Conduit fitting → `IfcCableCarrierFitting` · `BEND` (`TEE`, `JUNCTION` by sub type); Junction box → `IfcJunctionBox` · `POWER` (D58) |
@@ -121,6 +121,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] (D53) `resolve(variant, ["base", "material"])` returns the base and Material layers only, with no `render` or `electrical` keys; `resolve(variant, ["electrical"])` on a product without that layer returns an empty block, not an error.
 - [ ] A product with a `layers.electrical` block validates it against a registered test schema for the electrical layer (a voltage and a power draw); a block for an unregistered layer is invalid (`unknown-layer`); a product without layers is valid.
 - [ ] (D59) A product records `origin` (`maker-product` or `own-design`, with `sourceProject` when designed elsewhere) apart from `maker`, and a `status` of `in-use` or `offered`; a purpose-made fixture's `fixingSet` (lines of class, size and count, such as four `hardware.fasteners` anchor bolts M10 × 100) validates and its lines are in the base layer's quantities.
+- [ ] (D63) A version records its `geometrySource` (`maker-3d`, `maker-mesh-rebuilt`, `own-from-drawings`, `stand-in`); a stand-in version is shown and never priced (a price on it is invalid, `stand-in-priced`); a part model named by two products is invalid (`model-in-two-products`).
 - [ ] A product naming an unknown class is invalid (`unknown-class`); a paint whose class is `finishes.tile` is invalid (`class-mismatch`).
 - [ ] A paint without `sheen` is invalid (`missing-field`); a metal with `metallic` 1.5 is invalid (`invalid-value`); a paint `effect` of one colour is invalid (`invalid-value`).
 - [ ] Two veneers sharing a scan with different stains are two products whose main colours are their stains' colours, naming the same `scan.id`; a laminate with a colour and no scan is valid and `provisional`, and with a scan is not.

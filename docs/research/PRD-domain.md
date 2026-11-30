@@ -499,6 +499,11 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   within the composite. A composite may be described by **function**, independent of any maker (a plate of four
   modules: a two-way switch, a 16 A socket, a USB charger), and resolved into a **maker's series** by the catalogue
   engine; a series that cannot fill it as laid out is reported, never forced (D58).
+- **Part models** (owner, 30 November 2026; PRD-parti D63): one version is one part model, with its **geometry source**
+  (the maker's 3D file, rebuilt from the maker's mesh, ours from the maker's drawings or pictures, or a stand-in); a part
+  model belongs to exactly one product; handed copies are versions of one product; a different drawing of the same thing
+  is a version, not another product; poses, dated copies and demonstration files are never catalogue models. A
+  **default set** is what is placed when the building is first furnished; a **stand-in** is shown, never priced.
 - **Four relations** (owner, 30 November 2026; PRD-parti D62): *is a* (product to class; inheritance), *contains* (a product
   made up of products; bills of materials walk it), *placed in* (an instance in a parent instance), *has layer* (one block
   per subdomain). Classification, subdomains and trades are linked, not nested.
