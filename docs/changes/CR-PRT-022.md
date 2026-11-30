@@ -36,7 +36,8 @@ Added to the schema (CR-PRT-002's pattern, registry names `parti.<context>.<mess
 `packages/domain/src/workflow/`: the **workflow definition** as data, shipped with the template
 `residential/single-family-home` (D30): the seven phases (D26) and, in 0.1.0, the steps of the first three, each with
 its step kind, the **agent roles** (one or more) and the **skills** that fulfil it (D43, D72; validated against the
-harness's role and skill catalogues; the skills are loaded into each agent when the step runs), its checklist and
+harness's role and skill catalogues; the skills are loaded into each agent when the step runs), its **duration class**
+(short, long or gate, D76; how its events reach the harness), its checklist and
 the view or editor it opens:
 
 | Phase | Step | Kind | Role (D43) | Opens | Checklist (checked by the domain: ✓) |
@@ -72,7 +73,7 @@ It yields `todo-ticked` for each item newly passing. The user ticks the others (
 ## Acceptance criteria
 
 - [ ] Each message of §S1 validates against its schema.
-- [ ] The definition for `residential/single-family-home` has seven phases, and the first three the seven steps of §S2 in order, each naming its kind, its agent roles and skills, and its view or editor; a step naming a role or a skill the harness does not have is refused when the definition loads (`unknown-role`, `unknown-skill`).
+- [ ] The definition for `residential/single-family-home` has seven phases, and the first three the seven steps of §S2 in order, each naming its kind, its agent roles and skills, its duration class, and its view or editor; a step naming a role or a skill the harness does not have is refused when the definition loads (`unknown-role`, `unknown-skill`).
 - [ ] Starting *Build from data* with facts naming feature groups `L0.walls` and `L0.slabs` yields `step-started`, a to-do for each, and a `show` of `model`.
 - [ ] Starting a second step while one is active is refused with `step-active`.
 - [ ] Completing *Calibrate the sheets* with a sheet uncalibrated is refused with `checklist-open` naming the item; with a caveat it completes and the caveat is in the event.

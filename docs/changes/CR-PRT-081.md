@@ -17,6 +17,9 @@ they run on. The orchestrator that briefs them at each step is CR-PRT-029.
 
 ## Scope
 
+The role agents are Parti's own code on plain LangGraph, with LangChain v1 middleware for the context economy (D76);
+LangChain's Deep Agents SDK is not used, and is re-assessed at the review of 0.2.0 behind the harness's agent port.
+
 ### §S1 Role definitions
 
 `parti.harness.roles`: a role is data (`packages/schema/v1/role.schema.json`, `parti.role/1`): its name, purpose, its

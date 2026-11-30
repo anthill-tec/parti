@@ -478,8 +478,11 @@ order of steps, their preconditions, the gates, the correction loop and the vari
 and causality, delivers each step's event data and derives staleness, so the step logic is never built twice; an event completing a
 step triggers the next step's agents. **Nai's agentic provider wraps the harness**: the harness is exposed to Nai as an
 agentic provider (a library plugin of Nai's Agent kind, with a manifest whose call sites are the workflow's steps), and
-Nai's pipeline calls each step with its event data, a provider session holding each run's context. Nai's checkpointing
-gives the run's recovery. The domain keeps the rules as plain
+Nai's pipeline calls each step with its event data, a provider session holding each run's context. **Two call shapes** (D76): `handle` for short events, answered inline;
+`resume` for long steps and gates, accepted at once and reported back by events; routed in the DSL by each step's
+declared duration class, every call idempotent; no call is held open across a long run or a person's wait. The harness's
+agents are Parti's own on plain LangGraph, with LangChain v1 middleware (D76). Nai's checkpointing gives the run's
+recovery. The domain keeps the rules as plain
 functions (R1) and checks Nai's ordering against them. Local in 0.1.0; on Nai from 0.2.0 (CR-PRT-089).
 
 **Three uses of Nai's DSL** (owner, 24 November 2026; PRD D41). **Routing** the events between the systems (the router,

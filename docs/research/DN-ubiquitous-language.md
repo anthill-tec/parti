@@ -215,6 +215,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Plan onboarding | The first phase: the project's design brought into Parti, guided by the project agent: drawing PDFs, renders (texture and style cues), later other design tools' files, converted into Parti's metadata (D26). | Workflow |
 | Phase | A broad, ordered, gated part of the workflow: Plan onboarding, Model, Declare, Design, Present, World, Deliver. Its order is data the owner may change (D26). | Workflow |
 | Step | One unit of work within a phase, an instance of a step kind, run through the step cycle. Its definition names the agent roles and the skills that fulfil it; the skills are loaded into each agent when the step runs (D26, D72). | Workflow |
+| Duration class | How long a step's work lasts, declared on its definition: short (answered at once), long (minutes or more) or gate (waiting on a person); it decides how the step's events reach the harness (D76). | Workflow |
 | Step kind | One of the twelve kinds every step is an instance of: intake, build from data, consolidate, declare, transfer, restore after transfer, apply by rule, derive, compose the scene, choose, render or package, trial (D26). | Workflow |
 | Step cycle | What every step does: read the sources, write the data, generate, apply, check against the expected numbers, checkpoint, record; on a failed check, fix the data, never the output (D26). | Workflow |
 | Check | A measurement that proves a step worked, with its pass rule (body count and bounds exact; layer area equals room area). | Workflow |
@@ -312,3 +313,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-30 | Narrowed to the latest definitions (owner): added Classification, Branch, Is a, Has layer, Placed in, Contains, Information layer; Product class renamed Class; Layer, Layer block, Subdomain, Trade, Product, Catalogue, Fitted and loose, Fixture, Fitting, Decor and accessories, Attribute graph, Asset browser, Material and Render layers rewritten; Hardware and Utilities removed (aliases only) (D70, D71). |
 | 2026-11-30 | Trade widened (professions; synonym *profession*); added Trade agent; Step names its agents and skills (D72). |
 | 2026-11-30 | Workflow definition and Workflow run: registered and ordered on Nai (D73). |
+| 2026-11-30 | Added Duration class (D76). |

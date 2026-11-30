@@ -6,7 +6,7 @@
 **Depends on:** CR-PRT-022, CR-PRT-029, CR-PRT-038
 **Labels:** workflow, nai, schema, events
 **Phase:** 0.2.0 · wave 9
-**Design reference:** `docs/research/PRD-parti.md` D26, D29, D41, D72, D73, D74; `docs/research/DN-nai-readiness.md` §5 items 15, 21; `docs/Architecture.md` A4 R1, B2 R12, B6
+**Design reference:** `docs/research/PRD-parti.md` D26, D29, D41, D72, D73, D74, D76; `docs/research/DN-nai-readiness.md` §5 items 15, 21; `docs/Architecture.md` A4 R1, B2 R12, B6
 
 ## Context
 
@@ -45,13 +45,18 @@ Nai's agentic provider capability wraps the harness (owner, 30 November 2026), a
 - **The provider:** the harness is declared in the workflow's pipeline as `provider harness: Agent` (business parameters
   only in the DSL block), its backing plugin and the harness's address in `nai.toml` (`[providers.harness] plugin =
   "<the Parti harness plugin>"`). The plugin is a `NaiPlugin` of the Agent kind, a thin client to the harness's API
-  (R12), whose **manifest** declares one call site (`FunctionSpec`) per step of the definition, each with its input and
-  output schemas, so `nai check` types every call. Who writes the plugin crate (Parti on Nai's plugin SDK, or a generic
+  (R12), whose **manifest** declares Nai's standard session call sites and **two call shapes** (D76): `handle({ session_id,
+  run, events, key })` for short events, answered inline, its result typed per call by Nai's `response_schema` from the
+  step's registered definition; and `resume({ session_id, run, step, events, key })` for long steps and gates, accepted
+  at once, the harness reporting back by `step-progress` and `step-completed` events. A project's adapted definition
+  therefore never needs a rebuilt plugin, and `nai check` still types every call. Who writes the plugin crate (Parti on Nai's plugin SDK, or a generic
   one from Nai's team) is asked in readiness item 21.
-- **Event data per step:** a pipeline stage keyed by the run receives the run's ordered events and, when a step's
-  preconditions hold, calls that step's call site with **the step's event data**; the harness briefs the step's agents
-  from it, their skills loaded (D72, CR-PRT-081), and returns the step's report as the call's typed result, emitted as
-  the next events.
+- **Event data per step, routed short and long** (D76): a pipeline stage keyed by the run receives the run's ordered
+  events and routes each by the **duration class** its step declares (short, long, gate; CR-PRT-022), each route with
+  its own capacity and backpressure; it calls `handle` or `resume` with **the step's event data**. The call delivers
+  events to the run, whose LangGraph graph decides what they mean (D74); the harness briefs the step's agents from them,
+  their skills loaded (D72, CR-PRT-081). **No call is held open across a long run or a person's wait**, and every call
+  carries an **idempotency key** (run, step, attempt), answered on a repeat with its first result (R6).
 - **Sessions:** Nai's provider instances are scoped to the stage worker, and keyed stages get per-key instances, so each
   run (the key) has its own provider instance and session holding its context; the harness's orchestrator and role
   agents run inside the call (Nai's providers are peers and do not call one another, so the orchestration stays in the
@@ -66,9 +71,11 @@ Nai's agentic provider capability wraps the harness (owner, 30 November 2026), a
 - [ ] (D74) The step order, preconditions and gates live only in the harness's graph: the pipeline's source holds no rule naming a step of the definition (reviewed at VERIFY), and *Build from data* is refused by the graph, not by Nai, before *Calibrate the sheets* completes.
 - [ ] A `correction-made` on a table behind *Build from data* emits `step-stale` for each later step that read it.
 - [ ] Replaying the run's stream through Parti's `evolveWorkflow` (R1) gives the same state as the run, and Parti's `decideWorkflow` agrees with every decision Nai's ordering made on a synthetic run of 50 events.
-- [ ] The harness's provider manifest lists a call site for each step of the definition, and `nai check` types a pipeline calling them; a call naming a step not in the manifest fails the check.
+- [ ] The harness's provider manifest declares `handle` and `resume`; `nai check` types a pipeline calling them, a `handle` result typed by the step's `response_schema`.
+- [ ] A short step's events are answered inline by `handle`; a long step's `resume` returns its acceptance within a second, and its `step-completed` arrives later as an event; a gate's `resume` holds no call while the gate is open.
+- [ ] A call repeated with the same idempotency key (as after a restart's replay) returns the first result, and the step is not run again.
 - [ ] Two runs keyed apart hold separate provider sessions: run A's context never appears in run B's brief.
-- [ ] A `step-completed` makes the pipeline call the next step's call site with that step's event data; the harness briefs the step's named agents with their skills loaded and the data in the brief, and returns its report (scripted runner).
+- [ ] Events routed by duration class reach the harness, which briefs the step's named agents with their skills loaded and the event data in the brief (scripted model).
 - [ ] After a restart mid-run, the run resumes from its last checkpoint and no completed step is briefed again.
 
 ## Estimated size
