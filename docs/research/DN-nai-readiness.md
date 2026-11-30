@@ -165,7 +165,9 @@ The items:
     checkpointed and rebuilt from the streams; how Parti tests such pipelines with `nai test`. Projections only: what
     changes Parti's records returns to Parti as a command.
 
-17. **Intake from outside sources** (D41), as CReqs where a connector is missing: source connectors for HTTP APIs and
+17. **Intake from outside sources** (D41; for makers' shade cards, the pilot found each maker needs its own page layout
+    reader, and a record is accepted only when checked against the maker's own index, a matching count being too weak,
+    JohnnyHouse #1820), as CReqs where a connector is missing: source connectors for HTTP APIs and
     feeds (polling, pagination, authentication with the secret held outside configuration) and for file drops,
     started on request by the harness's intake agents (request and reply) as well as on a schedule; the normalising
     pipelines are Parti's; each source's rate limits and terms recorded with what it brings. First for the finishes
