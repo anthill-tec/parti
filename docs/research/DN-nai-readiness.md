@@ -197,8 +197,10 @@ The items:
     ordering rules in the DSL (preconditions, a gate holding the next phase, a correction marking later steps stale), out-of-
     order events held or rejected with the rule; **the harness wrapped as an agentic provider** (the owner: Nai's provider
     capability will wrap Parti's custom harness and give each workflow step its event data): the manifest of call sites
-    for the harness's steps, the transport to the harness's API, a provider session per run, and the event data each call
-    carries; a step's completion triggering the next; checkpointing, rewind and
+    for the harness's steps (`provider harness: Agent`, its plugin in `nai.toml`; Nai's PRD-Provider-Architecture §4.7 and
+    PRD-Agent-Lifecycle-Scoping), the transport to the harness's API, whether Parti writes the plugin crate on Nai's plugin
+    SDK or Nai offers a generic HTTP agent plugin, per-run sessions through a stage keyed by the run, and the event data
+    each call carries; a step's completion triggering the next; checkpointing, rewind and
     restart for the run (item 15); how Parti tests it with `nai test`. Needed for 0.2.0 (CR-PRT-089).
 
 Parti asks for: a CReq id and a date for each item; Nai's release schedule; and a notice when each lands in an

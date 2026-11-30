@@ -36,13 +36,26 @@ steps after it stale. An event out of order is held or rejected with the rule th
 
 ### §S3 The harness as Nai's agentic provider; triggering and recovery
 
-Nai's agentic provider capability wraps the harness (owner, 30 November 2026): the harness is exposed to Nai as an
-**agentic provider** (a library plugin of Nai's Agent kind, a thin client to the harness's API, its manifest's call
-sites the workflow's steps as the harness defines them; Nai `DN-Agentic-Provider-As-Library-Plugin`). An event completing
-a step makes Nai's pipeline call the next step's call site with **the step's event data**; the harness briefs the step's
-agents from it, with their skills loaded (D72, CR-PRT-081), and returns the step's report as the call's result. A
-provider session per workflow run holds the run's context. The run's recovery uses Nai's checkpointing, rewind and restart (readiness
-item 15): a restart resumes from the last checkpointed event without repeating a completed step.
+Nai's agentic provider capability wraps the harness (owner, 30 November 2026), as Nai's documents describe it (Nai
+`docs/research/PRD-Provider-Architecture.md` §4.1, §4.7, §5; `PRD-Agent-Lifecycle-Scoping.md` §2 to §4;
+`DN-Agentic-Provider-As-Library-Plugin.md`):
+
+- **The provider:** the harness is declared in the workflow's pipeline as `provider harness: Agent` (business parameters
+  only in the DSL block), its backing plugin and the harness's address in `nai.toml` (`[providers.harness] plugin =
+  "<the Parti harness plugin>"`). The plugin is a `NaiPlugin` of the Agent kind, a thin client to the harness's API
+  (R12), whose **manifest** declares one call site (`FunctionSpec`) per step of the definition, each with its input and
+  output schemas, so `nai check` types every call. Who writes the plugin crate (Parti on Nai's plugin SDK, or a generic
+  one from Nai's team) is asked in readiness item 21.
+- **Event data per step:** a pipeline stage keyed by the run receives the run's ordered events and, when a step's
+  preconditions hold, calls that step's call site with **the step's event data**; the harness briefs the step's agents
+  from it, their skills loaded (D72, CR-PRT-081), and returns the step's report as the call's typed result, emitted as
+  the next events.
+- **Sessions:** Nai's provider instances are scoped to the stage worker, and keyed stages get per-key instances, so each
+  run (the key) has its own provider instance and session holding its context; the harness's orchestrator and role
+  agents run inside the call (Nai's providers are peers and do not call one another, so the orchestration stays in the
+  harness). `max_concurrency` in `nai.toml` bounds the runs served at once.
+- **Recovery:** Nai's checkpointing, rewind and restart (readiness item 15) resume a run from its last checkpointed event
+  without repeating a completed step.
 
 ## Acceptance criteria
 
@@ -51,7 +64,8 @@ item 15): a restart resumes from the last checkpointed event without repeating a
 - [ ] With the Model phase's gate undecided, a `step-started` of the Declare phase is held; after `gate-decided` approve it passes.
 - [ ] A `correction-made` on a table behind *Build from data* emits `step-stale` for each later step that read it.
 - [ ] Replaying the run's stream through Parti's `evolveWorkflow` (R1) gives the same state as the run, and Parti's `decideWorkflow` agrees with every decision Nai's ordering made on a synthetic run of 50 events.
-- [ ] The harness's provider manifest lists a call site for each step of the definition, and `nai check` types a pipeline calling them.
+- [ ] The harness's provider manifest lists a call site for each step of the definition, and `nai check` types a pipeline calling them; a call naming a step not in the manifest fails the check.
+- [ ] Two runs keyed apart hold separate provider sessions: run A's context never appears in run B's brief.
 - [ ] A `step-completed` makes the pipeline call the next step's call site with that step's event data; the harness briefs the step's named agents with their skills loaded and the data in the brief, and returns its report (scripted runner).
 - [ ] After a restart mid-run, the run resumes from its last checkpoint and no completed step is briefed again.
 
