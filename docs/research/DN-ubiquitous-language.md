@@ -91,6 +91,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Skill | One useful step an agent can take: it wraps one or more tools and changes the state of one thing the project holds (a source's calibration, a data table, a feature group in the model, a check result, the declaration) (D43). | — |
 | Building | The architectural model of one building: its geometry, referenced through labelled elements. The base every layer sits on. (Replaces "Model", which had three meanings.) | Building |
 | Room | A declared space of the building (a bathroom, a bedroom), with its id, name, storey and floor level. Rooms are declared before their surfaces. | Building |
+| Space | A part of a room with its own name and use (study space 1 and 2 in one study), declared by an outline inside the room's, without walls of its own; placements, room types and quantities may name it (D81). | Building |
 | Room use | What a room is for (bedroom, bathroom, porch, kitchen), with the names people call it by (aliases). A room may have several (an open-plan hall, kitchen and dining room) (D50). | Building |
 | Site area | A part of the site outside the rooms: the drive, the garden, the approach. | Building |
 | Exterior area | A part of the building's exterior that locates exterior surfaces and products, the counterpart of a room's uses: a facade by elevation, the roof, a terrace or balcony, the entrance and porch, the compound (a site area), a utility yard (D67). | Building |
@@ -140,7 +141,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Is a | The relation of a thing to its one class; the only relation along which attributes are inherited (D62, D70). | Catalogue |
 | Has layer | The relation of a product to each layer that selects it, adding the attributes that layer's trade expects (D62, D71). | Catalogue |
 | Property | The plot with its buildings and site; the root of *placed in* (D80). | Building |
-| Placed in | The relation of an instance to its parent: the property › building › storey › room or exterior area › building element › placement, and a placement in a parent placement (D58, D62, D80). | Design |
+| Placed in | The relation of an instance to its parent: the property › building › storey › room or exterior area › space › building element › placement, and a placement in a parent placement (D58, D62, D80). | Design |
 | Contains | The relation of a composite product to the other products it is made of, each with its own maker, code and price; never to the parts of one product, which are bodies of its part model. Carried in the base layer as `contains`; bills of materials and cut lists walk it (D49, D62, D80). | Catalogue |
 | Class | A node of the classification: Parti's own word for a kind of thing (Fixtures › Sanitary ware › WC), mapped to an IFC entity type; it decides the attributes inherited down the tree (*is a*), its sub types, default setting, default layers and counting unit. A class with classes under it is a group (Sanitary ware) (D32, D70). | Catalogue |
 | Form | A product's shape and dimensions (a tile 300 × 300 × 9 mm; a bottle of 750 ml) (DM-10). | Catalogue |
@@ -322,3 +323,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-30 | Blender removed from the pipeline (D78): Render, Render layer, Checkpoint and the systems' lists reworded. |
 | 2026-11-30 | Added Cabinetry, Vanity unit, Bathroom accessory, Ladder chassis; Storage cabinet and Carpentry reworded (D79). |
 | 2026-11-30 | Added Property; Placed in and Contains sharpened; Fixtures gains Mirrors (D80). |
+| 2026-11-30 | Added Space (D81). |

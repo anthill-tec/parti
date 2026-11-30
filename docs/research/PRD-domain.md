@@ -81,6 +81,9 @@ The building's base for the finishes layer: **rooms**, and the **surfaces** that
   frame's +Y) to true north; optional in 0.1.0, needed for compass questions, the sun position and map data (PRD-parti D24).
 - **Site area:** a part of the site outside the rooms (drive, garden, approach), with id, name, use and outline
   (optional in 0.1.0; for D24).
+- **Space** (owner, 30 November 2026; PRD-parti D81): a part of a room with its own name and use (a study with two study
+  spaces), declared by an outline inside the room's, without walls of its own; placements, room types and quantities may
+  name a space as well as a room.
 - **Exterior area** (owner, 30 November 2026; PRD-parti D67): the exterior's counterpart of a room's uses, locating exterior
   surfaces and products: facade (by elevation: north, south, east, west), roof, terrace and balcony, entrance and porch,
   compound (garden, driveway, parking, boundary wall and gate: the site areas above) and utility yard.
@@ -517,7 +520,7 @@ boundary is an anti-corruption boundary (Architecture R11).
 #### 4.4.4 The property and the building (placed in)
 
 The **property** (the plot with its buildings and site) is the root of *placed in*: property › building › storey › room or
-**exterior area** › building element › placement (D80)
+**exterior area** › space (optional, D81) › building element › placement (D80)
 (§2, D67). A placement may sit in a parent placement and move with it (D58). A placement's **setting** (interior or
 exterior) follows from where it is placed; an exterior product carries a **weather rating** (D67). A product with at
 least one placement is **in use**; with none, **offered**, and complete in every respect (D59). The **default set** is
