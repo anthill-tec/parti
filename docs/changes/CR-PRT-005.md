@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59, D60, D61, D63, D64; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59, D60, D61, D63, D64, D66; FR-CAT-1
 
 ## Context
 
@@ -37,7 +37,7 @@ analysis re-checks them.
 |---|---|
 | **Structure** | Wall → `IfcWall` · `STANDARD`; Partition → `IfcWall` · `PARTITIONING`; Slab → `IfcSlab` · `FLOOR`; Roof slab → `IfcSlab` · `ROOF`; Roof → `IfcRoof` · `NOTDEFINED`; Column → `IfcColumn` · `COLUMN`; Beam → `IfcBeam` · `BEAM`; Lintel → `IfcBeam` · `LINTEL`; Stair → `IfcStair` · `NOTDEFINED`; Ramp → `IfcRamp` · `NOTDEFINED`; Railing → `IfcRailing` · `BALUSTRADE` |
 | **Openings** | Door → `IfcDoor` · `DOOR`; Gate → `IfcDoor` · `GATE`; Window → `IfcWindow` · `WINDOW`; Skylight → `IfcWindow` · `SKYLIGHT`; Opening → `IfcOpeningElement` · `OPENING`; Recess → `IfcOpeningElement` · `RECESS`; Door and window fitting → `IfcDiscreteAccessory` · `USERDEFINED` (`LOCK` for locks; D59) |
-| **Carpentry** (renamed from Joinery, owner, 30 November 2026; D61; aliases *Joinery*, *Cabinetry*) | Kitchen cabinet, Wardrobe, Vanity unit → `IfcFurniture` · `USERDEFINED` (their names as object type); Shelving → `IfcFurniture` · `SHELF`; Worktop → `IfcSystemFurnitureElement` · `WORKSURFACE`; Panelling → `IfcCovering` · `CLADDING`; Skirting → `IfcCovering` · `SKIRTINGBOARD`; Cabinet fitting → `IfcDiscreteAccessory` · `USERDEFINED` (D59) |
+| **Carpentry** (renamed from Joinery, owner, 30 November 2026; D61; aliases *Joinery*, *Cabinetry*) | Kitchen cabinet, Wardrobe, Vanity unit, Storage cabinet (D66; sub types tall cupboard, base unit, dressing unit, desk unit) → `IfcFurniture` · `USERDEFINED` (their names as object type); Shelving → `IfcFurniture` · `SHELF`; Worktop → `IfcSystemFurnitureElement` · `WORKSURFACE`; Panelling → `IfcCovering` · `CLADDING`; Skirting → `IfcCovering` · `SKIRTINGBOARD`; Cabinet fitting → `IfcDiscreteAccessory` · `USERDEFINED` (D59) |
 | **Sanitary ware** | WC → `IfcSanitaryTerminal` · `TOILETPAN`; Wash basin → `WASHHANDBASIN`; Shower → `SHOWER`; Bath → `BATH`; Sink → `SINK`; Bidet → `BIDET`; Tap → `IfcValve` · `FAUCET`; Floor drain → `IfcWasteTerminal` · `FLOORTRAP`; Bathroom accessory (towel ring and rail, paper holder, soap dish, robe hook, mirror cabinet) → `IfcDiscreteAccessory` · `USERDEFINED` (D63); a shower screen is a sub type of Shower |
 | **Lighting** | Downlight → `IfcLightFixture` · `DIRECTIONSOURCE`; Pendant, Wall light, Lamp → `IfcLightFixture` · `POINTSOURCE`; Strip light → `IfcLightFixture` · `USERDEFINED` |
 | **Furniture** | Seat → `IfcFurniture` · `CHAIR`; Sofa → `SOFA`; Table → `TABLE`; Desk → `DESK`; Bed → `BED`; Storage → `USERDEFINED` |
