@@ -1,6 +1,8 @@
 # DN — The pipeline prototype: what JohnnyHouse worked out by hand
 
 **Date:** 2026-11-22
+
+> **Paths moved** (JohnnyHouse #1789, 30 November 2026, its Blender folder retired after Parti's D78): `blender/assets/reference/tiles` is now `catalogue/tiles` (with the tile browser), `blender/assets/reference/finishes` is `catalogue/finishes`, and `blender/assets/reference/products` is `catalogue/earlier_product_list`. The paths below are as they were when written.
 **Status:** Reference for `PRD-parti.md` §8A. A map of the prototype, not a design for Parti's tools.
 **Author:** antonyj (owner)
 **Co-author:** JohnnyHouse session agent (first consumer of Parti)

@@ -1,6 +1,8 @@
 # DN — The first consumer: JohnnyHouse
 
 **Date:** 2026-11-22
+
+> **Paths moved** (JohnnyHouse #1789, 30 November 2026, its Blender folder retired after Parti's D78): `blender/assets/reference/tiles` is now `catalogue/tiles` (with the tile browser), `blender/assets/reference/finishes` is `catalogue/finishes`, and `blender/assets/reference/products` is `catalogue/earlier_product_list`. The paths below are as they were when written.
 **Status:** Reference. Facts as of the date above; check the files before relying on a detail.
 **Author:** antonyj (owner)
 **Co-author:** JohnnyHouse session agent (first consumer of Parti)

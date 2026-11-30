@@ -2,7 +2,7 @@
 
 **Status:** reference, generated 2026-11-30 (owner, 30 November 2026). It records where the classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1785), and the owner's review of the tree (PRD-parti D67 to D71), with the products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
 
-**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `ba9f6aa 2026-11-30`; how to read them: its DN-014), its class ids mapped onto Parti's.
+**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `5953801 2026-11-30`; how to read them: its DN-014), its class ids mapped onto Parti's.
 
 ## 1. Four relations, four structures (D62, D70)
 
@@ -246,4 +246,4 @@ Loose: placed in the renderer from asset packs, never linked into the CAD model 
 - The tree is version 1 of Parti's classification, **pending the owner's approval of CR-PRT-005**; a new class is the owner's change (D32). Sub types are second-level classes the pilot has needed, proposed (D50).
 - The products are the **pilot's**, in its stop-gap record format, which Parti reads rather than maps (DN-014); their class ids are the pilot's, mapped here onto Parti's (D61, D68, D70 renamed several).
 - Status is derived from placements in the pilot's model definitions: products recorded without a part model read as offered although they are in use (DN-014).
-- Finish records are not in the pilot's catalogue yet, so Finishes shows its classes only.
+- The pilot's finish and tile databases are in its catalogue (`catalogue/tiles`, `catalogue/finishes`, JohnnyHouse #1789) in their own formats, not yet product records under Finishes, so Finishes shows its classes only.
