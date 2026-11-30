@@ -506,6 +506,9 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   model belongs to exactly one product; handed copies are versions of one product; a different drawing of the same thing
   is a version, not another product; poses, dated copies and demonstration files are never catalogue models. A
   **default set** is what is placed when the building is first furnished; a **stand-in** is shown, never priced.
+- **The world reads products, not parts** (owner, 30 November 2026; PRD-parti D65, Architecture R13): below the product
+  the world sees only motion groups. The end user chooses between **configurations** (a product variant with its finish
+  options set, or a room's scheme), each packed into an **asset pack** before the world is built; an option holds one.
 - **Four relations** (owner, 30 November 2026; PRD-parti D62): *is a* (product to class; inheritance), *contains* (a product
   made up of products; bills of materials walk it), *placed in* (an instance in a parent instance), *has layer* (one block
   per subdomain). Classification, subdomains and trades are linked, not nested.
