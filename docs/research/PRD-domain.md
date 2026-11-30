@@ -507,6 +507,9 @@ boundary is an anti-corruption boundary (Architecture R11).
 - Each layer's attributes are **optional, with defaults**. A subdomain's module (electrical planning, plumbing layout)
   adds its layer's blocks to the building's elements and to placements as well (a room's circuits, a wall's runs), as an
   addition, never a change to the base model or to another layer (D50). An **engine** reads only the layers it declares.
+- **Trades and their agents** (D72): every trade, or profession (the architect, the interior designer and the structural
+  engineer among them), has its layer and a team of one or more **trade agents** with its skills (estimation, bills of
+  materials, takeoff, checks), working only through its layer.
 - **A trade's bill of materials** is drawn from what its layer selects, walking their *contains* links (D61): the
   carpentry contract's takes the furniture, its fittings and fixing sets, the wood finishes, and each own design's cut
   list (D64).

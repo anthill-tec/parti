@@ -42,7 +42,8 @@ commands (D28). `parti-axi init` installs them into the target project (CR-PRT-0
 
 ### §S3 Briefs and reports
 
-`run_role(role, brief) -> Report`: a role agent starts with a fresh context holding only its **brief**
+`run_role(role, brief) -> Report`: a role agent starts with a fresh context holding only its **brief** and the **skills its
+step names**, loaded automatically from the step definition (D72; a skill the role does not hold is refused, `skill-not-held`)
 (`parti.harness.brief/1`: the step, its goal, the things it may read by reference, the checklist) and ends with a
 **report** (`parti.harness.report/1`: done or not, what it changed as the commands it sent, its findings, what needs the
 user, in at most a page). A checker's brief never carries a maker's report or reasoning, only references to what was
@@ -64,6 +65,7 @@ no credential is stored by Parti.
 - [ ] The sheet reader, briefed with CR-PRT-003's plan sheet, reports its two dimension lines with their lengths and sends no command.
 - [ ] The model checker reports a synthetic step record's human-use failure with its widening survey, worded for the user.
 - [ ] A report longer than its limit is refused and asked again, shorter.
+- [ ] (D72) Run for a step naming two skills, the agent's context holds exactly those two skill files and no other; a step naming a skill the role does not hold is refused with `skill-not-held`.
 - [ ] (reviewed, not tested) Each skill file states its tools, the state it changes, its checklist and when it reports back, in the glossary's terms.
 - [ ] Caller-existence: the orchestrator calls `run_role` at each step (CR-PRT-029), reviewed at VERIFY.
 

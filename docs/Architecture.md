@@ -209,13 +209,14 @@ relations, and the software is named after them:
 | Term | Relates to | How |
 |---|---|---|
 | **Classification** | class, branch | *is a*: one tree of classes in eight branches; every product, finish record and building element is in exactly one class |
-| **Subdomain** | trade, layer | an area of knowledge (electrical, plumbing, carpentry) served by a **trade** (the electrician, the plumber, the carpenter) |
+| **Subdomain** | trade, layer | an area of knowledge (electrical, plumbing, carpentry, structure) served by a **trade** or profession (the electrician, the plumber, the carpenter, the structural engineer) |
 | **Layer** | subdomain, classification, product | the trade's view of the catalogue: a selection of classes and the attributes the trade expects on them; a product has a block for every layer that selects it, so layers overlap |
 | **Utility** | subdomain, layer | a supply (Power, Data, Water, Gas, Air) whose trade's layer selects what provisions it |
 | **Engine** | layer | reads only the layers it declares; the catalogue engine resolves them for the others |
 | **Building** | placement, building element | the root of *placed in*: storey › room or exterior area › building element › placement |
 | **Composite** | product | *contains*: a product made of products; bills of materials and cut lists walk it |
 | **Trade's bill of materials** | layer, composite | what the trade's layer selects, walked through *contains* |
+| **Trade agent** | trade, layer, skill, step | one of a trade's agent definitions, working only through its trade's layer; a step names the agents and skills that fulfil it, and the skills are loaded when it runs (D72) |
 | **Finish** | surface zone, material slot, finish record | an attribute whose value is a finish record; a facet across the tree |
 
 So the classification, the subdomains and the trades are **linked, not nested**; inheritance follows *is a* only, and a
@@ -302,6 +303,14 @@ material (the sheet reader, catalogue intake), a packager and an auditor; a chec
 needs the project's context and custom code, a role's **authoring skill** writes that code against the library's extension points,
 with tests; another agent of the checking role reviews it, and it is registered as a **project tool** (`parti/project/`), so later
 runs call it instead of writing it again; a generic part is offered back to Parti.
+
+**Trade agents** (owner, 30 November 2026; PRD D72): every **trade** (or profession: the tiler, the carpenter, the electrician,
+the plumber, the architect, the interior designer, the structural engineer) is represented by **its layer** (its view of the
+catalogue, D71) and **a team of one or more agent definitions** with the trade's **skills** (cost estimation, bill of materials
+generation, takeoff, checks against its rules). A trade agent reads and writes only through its own layer and the engines
+(R11, R12). **The workflow definition names, for each step, the agent definitions and the skills that fulfil it**; when the
+step runs, the harness loads those skills into each agent with its brief, so an agent carries only what its step needs.
+Carpentry and Electrical come first (CR-PRT-088, 0.2.0).
 
 | Phase | Maker | Checker | Release |
 |---|---|---|---|
