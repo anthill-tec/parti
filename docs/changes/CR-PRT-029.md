@@ -81,6 +81,6 @@ directly (`bus = "local"`).
 
 ## Non-goals
 
-The role agents, their skills and the model runner (CR-PRT-081); the Design phase's roles and skills (CR-PRT-037, CR-PRT-077, 0.2.0); Blender and Unreal through MCP (with
+The role agents, their skills and the model runner (CR-PRT-081); the Design phase's roles and skills (CR-PRT-037, CR-PRT-077, 0.2.0); Unreal through MCP (with
 their releases); the Nai agents that keep the router current (with Nai, D29); several agents in a session (CR-PRT-070,
 1.0.0); answering questions about the building (D24, later).

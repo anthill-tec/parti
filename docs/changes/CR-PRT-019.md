@@ -13,7 +13,7 @@
 
 A placement at true scale needs its grid fixed on the zone: where the joints fall and what the edge cuts are. One
 grid per room or storey is wrong in every room (JohnnyHouse #1658); the setting-out is data of each placement, and the
-same grid gives the picture (the scene, Blender, Unreal) and the count (CR-PRT-020). The domain is pure (R1): plain functions over plain data, no input or output, no imports beyond `@parti/schema`.
+same grid gives the picture (the scene, Unreal) and the count (CR-PRT-020). The domain is pure (R1): plain functions over plain data, no input or output, no imports beyond `@parti/schema`.
 
 ## Scope
 

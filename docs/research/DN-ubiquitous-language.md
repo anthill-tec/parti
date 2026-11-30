@@ -95,7 +95,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Element | Any bounded unit Parti identifies and labels, with a name, a kind, an id and tags: a part of the building (level, room, wall, floor, ceiling, opening, stair), a surface, a zone, a region, a product in the model, and their lesser primitives (a product's parts and faces, a surface's pieces), each with an id under its parent. Tied to its 3D object and to its 2D drawing elements; what the pointer points at (D31). | Building |
 | Label | An element's name, kind and tags; labelling is how elements are defined. Populated early from the CAD model and the drawings, proposed by the project agent, confirmed by the user (D31). | Building |
 | Surface | A face of a room that can take a finish (a wall face, a floor), declared from inside the room. One wall or slab may carry faces of several rooms, so a surface is never just one CAD object. | Building |
-| World scale | The real size of the building. Parti keeps every length at world scale (1:1) in millimetres; each system it works with (CAD, Blender, Unreal, a printed model, the map) has its own declared units and scale. | — |
+| World scale | The real size of the building. Parti keeps every length at world scale (1:1) in millimetres; each system it works with (CAD, Unreal, a printed model, the map) has its own declared units and scale. | — |
 | Drawing sheet | One page of the architect's drawings (a plan, an elevation, a section), registered as a source and calibrated from a known dimension before anything is read from it (D25, D33). | Workflow |
 | Data table | The project's numbers a model is built from: levels, the wall set-out, slabs, openings and named parameters, read from the sources; a model is generated from its data tables, never edited by hand (D33). | Workflow |
 | Feature group | The bodies one build step makes from the data tables (the walls of a level, the slabs), built, checked and checkpointed together. | Workflow |
@@ -144,7 +144,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Texture | The image maps a renderer uses (colour, normal, roughness), with the real size they cover. A source scan is one kind; a finish is a texture plus its stain (DM-10). | Catalogue |
 | Base layer | The layer every catalogue product has: identity, class, form, build-up, versions and product variants with their prices, the animatable flag, and the quantities bills of materials count by (D51). | Catalogue |
 | Material layer | The World builder's and renderers' layer of a product's materials: each material slot with its material, look (finish rows, textures and their real size) and the physical properties motion and physics need (density, friction, mass) (D51, D71). | Catalogue |
-| Render layer | The renderers' layer of a product's metadata for the Unreal world (and Blender): meshes and asset references, motion definitions, physics and collision, realisation hints; it reads the Material layer (D51, D71). | Catalogue |
+| Render layer | The renderers' layer of a product's metadata for the Unreal world: meshes and asset references, motion definitions, physics and collision, realisation hints; it reads the Material layer (D51, D71). | Catalogue |
 | Finish | The covering on a surface zone or on a product's material slot: an attribute whose value is a finish record of one kind (a tile, a wood veneer, a laminate, a paint, a metal, an exposed material left as built, or a glaze), on the outside of a build-up. The asset browser filters the whole tree by it (D69). | Catalogue |
 | Finish record | One finish a maker sells (a tile, a paint, a veneer), with its code, price and pieces per box; held in the finish catalogue, bought, counted and priced (D69). | Catalogue |
 | Finish catalogue | The Finishes branch of the classification: the finish records a finish attribute takes its value from, kept apart from the product branches (D69). | Catalogue |
@@ -186,11 +186,11 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Suggestion | A one-click prompt offered at each point of the workflow (a next action, a gate's option), in the chat and beside the selection everywhere in the Project Environment, so the user types little (D22). | — |
 | To-do | A short task within a workflow step, open or done, listed when the step is completed: seeded from the step's checklist, or added by the user or the agent (FR-WF-15). | Workflow |
 | Checklist | The validation items a step definition carries, held in the skill behind its step kind; they guide the agent and become the step run's to-dos (FR-WF-15). | Workflow |
-| Project Environment | The designer edition's main interface, where the architect or interior designer works: the workflow panel, the workspace and the guided chat, with the asset browser docked at the bottom; every panel resizes, minimises, undocks and attaches again at any edge (D22). It augments the CAD, Blender and Unreal with assisted interactions and never duplicates their editing. | — |
+| Project Environment | The designer edition's main interface, where the architect or interior designer works: the workflow panel, the workspace and the guided chat, with the asset browser docked at the bottom; every panel resizes, minimises, undocks and attaches again at any edge (D22). It augments the CAD and Unreal with assisted interactions and never duplicates their editing. | — |
 | Workspace | The Project Environment's middle panel, a viewport the project agent commands (the workflow step in 0.1.0): it shows what the current step needs, a view or an editor of what Parti owns, never the geometry, titled by what it shows (*Design · Bath 1 › East wall*) (D22). | — |
 | Workspace command | What the workspace is told to show: a view or an editor, its subject and its title; issued by the workflow step in 0.1.0, by the project agent later (D22). | Workflow |
 | View | What the workspace shows to be looked at and acted on, not edited: the project, the BOM, the walkthrough, offers (D22). | — |
-| Editor | What the workspace shows to change something Parti owns (labels and tags, zones and placements on a surface, Settings), never the geometry, which stays in the CAD, Blender or Unreal (D22). | — |
+| Editor | What the workspace shows to change something Parti owns (labels and tags, zones and placements on a surface, Settings), never the geometry, which stays in the CAD or Unreal (D22). | — |
 | Interaction event | A user's pointing, selection, clip or click, recorded with its elements, area, world bounds, CAD references, view and step: it gives the agent its context and feeds telemetry, and changes nothing in the design, unlike a design event, which goes into the design's history and versions (D29). | Session |
 | Clip | An area taken with the rectangle clip, or any selection, sent into the guided chat with the elements it holds, for a question or an action by the agent (D22). | Session |
 | Settings | The menu where a project is configured: the project, units and display, world defaults, design defaults, backend connections, the agent and skills, layout, telemetry (D22). | — |
@@ -204,7 +204,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Offer | What the designer lets the client decide, per zone or element: a set of options with a default. | Design |
 | Option | One choice within an offer, holding one configuration: of a product (its placement in one product variant and finish) or of a room's treatment (a whole scheme) (D65). | Design |
 | Client bundle | A filesystem package, published for one client project and revision, holding everything the client viewer needs to run: the building, the offer, the scenarios, the stills and films, and every asset they use. Delivered as a filesystem package (offline: asset files plus their metadata in SQLite) or served remotely by Nai (online); the content is the same. | Asset delivery |
-| Render | A still or a film made in the Blender part of the pipeline, for review and for the client viewer. | Workflow |
+| Render | A still or a film made in Unreal (a Level Sequence through the Movie Render Queue: an orbit, a fly-through, a pre-scripted walkthrough), for review and for the client viewer (D78). | Workflow |
 | Client selection | The client's choices among the offered options, returned to the designer's project. | Design |
 | Session | One sitting in which participants work on the target project together. | Session |
 | Participant | A user or an agent taking part in a session. | Session |
@@ -231,7 +231,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Audit | A systematic re-check of a phase against its sources, run on purpose; its findings become corrections. | Workflow |
 | Variant | An alternative kept beside the main line for comparison, never replacing it until chosen. (An option is what the client is offered; a variant is the designer's.) | Workflow |
 | Step record | The log entry a step run writes itself: asked, done, checked with numbers, not checked, files. | Workflow |
-| Checkpoint | A saved state of the target project after a step (a CAD file, a Blender scene, an Unreal level). Not the harness's own saved agent state. | Workflow |
+| Checkpoint | A saved state of the target project after a step (a CAD file, an Unreal level). Not the harness's own saved agent state. | Workflow |
 
 ## Change log
 
@@ -314,3 +314,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-30 | Trade widened (professions; synonym *profession*); added Trade agent; Step names its agents and skills (D72). |
 | 2026-11-30 | Workflow definition and Workflow run: registered and ordered on Nai (D73). |
 | 2026-11-30 | Added Duration class (D76). |
+| 2026-11-30 | Blender removed from the pipeline (D78): Render, Render layer, Checkpoint and the systems' lists reworded. |

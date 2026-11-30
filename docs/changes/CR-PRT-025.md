@@ -93,5 +93,5 @@ re-read and CR-PRT-009 (G4), and a report in centimetres with its transform (G5)
 ## Non-goals
 
 The model objects, their classes and revisions in the domain (CR-PRT-026, CR-PRT-009); the plugin and the push
-(CR-PRT-073, CR-PRT-074, 0.2.0); reading Blender or Unreal scenes (CR-PRT-039, CR-PRT-049); lesser primitives below
+(CR-PRT-073, CR-PRT-074, 0.2.0); reading Unreal levels (CR-PRT-039, CR-PRT-049; D78); lesser primitives below
 faces (edges, pieces; DM-9).

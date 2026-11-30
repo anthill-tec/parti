@@ -66,4 +66,4 @@ The release workflow's test jobs install a headless browser so §S2 runs in CI.
 
 ## Non-goals
 
-The Design phase and the finishes (0.2.0); Blender and Unreal (0.3.0, 0.4.0); testing Nai itself (Nai's).
+The Design phase and the finishes (0.2.0); Unreal (0.3.0, 0.4.0; D78); testing Nai itself (Nai's).

@@ -127,5 +127,5 @@ CR-PRT-027's derivation (G6). The repository's copy is under `tests/fixtures/cad
 
 Reading the running model back into an inventory (CR-PRT-025); the SolidCraft plugin and native server (CR-PRT-073,
 CR-PRT-074, 0.2.0); **setting-out** of floors and walls (JohnnyHouse's gap 6: from a survey of the scene and the
-declaration, not CAD; CR-PRT-019, CR-PRT-020, 0.2.0); the Blender and Unreal translators (CR-PRT-039, CR-PRT-049); the
+declaration, not CAD; CR-PRT-019, CR-PRT-020, 0.2.0); the Unreal translator and plugin (CR-PRT-039, CR-PRT-049; D78); the
 correction loop as a workflow (CR-PRT-036, 0.2.0).

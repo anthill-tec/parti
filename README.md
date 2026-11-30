@@ -80,12 +80,12 @@ JohnnyHouse is its first user, and the test bed for Parti's library.
   system of record, with change data capture; retrieval (RAG) and the knowledge base move to Nai too. Local adapters
   (the gateway as the bus, events as JSON files) stay behind the same ports, for offline work and tests. Only the
   adapters change.
-- **A message bus to the applications.** Parti's events reach SolidCraft, Blender and Unreal through per-application
+- **A message bus to the applications.** Parti's events reach SolidCraft and Unreal through per-application
   connectors with no agent and no tokens; work that needs judgment goes through the agent and the applications' MCP
   servers, and events from any application can trigger the agent.
 - **Its own agent harness and library.** A workflow graph (LangGraph, Python) built from the domain's workflow
   (phases, step kinds, checks, gates, the correction loop), with Parti's agent definitions and skills, drives the CAD
-  system, Blender and Unreal. It and the tools generalised from the prototype's scripts (the step cycle, and a
+  system and Unreal. It and the tools generalised from the prototype's scripts (the step cycle, and a
   translator per application, SolidCraft first) ship as the `parti` Python library, which every project imports. It
   hides the programming from the architect or designer. The model is chosen in Settings: the Anthropic API or an
   OpenAI-compatible endpoint, called by Parti's own harness.
@@ -113,7 +113,7 @@ their order and the target dates are held on the Crucible board.
 | Document | What it holds |
 |---|---|
 | [`docs/Architecture.md`](docs/Architecture.md) | Overview; Part A, the domain-driven logical architecture; Part B, the system architecture |
-| [`docs/research/PRD-parti.md`](docs/research/PRD-parti.md) | The design contract: the owner's decisions (D1–D77, the roadmap among them), requirements, open questions |
+| [`docs/research/PRD-parti.md`](docs/research/PRD-parti.md) | The design contract: the owner's decisions (D1–D78, the roadmap among them), requirements, open questions |
 | [`docs/research/PRD-domain.md`](docs/research/PRD-domain.md) | The domain: building, design and catalogue (reviewed, 0.1.0 slice) |
 | [`docs/research/DN-ubiquitous-language.md`](docs/research/DN-ubiquitous-language.md) | The living glossary: the business language |
 | [`docs/research/DN-test-strategy.md`](docs/research/DN-test-strategy.md) | How Parti is tested |

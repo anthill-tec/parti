@@ -132,7 +132,7 @@ selection report (§7) and how the user and the agent speak of it.
 - **World anchor:** each surface also records where it sits in the target project's world frame (for a wall, its two
   end points in plan and its floor level; for a floor, its outline). **A wall's `start` is its left end as seen from inside
   the room**, and x is measured from it: a north wall runs west to east, an east wall north to south, a south wall east
-  to west, a west wall south to north (JohnnyHouse #1642). The anchor's direction must agree with the side (B-4), so the scene and Blender can find it and
+  to west, a west wall south to north (JohnnyHouse #1642). The anchor's direction must agree with the side (B-4), so the scene and Unreal can find it and
   openings given in world coordinates can be converted.
 - **0.1.0 limits:** surfaces are rectangles (walls) or rectangles (floors); walls are vertical. Polygonal floors and
   sloped faces come later. JohnnyHouse's four bathrooms fit.
@@ -141,7 +141,7 @@ selection report (§7) and how the user and the agent speak of it.
 
 Every length in the domain and in events is in **millimetres of the real building** (world scale 1:1); areas are derived.
 The declaration states the units and scale of its source model (`"units": "mm"`, `"scale": 1`), and `parti-axi`
-converts on import. Every other system (Blender, Unreal, a printed model, the map) is reached through its translator's
+converts on import. Every other system (Unreal, a printed model, the map) is reached through its translator's
 declared transform: units, scale, axes and origin (PRD-parti D25).
 What the user sees follows the target project's display preferences: areas in square feet, room dimensions in feet and
 inches, component measurements in millimetres. A command may carry a length in another unit; it is converted on entry.
@@ -577,7 +577,7 @@ quantities (D59).
   the attribute graph). Maker integrations are built by Parti on Nai's generic connectors.
 - **The asset browser's facets** (D40, D50, D67, D69, D71): the tree is the classification; it is filtered by layer
   (trade), setting, room type or exterior area, finish, maker's series, origin and status.
-- **Applications only realise it:** a CAD material, a Blender or Unreal shader is its translator's realisation of the
+- **Applications only realise it:** a CAD material, an Unreal material is its translator's realisation of the
   material, finish and texture, kept linked by id (D29). **Plain words** ("red stainless-steel water bottle") are
   decomposed by the agent into these parts, as records the user confirms (D21, D27).
 
@@ -653,7 +653,7 @@ parti/
   events/sources.ndjson         sources, calibrations and data tables (§1)
   events/model.ndjson           model reads and revisions (§2.6)
   model/inventory.json          snapshot of the latest model inventory (parti.model/1)
-  design.json                   snapshot of the current design: what Blender and other scripts read (FR-DES-3)
+  design.json                   snapshot of the current design: what Unreal and other scripts read (FR-DES-3)
   shortlist.json                snapshot of the shortlist
 ```
 
@@ -710,6 +710,6 @@ the harness, issuing the same commands.
   the asset browser filtered for its target (the browser's signals, §7).
 - **Workspace commands:** what to show (a view: the project, the BOM, the walkthrough; or an editor of what Parti owns:
   labels and tags, zones and placements on a surface, the settings), for which subject, with its title. Never the
-  geometry, which stays in the CAD, Blender or Unreal.
+  geometry, which stays in the CAD or Unreal.
 - **Rules:** **W-1** one step is active at a time; **W-2** a step completes only when its checklist's checked items pass,
   or the user overrides with a caveat (D26); **W-3** the run's events append to their own log (§8).

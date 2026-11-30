@@ -17,13 +17,13 @@ port, the boundary the architecture already draws (R2), and only in the tiers be
 |---|---|---|---|
 | **Unit** | The domain's rules: `decide` and `evolve` per context (R1). Translators as plain functions (a maker record in, a product out). | Everything under test | Nothing: the domain is pure, so it needs no fakes |
 | **Module** | One package across its own boundary: the gateway's command handling, an adapter against its port, `parti-axi`'s command parsing | The package | At its ports only: an in-memory design store, an in-memory catalogue store |
-| **Integration** | The assembled local system: the real gateway, the real JSON event store in a temporary target project, the mock scene over a real WebSocket, `parti-axi` driving it | The gateway, the store, the WebSocket, the processes | No outside application (CAD, Blender, Unreal) |
+| **Integration** | The assembled local system: the real gateway, the real JSON event store in a temporary target project, the mock scene over a real WebSocket, `parti-axi` driving it | The gateway, the store, the WebSocket, the processes | No outside application (CAD, Unreal) |
 | **E2E** | `parti-axi init` on a synthetic target project, then the whole release's flow through the page in a real browser and the mock scene | All of Parti | Only the outside applications, which the mock scene stands in for |
 | **BDD** | Where useful, the owner's acceptance scenarios as executable specifications | As e2e | As e2e |
 
 ## The tools that drive outside applications
 
-Tools whose effect lands inside SolidCraft, Blender or Unreal are tested in two ways:
+Tools whose effect lands inside SolidCraft or Unreal are tested in two ways:
 
 - **Contract tests (in CI):** the tool generates its batch of commands (or its script calls) from synthetic data
   tables, and the batch is compared with an expected one. This proves our side of the translator (R3) without the
@@ -58,7 +58,7 @@ evaluations run on a workstation and report to Crucible.
   Python 3.14 only.
 - **The e2e tier** is set up by its first CR (CR-PRT-017), not before.
 - **Live tests** are tagged in code (`parti.testing.live` in Python, `live(...)` in Bun) and run only with `PARTI_LIVE=1`;
-  CI never sets it. They use the real applications (SolidCraft, Blender headless, Unreal) and a target project's files
+  CI never sets it. They use the real applications (SolidCraft, Unreal) and a target project's files
   read in place (JohnnyHouse, the test bed), never committed.
 - **Rust** (from 0.2.0, the SolidCraft plugin, PRD-parti D34): unit and module tests through Crucible's Rust client
   (CR-PRT-073); the plugin against a real SolidCraft is a live test.

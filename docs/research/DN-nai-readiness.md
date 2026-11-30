@@ -9,7 +9,7 @@ or measured. Feeds D9 (reconsidered), D29 and Q13.
 
 ## 1. What Parti intends (D29)
 
-1. An application's plugin (Unreal, Blender, SolidCraft) sends its state change to Nai over WebSocket. Nai checks it
+1. An application's plugin (Unreal, SolidCraft) sends its state change to Nai over WebSocket. Nai checks it
    against the schema registry, its DSL turns it into a Parti event, and Nai pushes it in near real time to the Parti
    runtime (the Bun gateway).
 2. Parti changes state and updates its domain objects in the shared EntityStore through EntityStore's REST API.
@@ -47,7 +47,7 @@ to Nai through it directly: they talk to the connectors that are built for them.
 ## 3. What follows (owner, 24 November 2026; PRD-parti D34, D35)
 
 - **Every system on the bus serves a WebSocket endpoint**: Parti's gateway (Bun), the harness (Python), and each
-  application through its plugin (the Unreal plugin and the Blender add-on in process; SolidCraft through the native
+  application through its plugin (the Unreal plugin in process; SolidCraft through the native
   Rust server shipped with Parti's plugin, since SolidCraft's plugins are WebAssembly with no network).
 - **Nai's side is one generic WebSocket source and one generic WebSocket sink**, connecting to those endpoints as
   clients, configured towards each endpoint (custom endpoints, no code per system) by their TOML configuration and the
@@ -95,8 +95,7 @@ Drafted 24 November 2026 and **sent to Nai's Mainline over Sandesh as soon as Na
 | 6 Jan 2027 | 0.2.0 (CR-PRT-089, the workflow on Nai; CR-PRT-088, trade agents) | 21 (the workflow's definition in the registry, its run ordered in time, the harness as Nai's agentic provider) |
 | 5 Jan 2027 | the review after 0.1.0 (where the catalogue engine is built, PRD-parti D54) | 19 (the catalogue engine in Nai) |
 | 4 Jan 2027 | 0.2.0 (CR-PRT-074, Parti's SolidCraft plugin and its endpoint) | 10 (SolidCraft's endpoint configured) |
-| 25 Jan 2027 | 0.3.0 (CR-PRT-044, Blender through Nai) | 10 (Blender's endpoint configured) |
-| 5 Feb 2027 | 0.4.0 (CR-PRT-049, the Unreal plugin) | 10 (Unreal's endpoint configured), 11 |
+| 25 Jan 2027 | 0.3.0 (CR-PRT-044, Unreal through Nai; CR-PRT-049, the Unreal plugin; D78) | 10 (Unreal's endpoint configured), 11 |
 | 19 Feb 2027 | 0.5.0 (CR-PRT-087, maintenance agents) | 20 (scheduling, monitoring, agents beside Nai) |
 | 19 Feb 2027 | 0.5.0 (CR-PRT-058; CR-PRT-075, project pipelines; CR-PRT-078, intake for the other layers) | 8 (the IFC translator), 17 (more sources) |
 | 8 Mar 2027 | 0.6.0 (CR-PRT-064, telemetry) | 7 (D9's layer roles: telemetry and its distillation) |
@@ -140,7 +139,7 @@ The items:
 12. **The request id on the wire**: Parti's endpoints carry it as the CloudEvents extension **`nairequestid`** (owner,
     24 November 2026; CloudEvents extension names are lowercase letters and digits), for Nai's `nai-request-id`; please
     map it in the generic connectors, and say how the other `nai-*` trace extensions appear in a structured JSON
-    CloudEvent. Examined together during CR-PRT-074.
+    CloudEvent. Examined together during CR-PRT-074. (Blender removed, PRD-parti D78: Unreal's endpoint is needed from 0.3.0.)
 
 13. **Pipelines from another repository** (PRD-parti D38): Nai's CLI already has `nai check`, `nai run` and `nai test`
     (scenarios in `tests/*.test.toml`, CR-NAI-302); how their results can be reported to Crucible (for example as JUnit XML), how it deploys them to a

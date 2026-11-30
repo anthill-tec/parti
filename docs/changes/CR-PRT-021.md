@@ -15,7 +15,7 @@ The Parti Project Environment is the architect's or designer's workspace in the 
 Unreal walkthrough joins it (D22). Its components live inside one shell, reviewed with the owner as storyboards: in
 0.1.0 the Sources and Building views (CR-PRT-033), the Model view (CR-PRT-032), the guided chat (CR-PRT-030) and Settings
 (CR-PRT-023); the asset browser, the surface editor and the BOM join it in 0.2.0, the walkthrough later. The workspace has no tabs: it is a viewport
-the workflow step commands (CR-PRT-022) and the project agent (CR-PRT-029). Parti augments the CAD, Blender and
+the workflow step commands (CR-PRT-022) and the project agent (CR-PRT-029). Parti augments the CAD and
 Unreal and never duplicates their editing (D22 (f)).
 
 ## Scope
@@ -83,5 +83,5 @@ suggestions (D22) given by the component for its current state; clicking one sen
 ## Non-goals
 
 The guided chat (CR-PRT-030) and the agent issuing the workspace commands (CR-PRT-029); the asset browser and the
-other design components (0.2.0); detaching a panel to its own window (with the asset browser, CR-PRT-014); editing geometry (it stays in the CAD, Blender and Unreal); visual design
+other design components (0.2.0); detaching a panel to its own window (with the asset browser, CR-PRT-014); editing geometry (it stays in the CAD and Unreal); visual design
 beyond the storyboards.
