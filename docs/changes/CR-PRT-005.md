@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59, D60, D61, D63; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59, D60, D61, D63, D64; FR-CAT-1
 
 ## Context
 
@@ -121,7 +121,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] (D53) `resolve(variant, ["base", "material"])` returns the base and Material layers only, with no `render` or `electrical` keys; `resolve(variant, ["electrical"])` on a product without that layer returns an empty block, not an error.
 - [ ] A product with a `layers.electrical` block validates it against a registered test schema for the electrical layer (a voltage and a power draw); a block for an unregistered layer is invalid (`unknown-layer`); a product without layers is valid.
 - [ ] (D59) A product records `origin` (`maker-product` or `own-design`, with `sourceProject` when designed elsewhere) apart from `maker`, and a `status` of `in-use` or `offered`; a purpose-made fixture's `fixingSet` (lines of class, size and count, such as four `hardware.fasteners` anchor bolts M10 × 100) validates and its lines are in the base layer's quantities.
-- [ ] (D63) A version records its `geometrySource` (`maker-3d`, `maker-mesh-rebuilt`, `own-from-drawings`, `stand-in`); a stand-in version is shown and never priced (a price on it is invalid, `stand-in-priced`); a part model named by two products is invalid (`model-in-two-products`).
+- [ ] (D63) A version records its `geometrySource` (`maker-3d`, `maker-mesh-rebuilt`, `own-from-drawings`, `stand-in`, and `own-design`, D64, allowed only when the origin is own-design, whose versions are `own-design` or `stand-in`: else `geometry-source-origin-mismatch`); a stand-in version is shown and never priced (a price on it is invalid, `stand-in-priced`); a part model named by two products is invalid (`model-in-two-products`).
 - [ ] A product naming an unknown class is invalid (`unknown-class`); a paint whose class is `finishes.tile` is invalid (`class-mismatch`).
 - [ ] A paint without `sheen` is invalid (`missing-field`); a metal with `metallic` 1.5 is invalid (`invalid-value`); a paint `effect` of one colour is invalid (`invalid-value`).
 - [ ] Two veneers sharing a scan with different stains are two products whose main colours are their stains' colours, naming the same `scan.id`; a laminate with a colour and no scan is valid and `provisional`, and with a scan is not.

@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-019
 **Labels:** domain, quantities, units
 **Phase:** 0.2.0 · wave 8
-**Design reference:** `docs/research/PRD-domain.md` §3.4a; `docs/research/PRD-parti.md` D25 (units for bills of materials); JohnnyHouse #1658
+**Design reference:** `docs/research/PRD-domain.md` §3.4a; `docs/research/PRD-parti.md` D25 (units for bills of materials); JohnnyHouse #1658; to fold in at the rewrite: PRD-parti D61 (a trade's bill of materials across the subdomains it serves) and D64 (cut-ready own designs and the derived cut list), and JohnnyHouse #1777
 
 ## Context
 
