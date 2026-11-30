@@ -1,0 +1,65 @@
+# CR-PRT-089 — Workflow on Nai: the definition in the registry, the run's ordering in the DSL, the harness as Nai's agentic provider
+
+**Status:** PENDING (spec drafted 2026-11-30; gap analysis not yet run; needs Nai's answer to DN-nai-readiness item 21)
+**Type:** feature
+**Priority:** High
+**Depends on:** CR-PRT-022, CR-PRT-029, CR-PRT-038
+**Labels:** workflow, nai, schema, events
+**Phase:** 0.2.0 · wave 9
+**Design reference:** `docs/research/PRD-parti.md` D26, D29, D41, D72, D73; `docs/research/DN-nai-readiness.md` §5 items 15, 21; `docs/Architecture.md` A4 R1, B2 R12, B6
+
+## Context
+
+Nai orders events in time and holds domain schema definitions, so it helps define the workflow (owner, 30 November
+2026; D73). In 0.1.0 the workflow runs locally (CR-PRT-022, CR-PRT-029) with its schemas registry-ready (D9). This CR
+moves it onto Nai with EntityStore (CR-PRT-038): the **workflow definition** (phases, steps, the agent definitions and
+skills each step names, D72, checks and gates) is registered in Nai's schema registry, and a **workflow run** becomes an
+event stream that Nai orders in time, its ordering rules written in Nai's DSL. Parti's domain keeps the rules as plain
+functions (R1) and checks Nai's ordering against them.
+
+## Scope
+
+### §S1 The definition in the registry
+
+The workflow definition's schemas (`parti.workflow.definition/1`, and the step, check, gate, agent-definition and skill
+references it holds) and a target project's adapted definition are registered in Nai's registry under Parti's subdomain
+(D39), versioned like every other Parti schema; the harness and the gateway read the active definition through Nai. A
+definition that fails its schema, or names a role or skill the harness does not have, is refused at registration
+(`unknown-role`, `unknown-skill`).
+
+### §S2 The run's temporal ordering
+
+A run's events (`step-started`, `step-completed`, `gate-decided`, `correction-made`, `step-stale`, …) are one stream per
+target project, ordered by Nai. A DSL pipeline carries the ordering rules derived from the definition: a step's
+preconditions (*calibrate before build*), a gate holding the next phase until it is decided, a correction making the
+steps after it stale. An event out of order is held or rejected with the rule that refused it, never applied.
+
+### §S3 The harness as Nai's agentic provider; triggering and recovery
+
+Nai's agentic provider capability wraps the harness (owner, 30 November 2026): the harness is exposed to Nai as an
+**agentic provider** (a library plugin of Nai's Agent kind, a thin client to the harness's API, its manifest's call
+sites the workflow's steps as the harness defines them; Nai `DN-Agentic-Provider-As-Library-Plugin`). An event completing
+a step makes Nai's pipeline call the next step's call site with **the step's event data**; the harness briefs the step's
+agents from it, with their skills loaded (D72, CR-PRT-081), and returns the step's report as the call's result. A
+provider session per workflow run holds the run's context. The run's recovery uses Nai's checkpointing, rewind and restart (readiness
+item 15): a restart resumes from the last checkpointed event without repeating a completed step.
+
+## Acceptance criteria
+
+- [ ] (integration, Nai's test harness, `nai test`) The 0.1.0 definition registers under Parti's subdomain and is read back unchanged; an edited copy naming an unknown skill is refused with `unknown-skill`.
+- [ ] A `step-started` for *Build from data* before *Calibrate the sheets* has completed is rejected by the ordering pipeline, naming the precondition; the same events in order pass.
+- [ ] With the Model phase's gate undecided, a `step-started` of the Declare phase is held; after `gate-decided` approve it passes.
+- [ ] A `correction-made` on a table behind *Build from data* emits `step-stale` for each later step that read it.
+- [ ] Replaying the run's stream through Parti's `evolveWorkflow` (R1) gives the same state as the run, and Parti's `decideWorkflow` agrees with every decision Nai's ordering made on a synthetic run of 50 events.
+- [ ] The harness's provider manifest lists a call site for each step of the definition, and `nai check` types a pipeline calling them.
+- [ ] A `step-completed` makes the pipeline call the next step's call site with that step's event data; the harness briefs the step's named agents with their skills loaded and the data in the brief, and returns its report (scripted runner).
+- [ ] After a restart mid-run, the run resumes from its last checkpoint and no completed step is briefed again.
+
+## Estimated size
+
+8 points.
+
+## Non-goals
+
+The later phases' definitions; the DSL's other uses (routing, derived views, intake: D41); running agents inside Nai
+(D55's maintenance agents are CR-PRT-087); a user interface for editing the definition.

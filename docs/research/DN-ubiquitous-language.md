@@ -210,8 +210,8 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Participant | A user or an agent taking part in a session. | Session |
 | Client review session | A session in which the client walks the building and decides among the offered options, guided by menus and by the assistant in chat or by voice; it ends in a client selection. | Session |
 | Selection | What a participant has picked: an element, a surface, a zone or a group, by a click, a shift-click or a rectangle select. It can take a placement, define and label a zone on a surface, or be clipped into the chat (D22). | Session |
-| Workflow definition | The workflow as data, versioned: its phases, step definitions, checks, caveats and gates. The same for every architectural project; a target project may adapt it (D26). | Workflow |
-| Workflow run | What has happened in one target project's workflow: step runs, check results, corrections, decisions, variants and step records (D26). | Workflow |
+| Workflow definition | The workflow as data, versioned: its phases, step definitions (each naming the agent roles and skills that fulfil it), checks, caveats and gates; registered as domain schemas in Nai's registry from 0.2.0, Nai's provider calling each step with its event data. The same for every architectural project; a target project may adapt it (D26, D72, D73). | Workflow |
+| Workflow run | What has happened in one target project's workflow, as one event stream ordered in time (by Nai from 0.2.0): step runs, check results, corrections, decisions, variants and step records (D26, D73). | Workflow |
 | Plan onboarding | The first phase: the project's design brought into Parti, guided by the project agent: drawing PDFs, renders (texture and style cues), later other design tools' files, converted into Parti's metadata (D26). | Workflow |
 | Phase | A broad, ordered, gated part of the workflow: Plan onboarding, Model, Declare, Design, Present, World, Deliver. Its order is data the owner may change (D26). | Workflow |
 | Step | One unit of work within a phase, an instance of a step kind, run through the step cycle. Its definition names the agent roles and the skills that fulfil it; the skills are loaded into each agent when the step runs (D26, D72). | Workflow |
@@ -311,3 +311,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-30 | Layer: a trade's view of the catalogue (a selection and its attributes); Utility reworded (D71). |
 | 2026-11-30 | Narrowed to the latest definitions (owner): added Classification, Branch, Is a, Has layer, Placed in, Contains, Information layer; Product class renamed Class; Layer, Layer block, Subdomain, Trade, Product, Catalogue, Fitted and loose, Fixture, Fitting, Decor and accessories, Attribute graph, Asset browser, Material and Render layers rewritten; Hardware and Utilities removed (aliases only) (D70, D71). |
 | 2026-11-30 | Trade widened (professions; synonym *profession*); added Trade agent; Step names its agents and skills (D72). |
+| 2026-11-30 | Workflow definition and Workflow run: registered and ordered on Nai (D73). |

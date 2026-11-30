@@ -471,6 +471,15 @@ events on the wire and help debug its DSL; specialised agents in the harness, pa
 use them to configure the connectors and update the DSL in a closed loop, so Parti adapts to a project's external data
 and to new modular functionality.
 
+**The workflow on Nai** (owner, 30 November 2026; PRD D73), a fourth use beside the three below: the workflow definition
+(phases, steps, the agents and skills each step names, checks, gates) is registered in Nai's schema registry, and a run is
+an event stream Nai orders in time, its ordering rules (preconditions, gates, staleness) in the DSL; an event completing a
+step triggers the next step's agents. **Nai's agentic provider wraps the harness**: the harness is exposed to Nai as an
+agentic provider (a library plugin of Nai's Agent kind, with a manifest whose call sites are the workflow's steps), and
+Nai's pipeline calls each step with its event data, a provider session holding each run's context. Nai's checkpointing
+gives the run's recovery. The domain keeps the rules as plain
+functions (R1) and checks Nai's ordering against them. Local in 0.1.0; on Nai from 0.2.0 (CR-PRT-089).
+
 **Three uses of Nai's DSL** (owner, 24 November 2026; PRD D41). **Routing** the events between the systems (the router,
 D38). **Derived views:** pipelines combine the incoming event streams (SolidCraft's, Parti's, the harness's) into
 stateful information kept in a database and read by the page, the harness and the reports (a model's history,

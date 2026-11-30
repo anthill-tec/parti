@@ -685,6 +685,10 @@ D22, D29, D31, D32 (§2.1a, §3.2, §4.4, §5, §7), D26, FR-WF-14, FR-WF-15 (§
 
 ## 11. Workflow (context): the 0.1.0 slice (DM-11; owner, 24 November 2026)
 
+**On Nai from 0.2.0** (owner, 30 November 2026; PRD-parti D73): the workflow definition is registered in Nai's schema
+registry and a run is an event stream Nai orders in time, its ordering rules in Nai's DSL; this context keeps the rules
+as plain functions and checks Nai's ordering against them (CR-PRT-089). 0.1.0 runs it locally.
+
 In 0.1.0 the workflow step drives the Project Environment's workspace (PRD-parti D22); the project agent takes over with
 the harness, issuing the same commands.
 

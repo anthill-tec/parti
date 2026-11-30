@@ -191,5 +191,15 @@ The items:
     mapping, tests it with `nai test` and deploys it, with a record of the change; whether Nai hosts agent processes or
     they run as their own service beside it. Needed for 0.5.0 (CR-PRT-087).
 
+21. **The workflow on Nai** (owner, 30 November 2026; PRD-parti D73): registering Parti's workflow definition (phases,
+    steps, the agent definitions and skills each step names, checks, gates) as domain schemas in the registry, and a
+    project's adapted definition as a versioned instance; one event stream per project's run, ordered in time, with the
+    ordering rules in the DSL (preconditions, a gate holding the next phase, a correction marking later steps stale), out-of-
+    order events held or rejected with the rule; **the harness wrapped as an agentic provider** (the owner: Nai's provider
+    capability will wrap Parti's custom harness and give each workflow step its event data): the manifest of call sites
+    for the harness's steps, the transport to the harness's API, a provider session per run, and the event data each call
+    carries; a step's completion triggering the next; checkpointing, rewind and
+    restart for the run (item 15); how Parti tests it with `nai test`. Needed for 0.2.0 (CR-PRT-089).
+
 Parti asks for: a CReq id and a date for each item; Nai's release schedule; and a notice when each lands in an
 installable Nai release. Nai's Mainline needs a cross-project grant to reply over Sandesh (an owner action).
