@@ -501,7 +501,7 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
   engine; a series that cannot fill it as laid out is reported, never forced (D58).
 - **Fixtures and fittings, hardware, fixing sets, in use and offered, origin** (owner, 30 November 2026; PRD-parti
   D59): a fixture is a fitted product a room is furnished or served with; a fitting joins, mounts or operates a fixture or
-  a run and sits in the branch of its subdomain (cabinet fittings in Joinery, door and window fittings in Openings); a Hardware
+  a run and sits in the branch of its subdomain (cabinet fittings in Carpentry, door and window fittings in Openings); a Hardware
   branch keeps mounting fittings and fasteners; a hardware item is a product only when seen, chosen, priced or needed by a trade; fasteners travel as a
   **fixing set** (lines of what, size, count) in the base layer's quantities; a purpose-made fixture is one product; a
   mechanism enters as one product. The catalogue holds products **in use** and products **offered** for swapping, both
@@ -532,7 +532,7 @@ browser's tree and filters, the grouping of bills of materials by trade, the age
 to an IFC entity type and predefined type (IFC 4.3, ISO 16739-1:2024; `IfcCovering` · `FLOORING`); attributes map to
 IFC property sets by a declared mapping; Uniclass 2015 or OmniClass codes may be carried as references. A new class is a
 change the owner approves. **0.1.0 ships the first level of every branch** (owner, 24 November 2026, PRD-parti D33), so
-the model's objects can be tagged: Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Landscape,
+the model's objects can be tagged: Structure, Openings, Carpentry, Sanitary ware, Lighting, Furniture, Services, Landscape,
 Decor and accessories (owner, 28 November 2026; PRD-parti D47), each with its first-level classes, and the **Finishes** branch (Tile, Wood veneer, Laminate, Paint, Metal, Exposed,
 Glaze; mapped to `IfcCovering`), each class mapped to its IFC entity type, as data in the schema (CR-PRT-005). Deeper
 levels and the materials beyond those named grow with their layers (0.2.0, 0.5.0).

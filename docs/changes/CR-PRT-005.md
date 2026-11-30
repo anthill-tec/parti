@@ -7,7 +7,7 @@
 **Depends on:** CR-PRT-002, CR-PRT-003
 **Labels:** domain, catalogue, schema
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59; FR-CAT-1
+**Design reference:** `docs/research/PRD-domain.md` §4.2a, §4.4 (DM-10), §2.6 (DM-12); `docs/research/PRD-parti.md` D31, D32, D33, D40, D46, D47, D50, D51, D52, D53, D58, D59, D60, D61; FR-CAT-1
 
 ## Context
 
@@ -37,7 +37,7 @@ analysis re-checks them.
 |---|---|
 | **Structure** | Wall → `IfcWall` · `STANDARD`; Partition → `IfcWall` · `PARTITIONING`; Slab → `IfcSlab` · `FLOOR`; Roof slab → `IfcSlab` · `ROOF`; Roof → `IfcRoof` · `NOTDEFINED`; Column → `IfcColumn` · `COLUMN`; Beam → `IfcBeam` · `BEAM`; Lintel → `IfcBeam` · `LINTEL`; Stair → `IfcStair` · `NOTDEFINED`; Ramp → `IfcRamp` · `NOTDEFINED`; Railing → `IfcRailing` · `BALUSTRADE` |
 | **Openings** | Door → `IfcDoor` · `DOOR`; Gate → `IfcDoor` · `GATE`; Window → `IfcWindow` · `WINDOW`; Skylight → `IfcWindow` · `SKYLIGHT`; Opening → `IfcOpeningElement` · `OPENING`; Recess → `IfcOpeningElement` · `RECESS`; Door and window fitting → `IfcDiscreteAccessory` · `USERDEFINED` (`LOCK` for locks; D59) |
-| **Joinery** | Kitchen cabinet, Wardrobe, Vanity unit → `IfcFurniture` · `USERDEFINED` (their names as object type); Shelving → `IfcFurniture` · `SHELF`; Worktop → `IfcSystemFurnitureElement` · `WORKSURFACE`; Panelling → `IfcCovering` · `CLADDING`; Skirting → `IfcCovering` · `SKIRTINGBOARD`; Cabinet fitting → `IfcDiscreteAccessory` · `USERDEFINED` (D59) |
+| **Carpentry** (renamed from Joinery, owner, 30 November 2026; D61; aliases *Joinery*, *Cabinetry*) | Kitchen cabinet, Wardrobe, Vanity unit → `IfcFurniture` · `USERDEFINED` (their names as object type); Shelving → `IfcFurniture` · `SHELF`; Worktop → `IfcSystemFurnitureElement` · `WORKSURFACE`; Panelling → `IfcCovering` · `CLADDING`; Skirting → `IfcCovering` · `SKIRTINGBOARD`; Cabinet fitting → `IfcDiscreteAccessory` · `USERDEFINED` (D59) |
 | **Sanitary ware** | WC → `IfcSanitaryTerminal` · `TOILETPAN`; Wash basin → `WASHHANDBASIN`; Shower → `SHOWER`; Bath → `BATH`; Sink → `SINK`; Bidet → `BIDET`; Tap → `IfcValve` · `FAUCET`; Floor drain → `IfcWasteTerminal` · `FLOORTRAP` |
 | **Lighting** | Downlight → `IfcLightFixture` · `DIRECTIONSOURCE`; Pendant, Wall light, Lamp → `IfcLightFixture` · `POINTSOURCE`; Strip light → `IfcLightFixture` · `USERDEFINED` |
 | **Furniture** | Seat → `IfcFurniture` · `CHAIR`; Sofa → `SOFA`; Table → `TABLE`; Desk → `DESK`; Bed → `BED`; Storage → `USERDEFINED` |
@@ -48,7 +48,7 @@ analysis re-checks them.
 | **Finishes** | Tile, Wood veneer, Laminate, Paint, Metal, Exposed, Glaze → `IfcCovering`, the predefined type **by the surface covered**: floor `FLOORING`, wall `CLADDING`, ceiling `CEILING` |
 
 Each class may carry **aliases** the asset browser and the agent search by (D50: *Sanitaryware* for Sanitary ware,
-*Cabinetry* for Joinery; *Electrical* for Services, *Ducting* for its conduit, fittings and junction boxes, D58; *Fittings* for Hardware, *Props* for Decor and accessories, D59, D47). Class ids are lowercase words joined by hyphens: `sanitary-ware.wc`, `services.conduit-fitting`, `joinery.cabinet-fitting`, `hardware.mounting-fitting`, `decor-and-accessories.tableware`. The branch roots carry no IFC mapping of their own. An object the project's rules cannot place is **unclassified**
+*Joinery* and *Cabinetry* for Carpentry; *Electrical* for Services, *Ducting* for its conduit, fittings and junction boxes, D58; *Fittings* for Hardware, *Props* for Decor and accessories, D59, D47). Class ids are lowercase words joined by hyphens: `sanitary-ware.wc`, `services.conduit-fitting`, `carpentry.cabinet-fitting`, `hardware.mounting-fitting`, `decor-and-accessories.tableware`. The branch roots carry no IFC mapping of their own. An object the project's rules cannot place is **unclassified**
 (PRD-domain §2.6, M-2), never put in a class by guess.
 
 ### §S2 The product model (types)
@@ -103,9 +103,9 @@ value appears" is testable; the classes drawn cover every first-level class of e
 ## Acceptance criteria
 
 - [ ] `classification.json` validates against `classification.schema.json`; ids are unique; every `parent` exists; the tree has no cycle.
-- [ ] `classById("joinery").aliases` includes `Cabinetry` and `classById("sanitary-ware").aliases` includes `Sanitaryware`; a search by an alias finds its class.
+- [ ] `classById("carpentry").aliases` includes `Joinery` and `Cabinetry` and `classById("sanitary-ware").aliases` includes `Sanitaryware`; a search by an alias finds its class.
 - [ ] (D58) `resolve` gives a conduit product its class's counting unit overridden to length (3 m lengths), while a junction box keeps `each` from its class; `services.conduit` maps to `IfcCableCarrierSegment` · `CONDUITSEGMENT`.
-- [ ] The eleven branches exist (Structure, Openings, Joinery, Sanitary ware, Lighting, Furniture, Services, Hardware, Landscape, Decor and accessories, Finishes), and each has the first-level classes the owner approved at the spec review.
+- [ ] The eleven branches exist (Structure, Openings, Carpentry, Sanitary ware, Lighting, Furniture, Services, Hardware, Landscape, Decor and accessories, Finishes), and each has the first-level classes the owner approved at the spec review.
 - [ ] Every class below a branch root names an IFC entity and a predefined type found in the test's list of IFC 4.3 names (names only, taken from the published enumerations); every `USERDEFINED` type carries an `objectType`.
 - [ ] `ifcOf("finishes.tile", { surface: "floor" })` gives `IfcCovering` · `FLOORING`; on a wall `CLADDING`; on a ceiling `CEILING`.
 - [ ] `isA("sanitary-ware.wc", "sanitary-ware")` is true; `isA("sanitary-ware.wc", "furniture")` is false; `ancestors` returns the chain to the root.
