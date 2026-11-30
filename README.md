@@ -49,7 +49,7 @@ JohnnyHouse is its first user, and the test bed for Parti's library.
   (levels, rooms, walls, floors, openings), each tied to its 3D object and to its 2D drawings. Layers sit on
   it: finishes first, then furniture and cabinetry, electrical and plumbing.
 - **Bills of materials by trade.** Every layer yields quantities. They roll up into bills of materials for
-  each work-contract role (tiling contractor, painter, carpenter, electrician, plumber, furniture supplier),
+  each trade (tiling contractor, painter, carpenter, electrician, plumber, furniture supplier),
   and later into cost estimates.
 - **A world builder.** Once the building is in Unreal, Parti creates a world around it and stages it as an
   experience: scenarios, time of day, weather, light, moving parts, routes, in VR or on a monitor with
