@@ -481,7 +481,8 @@ agentic provider (a library plugin of Nai's Agent kind, with a manifest whose ca
 Nai's pipeline calls each step with its event data, a provider session holding each run's context. **Two call shapes** (D76): `handle` for short events, answered inline;
 `resume` for long steps and gates, accepted at once and reported back by events; routed in the DSL by each step's
 declared duration class, every call idempotent; no call is held open across a long run or a person's wait. The harness's
-agents are Parti's own on plain LangGraph, with LangChain v1 middleware (D76). Nai's checkpointing gives the run's
+agents are Parti's own on plain LangGraph, with LangChain v1 middleware (D76). The provider plugin is written by Nai's
+team from Parti's requirements spec (D77, `research/DN-nai-creq-harness-provider.md`). Nai's checkpointing gives the run's
 recovery. The domain keeps the rules as plain
 functions (R1) and checks Nai's ordering against them. Local in 0.1.0; on Nai from 0.2.0 (CR-PRT-089).
 
@@ -610,6 +611,7 @@ The client viewer's in-world panel is B5's.
 | `research/PRD-domain.md` | Per-area PRD 1, the domain: building, design and catalogue. Draft, written for the 0.1.0 slice. |
 | `research/PRD-<topic>.md` (to be written) | Detailed analysis per area: (1) the domain (above): building, layers, catalogue, quantities and bills of materials, drafted first by the orchestrator with the owner; (2) the message schema and state model; (3) the page; (4) the installer and agent interface, with the agent harness (D21); (5) the pipeline workflow and toolbase; (6) the world builder, the Unreal plugin and finish assets; (7) the client viewer and the client bundle (D22). `PRD-parti.md` then keeps the decisions and the map, and its detailed sections move out. |
 | `research/DN-catalogue-hierarchy.md` | The known catalogue hierarchy (owner, 30 November 2026): the setting (interior, exterior), branches, classes with their IFC types, aliases and sub types, and the products the pilot has defined; generated, with its visual tree on the Lavish page. |
+| `research/DN-nai-creq-harness-provider.md` | The CReq to Nai's team for the provider plugin that wraps the harness (D77): its manifest, transport, idempotency, errors, sessions and acceptance tests. |
 | `research/DN-founding-design-record.md` | The original design discussion, including the Nai and EntityStore reviews and the stack findings. |
 | `research/DN-first-consumer-johnnyhouse.md` | The first consumer's data, Unreal project and needs. |
 | `research/DN-pipeline-prototype-johnnyhouse.md` | The pipeline as JohnnyHouse ran it by hand: steps, tools, scripts, faults. |

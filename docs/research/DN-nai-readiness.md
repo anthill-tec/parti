@@ -201,8 +201,8 @@ The items:
     Agent`, its plugin in `nai.toml`; Nai's PRD-Provider-Architecture §4.7 and PRD-Agent-Lifecycle-Scoping) with two call
     shapes, `handle` (short events, answered inline, typed per call by `response_schema`) and `resume` (long steps and
     gates, accepted at once, reported back by events), routed in the DSL by each step's duration class with capacity and
-    backpressure per route, and idempotency keys honoured across a replay (PRD-parti D76), the transport to the harness's API, whether Parti writes the plugin crate on Nai's plugin
-    SDK or Nai offers a generic HTTP agent plugin, per-run sessions through a stage keyed by the run, and the event data
+    backpressure per route, and idempotency keys honoured across a replay (PRD-parti D76), the transport to the harness's API, the plugin crate written by Nai's team from Parti's
+    requirements spec (PRD-parti D77; `DN-nai-creq-harness-provider.md`, sent with this item), per-run sessions through a stage keyed by the run, and the event data
     each call carries; a step's completion triggering the next; checkpointing, rewind and
     restart for the run (item 15); how Parti tests it with `nai test`. Needed for 0.2.0 (CR-PRT-089).
 

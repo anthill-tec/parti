@@ -3,7 +3,7 @@
 **Status:** PENDING (spec drafted 2026-11-30; gap analysis not yet run; needs Nai's answer to DN-nai-readiness item 21)
 **Type:** feature
 **Priority:** High
-**Depends on:** CR-PRT-022, CR-PRT-029, CR-PRT-038
+**Depends on:** CR-PRT-022, CR-PRT-029, CR-PRT-038; Nai's `nai_provider_parti` (D77, readiness item 21)
 **Labels:** workflow, nai, schema, events
 **Phase:** 0.2.0 · wave 9
 **Design reference:** `docs/research/PRD-parti.md` D26, D29, D41, D72, D73, D74, D76; `docs/research/DN-nai-readiness.md` §5 items 15, 21; `docs/Architecture.md` A4 R1, B2 R12, B6
@@ -49,8 +49,9 @@ Nai's agentic provider capability wraps the harness (owner, 30 November 2026), a
   run, events, key })` for short events, answered inline, its result typed per call by Nai's `response_schema` from the
   step's registered definition; and `resume({ session_id, run, step, events, key })` for long steps and gates, accepted
   at once, the harness reporting back by `step-progress` and `step-completed` events. A project's adapted definition
-  therefore never needs a rebuilt plugin, and `nai check` still types every call. Who writes the plugin crate (Parti on Nai's plugin SDK, or a generic
-  one from Nai's team) is asked in readiness item 21.
+  therefore never needs a rebuilt plugin, and `nai check` still types every call. The plugin crate is written by Nai's team from Parti's requirements spec
+  (D77, `docs/research/DN-nai-creq-harness-provider.md`); this CR serves the harness's endpoint and its contract, a mock
+  harness for the plugin's tests, and the pipeline that calls it.
 - **Event data per step, routed short and long** (D76): a pipeline stage keyed by the run receives the run's ordered
   events and routes each by the **duration class** its step declares (short, long, gate; CR-PRT-022), each route with
   its own capacity and backpressure; it calls `handle` or `resume` with **the step's event data**. The call delivers
