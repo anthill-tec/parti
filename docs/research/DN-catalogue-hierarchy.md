@@ -2,7 +2,7 @@
 
 **Status:** reference, generated 2026-11-30 (owner, 30 November 2026). It records where the classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1785), and the owner's review of the tree (PRD-parti D67 to D71), with the products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
 
-**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `a445652 2026-11-30`; how to read them: its DN-014), its class ids mapped onto Parti's.
+**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `ba9f6aa 2026-11-30`; how to read them: its DN-014), its class ids mapped onto Parti's.
 
 ## 1. Four relations, four structures (D62, D70)
 
@@ -83,41 +83,41 @@ The finish catalogue: the records a finish attribute takes its value from (a sur
 - **Glaze** `finishes.glaze` → `IfcCovering · by surface` (finish record)
 - **Roof covering** `finishes.roof-covering` → `IfcCovering · ROOFING` (finish record)
 - **Coping** `finishes.coping` → `IfcCovering · COPING` (finish record)
-- **Panelling** `finishes.panelling` → `IfcCovering · CLADDING` (finish record; layers Carpentry; the pilot's `carpentry.panelling`)
-- **Skirting** `finishes.skirting` → `IfcCovering · SKIRTINGBOARD` (finish record; layers Carpentry; the pilot's `carpentry.skirting`)
+- **Panelling** `finishes.panelling` → `IfcCovering · CLADDING` (finish record; layers Carpentry)
+- **Skirting** `finishes.skirting` → `IfcCovering · SKIRTINGBOARD` (finish record; layers Carpentry)
 
 ### Fixtures
 
 Chosen for the room in their own right (D59, D63); each carries its utilities as layers.
 
 - *Sanitary ware* (aliases: Sanitaryware):
-  - **WC** `fixtures.sanitary-ware.wc` → `IfcSanitaryTerminal · TOILETPAN` (product; layers Plumbing; sub types: wall-hung; the pilot's `sanitary-ware.wc`)
+  - **WC** `fixtures.sanitary-ware.wc` → `IfcSanitaryTerminal · TOILETPAN` (product; layers Plumbing; sub types: wall-hung)
     - wall-hung: Wall-hung WC (`kohler_wc_k32427in`) · Kohler · maker-product · fitted · in use (4) · 1 version (1 modelled) · own-from-drawings
-  - **Wash basin** `fixtures.sanitary-ware.wash-basin` → `IfcSanitaryTerminal · WASHHANDBASIN` (product; layers Plumbing; sub types: vessel basin; the pilot's `sanitary-ware.wash-basin`)
+  - **Wash basin** `fixtures.sanitary-ware.wash-basin` → `IfcSanitaryTerminal · WASHHANDBASIN` (product; layers Plumbing; sub types: vessel basin)
     - vessel basin: 550 mm rectangular vessel basin, no overflow (`kohler_basin_k34251in`) · Kohler · maker-product · fitted · in use (4) · 2 versions (2 modelled) · maker-3d, own-from-drawings
     - vessel basin: Oval vessel basin, slot drain (`kohler_basin_k28783in`) · Kohler · maker-product · fitted · in use (1) · 3 versions (3 modelled) · maker-3d, maker-mesh-rebuilt, own-from-drawings
-  - **Shower** `fixtures.sanitary-ware.shower` → `IfcSanitaryTerminal · SHOWER` (product; layers Plumbing; sub types: shower screen; the pilot's `sanitary-ware.shower`)
+  - **Shower** `fixtures.sanitary-ware.shower` → `IfcSanitaryTerminal · SHOWER` (product; layers Plumbing; sub types: shower screen)
     - shower screen: Shower screen (`anthill_shower_screen`) · Anthill Design Studio · own-design · fitted · offered · 2 versions (2 modelled) · own-design
-  - **Bath** `fixtures.sanitary-ware.bath` → `IfcSanitaryTerminal · BATH` (product; layers Plumbing; the pilot's `sanitary-ware.bath`)
-  - **Sink** `fixtures.sanitary-ware.sink` → `IfcSanitaryTerminal · SINK` (product; layers Plumbing; sub types: double bowl; the pilot's `sanitary-ware.sink`)
+  - **Bath** `fixtures.sanitary-ware.bath` → `IfcSanitaryTerminal · BATH` (product; layers Plumbing)
+  - **Sink** `fixtures.sanitary-ware.sink` → `IfcSanitaryTerminal · SINK` (product; layers Plumbing; sub types: double bowl)
     - double bowl: 36 inch (915 mm) double-bowl kitchen sink (`kohler_sink_k38801in`) · Kohler · maker-product · fitted · in use (1) · 1 version (1 modelled) · maker-3d
-  - **Bidet** `fixtures.sanitary-ware.bidet` → `IfcSanitaryTerminal · BIDET` (product; layers Plumbing; the pilot's `sanitary-ware.bidet`)
-  - **Tap** `fixtures.sanitary-ware.tap` → `IfcValve · FAUCET` (product; layers Plumbing; sub types: sink tap; the pilot's `sanitary-ware.tap`)
+  - **Bidet** `fixtures.sanitary-ware.bidet` → `IfcSanitaryTerminal · BIDET` (product; layers Plumbing)
+  - **Tap** `fixtures.sanitary-ware.tap` → `IfcValve · FAUCET` (product; layers Plumbing; sub types: sink tap)
     - sink tap: Counter-mounted sink tap (`anthill_tap_sink`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
-  - **Floor drain** `fixtures.sanitary-ware.floor-drain` → `IfcWasteTerminal · FLOORTRAP` (product; layers Plumbing; the pilot's `sanitary-ware.floor-drain`)
-  - **Bathroom accessory** `fixtures.sanitary-ware.bathroom-accessory` → `IfcDiscreteAccessory · USERDEFINED` (product; sub types: mirror cabinet, towel ring; the pilot's `sanitary-ware.bathroom-accessory`)
+  - **Floor drain** `fixtures.sanitary-ware.floor-drain` → `IfcWasteTerminal · FLOORTRAP` (product; layers Plumbing)
+  - **Bathroom accessory** `fixtures.sanitary-ware.bathroom-accessory` → `IfcDiscreteAccessory · USERDEFINED` (product; sub types: mirror cabinet, towel ring)
     - mirror cabinet: Mirror cabinet (`anthill_mirror_cabinet`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
     - towel ring: Towel ring (`anthill_towel_ring`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
 - *Lighting* (aliases: Light fitting):
-  - **Downlight** `fixtures.lighting.downlight` → `IfcLightFixture · DIRECTIONSOURCE` (product; layers Electrical; sub types: recessed downlight; the pilot's `utilities.power.downlight`)
+  - **Downlight** `fixtures.lighting.downlight` → `IfcLightFixture · DIRECTIONSOURCE` (product; layers Electrical; sub types: recessed downlight)
     - recessed downlight: UltraGlow 3-in-1 LED downlight (`philips_downlight_ultraglow_3in1`) · Philips UltraGlow · maker-product · fitted · in use (4) · 2 versions (1 modelled) · not read, own-from-drawings
-  - **Pendant** `fixtures.lighting.pendant` → `IfcLightFixture · POINTSOURCE` (product; layers Electrical; the pilot's `utilities.power.pendant`)
-  - **Wall light** `fixtures.lighting.wall-light` → `IfcLightFixture · POINTSOURCE` (product; layers Electrical; the pilot's `utilities.power.wall-light`)
-  - **Lamp** `fixtures.lighting.lamp` → `IfcLightFixture · POINTSOURCE` (product; layers Electrical; the pilot's `utilities.power.lamp`)
-  - **Strip light** `fixtures.lighting.strip-light` → `IfcLightFixture · USERDEFINED` (product; layers Electrical; sub types: profile strip; the pilot's `utilities.power.strip-light`)
+  - **Pendant** `fixtures.lighting.pendant` → `IfcLightFixture · POINTSOURCE` (product; layers Electrical)
+  - **Wall light** `fixtures.lighting.wall-light` → `IfcLightFixture · POINTSOURCE` (product; layers Electrical)
+  - **Lamp** `fixtures.lighting.lamp` → `IfcLightFixture · POINTSOURCE` (product; layers Electrical)
+  - **Strip light** `fixtures.lighting.strip-light` → `IfcLightFixture · USERDEFINED` (product; layers Electrical; sub types: profile strip)
     - profile strip: SlimEdge LED profile strip light (`philips_strip_slimedge_profile`) · Philips SlimEdge · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
 - *Switches and outlets*:
-  - **Switch** `fixtures.switches-and-outlets.switch` → `IfcSwitchingDevice · TOGGLESWITCH` (product; layers Electrical; sub types: rocker switch module, cover plate, fan regulator module, two-way rocker; the pilot's `utilities.power.switch`)
+  - **Switch** `fixtures.switches-and-outlets.switch` → `IfcSwitchingDevice · TOGGLESWITCH` (product; layers Electrical; sub types: rocker switch module, cover plate, fan regulator module, two-way rocker)
     - cover plate: Arteor plate (`legrand_plate_arteor`) · Legrand, Arteor · maker-product · fitted · in use (5) · 4 versions (4 modelled) · own-from-drawings
     - cover plate: Roma ASA plate with frame (`panasonic_plate_roma_asa`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 4 versions (4 modelled) · own-from-drawings
     - fan regulator module: Arteor fan controller (`legrand_fan_regulator_arteor`) · Legrand, Arteor · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
@@ -125,82 +125,82 @@ Chosen for the room in their own right (D59, D63); each carries its utilities as
     - rocker switch module: Arteor switch (`legrand_switch_arteor`) · Legrand, Arteor · maker-product · fitted · in use (10) · 1 version (1 modelled) · own-from-drawings
     - rocker switch module: Roma ASA switch (`panasonic_switch_roma_asa`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
     - two-way rocker: Roma ASA up/down rocker (`panasonic_switch_roma_asa_up_down`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
-  - **Dimmer** `fixtures.switches-and-outlets.dimmer` → `IfcSwitchingDevice · DIMMERSWITCH` (product; layers Electrical; the pilot's `utilities.power.dimmer`)
-  - **Power outlet** `fixtures.switches-and-outlets.power-outlet` → `IfcOutlet · POWEROUTLET` (product; layers Electrical; sub types: socket module, USB charging module, switched socket point; the pilot's `utilities.power.power-outlet`)
+  - **Dimmer** `fixtures.switches-and-outlets.dimmer` → `IfcSwitchingDevice · DIMMERSWITCH` (product; layers Electrical)
+  - **Power outlet** `fixtures.switches-and-outlets.power-outlet` → `IfcOutlet · POWEROUTLET` (product; layers Electrical; sub types: socket module, USB charging module, switched socket point)
     - USB charging module: Arteor USB charger (`legrand_usb_charger_arteor`) · Legrand, Arteor · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
     - USB charging module: Roma USB charger (`panasonic_usb_charger_roma`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
     - socket module: Arteor 6/16 A socket (`legrand_socket_arteor_16a`) · Legrand, Arteor · maker-product · fitted · in use (5) · 3 versions (1 modelled) · not read, own-from-drawings
     - socket module: Roma 16 A socket (`panasonic_socket_roma_16a`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
     - switched socket point: Roma ASA twin 16 A socket point (`panasonic_power_outlet_roma_asa_twin_16a`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
-  - **Data outlet** `fixtures.switches-and-outlets.data-outlet` → `IfcOutlet · DATAOUTLET` (product; layers Data; the pilot's `utilities.data.data-outlet`)
+  - **Data outlet** `fixtures.switches-and-outlets.data-outlet` → `IfcOutlet · DATAOUTLET` (product; layers Data)
 - *Appliances*:
-  - **Electric appliance** `fixtures.appliances.electric-appliance` → `IfcElectricAppliance · by product` (product; layers Electrical; sub types: storage lift, refrigerator, chimney; the pilot's `utilities.power.appliance`)
+  - **Electric appliance** `fixtures.appliances.electric-appliance` → `IfcElectricAppliance · by product` (product; layers Electrical; sub types: storage lift, refrigerator, chimney)
     - chimney: Kitchen chimney (`anthill_chimney`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
     - refrigerator: Side-by-side refrigerator (`samsung_fridge_sbs`) · Samsung · maker-product · loose · in use (1) · 1 version (1 modelled) · own-from-drawings
     - storage lift: Corner storage lift (`anthill_storage_lift_corner`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
-  - **Gas appliance** `fixtures.appliances.gas-appliance` → `IfcBurner · USERDEFINED` (product; layers Gas; sub types: hob; the pilot's `utilities.gas.gas-appliance`)
+  - **Gas appliance** `fixtures.appliances.gas-appliance` → `IfcBurner · USERDEFINED` (product; layers Gas; sub types: hob)
     - hob: Inset gas hob (`anthill_hob`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
 - *Equipment*:
-  - **Distribution board** `fixtures.equipment.distribution-board` → `IfcElectricDistributionBoard · CONSUMERUNIT` (product; layers Electrical; the pilot's `utilities.power.distribution-board`)
-  - **Water tank** `fixtures.equipment.water-tank` → `IfcTank · STORAGE` (product; layers Plumbing; the pilot's `utilities.water.water-tank`)
-  - **Pump** `fixtures.equipment.pump` → `IfcPump · SUBMERSIBLEPUMP` (product; layers Plumbing, Electrical; the pilot's `utilities.water.pump`)
-  - **Water meter** `fixtures.equipment.water-meter` → `IfcFlowMeter · WATERMETER` (product; layers Plumbing; the pilot's `utilities.water.water-meter`)
-  - **Gas meter** `fixtures.equipment.gas-meter` → `IfcFlowMeter · GASMETER` (product; layers Gas; the pilot's `utilities.gas.gas-meter`)
-  - **Gas cylinder** `fixtures.equipment.gas-cylinder` → `IfcTank · VESSEL` (product; layers Gas; sub types: LPG cylinder; the pilot's `utilities.gas.gas-cylinder`)
+  - **Distribution board** `fixtures.equipment.distribution-board` → `IfcElectricDistributionBoard · CONSUMERUNIT` (product; layers Electrical)
+  - **Water tank** `fixtures.equipment.water-tank` → `IfcTank · STORAGE` (product; layers Plumbing)
+  - **Pump** `fixtures.equipment.pump` → `IfcPump · SUBMERSIBLEPUMP` (product; layers Plumbing, Electrical)
+  - **Water meter** `fixtures.equipment.water-meter` → `IfcFlowMeter · WATERMETER` (product; layers Plumbing)
+  - **Gas meter** `fixtures.equipment.gas-meter` → `IfcFlowMeter · GASMETER` (product; layers Gas)
+  - **Gas cylinder** `fixtures.equipment.gas-cylinder` → `IfcTank · VESSEL` (product; layers Gas; sub types: LPG cylinder)
     - LPG cylinder: LPG cylinder (`anthill_gas_cylinder`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
-  - **Wi-Fi access point** `fixtures.equipment.wi-fi-access-point` → `IfcCommunicationsAppliance · NETWORKAPPLIANCE` (product; layers Data; the pilot's `utilities.data.wi-fi-access-point`)
-  - **Router** `fixtures.equipment.router` → `IfcCommunicationsAppliance · ROUTER` (product; layers Data; the pilot's `utilities.data.router`)
-  - **Mobile signal booster** `fixtures.equipment.mobile-signal-booster` → `IfcCommunicationsAppliance · REPEATER` (product; layers Data; the pilot's `utilities.data.mobile-signal-booster`)
-  - **Smart home hub** `fixtures.equipment.smart-home-hub` → `IfcCommunicationsAppliance · GATEWAY` (product; layers Data; aliases Zigbee, Z-Wave; the pilot's `utilities.data.smart-home-hub`)
-  - **Sensor** `fixtures.equipment.sensor` → `IfcSensor · by sub type` (product; layers Data; sub types: motion, smoke, gas, temperature; the pilot's `utilities.data.sensor`)
-  - **Fan** `fixtures.equipment.fan` → `IfcFan · NOTDEFINED` (product; layers Ventilation, Electrical; sub types: ceiling fan, exhaust fan; the pilot's `utilities.air.fan`)
+  - **Wi-Fi access point** `fixtures.equipment.wi-fi-access-point` → `IfcCommunicationsAppliance · NETWORKAPPLIANCE` (product; layers Data)
+  - **Router** `fixtures.equipment.router` → `IfcCommunicationsAppliance · ROUTER` (product; layers Data)
+  - **Mobile signal booster** `fixtures.equipment.mobile-signal-booster` → `IfcCommunicationsAppliance · REPEATER` (product; layers Data)
+  - **Smart home hub** `fixtures.equipment.smart-home-hub` → `IfcCommunicationsAppliance · GATEWAY` (product; layers Data; aliases Zigbee, Z-Wave)
+  - **Sensor** `fixtures.equipment.sensor` → `IfcSensor · by sub type` (product; layers Data; sub types: motion, smoke, gas, temperature)
+  - **Fan** `fixtures.equipment.fan` → `IfcFan · NOTDEFINED` (product; layers Ventilation, Electrical; sub types: ceiling fan, exhaust fan)
     - ceiling fan: Energion Groove Regulator BLDC ceiling fan (`crompton_fan_energion_groove_regulator`) · Crompton Energion · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
-  - **Air terminal** `fixtures.equipment.air-terminal` → `IfcAirTerminal · NOTDEFINED` (product; layers Ventilation; the pilot's `utilities.air.air-terminal`)
+  - **Air terminal** `fixtures.equipment.air-terminal` → `IfcAirTerminal · NOTDEFINED` (product; layers Ventilation)
 
 ### Fittings (aliases: Hardware)
 
 There only because something else needs it: joins, mounts or operates a fixture or a run; and the runs (D59, D63).
 
-- **Cabinet fitting** `fittings.cabinet-fitting` → `IfcDiscreteAccessory · USERDEFINED` (product; layers Carpentry; the pilot's `carpentry.cabinet-fitting`)
-- **Door and window fitting** `fittings.door-window-fitting` → `IfcDiscreteAccessory · USERDEFINED` (product; the pilot's `openings.door-window-fitting`)
-- **Mounting fitting** `fittings.mounting-fitting` → `IfcDiscreteAccessory · BRACKET` (product; sub types: fan mounting bracket, purpose-made fitting; the pilot's `hardware.mounting-fitting`)
+- **Cabinet fitting** `fittings.cabinet-fitting` → `IfcDiscreteAccessory · USERDEFINED` (product; layers Carpentry)
+- **Door and window fitting** `fittings.door-window-fitting` → `IfcDiscreteAccessory · USERDEFINED` (product)
+- **Mounting fitting** `fittings.mounting-fitting` → `IfcDiscreteAccessory · BRACKET` (product; sub types: fan mounting bracket, purpose-made fitting)
   - fan mounting bracket: Ceiling fan mounting bracket with ball joint (`fabloft_fan_mounting_bracket`) · FABLOFT · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
   - purpose-made fitting: Fan fitting for a beam's side (`anthill_fan_fitting_beam_side`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
-- **Fasteners** `fittings.fasteners` → `IfcMechanicalFastener · BOLT` (product; layers Carpentry; the pilot's `hardware.fasteners`)
-- **Conduit fitting** `fittings.conduit-fitting` → `IfcCableCarrierFitting · BEND` (product; layers Electrical; aliases Ducting; sub types: bend; the pilot's `utilities.power.conduit-fitting`)
+- **Fasteners** `fittings.fasteners` → `IfcMechanicalFastener · BOLT` (product; layers Carpentry)
+- **Conduit fitting** `fittings.conduit-fitting` → `IfcCableCarrierFitting · BEND` (product; layers Electrical; aliases Ducting; sub types: bend)
   - bend: Finogard bend, 20 mm (`finolex_bend_finogard_20`) · Finolex Finogard · maker-product · fitted · in use (2) · 4 versions (2 modelled) · not read, own-from-drawings
-- **Junction box** `fittings.junction-box` → `IfcJunctionBox · POWER` (product; layers Electrical; aliases Ducting; sub types: circular box, flush mounting box; the pilot's `utilities.power.junction-box`)
+- **Junction box** `fittings.junction-box` → `IfcJunctionBox · POWER` (product; layers Electrical; aliases Ducting; sub types: circular box, flush mounting box)
   - circular box: Finogard circular box, 20 mm (`finolex_circular_box_finogard_20`) · Finolex Finogard · maker-product · fitted · offered · 5 versions (2 modelled) · not read, own-from-drawings
   - flush mounting box: Arteor flush-mounting box (`legrand_flush_box_arteor`) · Legrand, Arteor · maker-product · fitted · in use (3) · 1 version (1 modelled) · own-from-drawings
-- **Valve** `fittings.valve` → `IfcValve · by sub type` (product; layers Plumbing, Gas; the pilot's `utilities.gas.gas-valve`)
-- **Pipe fitting** `fittings.pipe-fitting` → `IfcPipeFitting · BEND` (product; layers Plumbing, Gas; new, not yet in the pilot's copy)
-- **Regulator** `fittings.regulator` → `IfcValve · PRESSUREREDUCING` (product; layers Gas; the pilot's `utilities.gas.regulator`)
-- **Conduit** `fittings.conduit` → `IfcCableCarrierSegment · CONDUITSEGMENT` (product; layers Electrical; aliases Runs, Ducting; the pilot's `utilities.power.conduit`)
+- **Valve** `fittings.valve` → `IfcValve · by sub type` (product; layers Plumbing, Gas)
+- **Pipe fitting** `fittings.pipe-fitting` → `IfcPipeFitting · BEND` (product; layers Plumbing, Gas)
+- **Regulator** `fittings.regulator` → `IfcValve · PRESSUREREDUCING` (product; layers Gas)
+- **Conduit** `fittings.conduit` → `IfcCableCarrierSegment · CONDUITSEGMENT` (product; layers Electrical; aliases Runs, Ducting)
   - Finogard rigid PVC conduit, 20 mm (`finolex_conduit_finogard_20`) · Finolex Finogard · maker-product · fitted · in use (3) · 1 version (1 modelled) · own-from-drawings
-- **Pipe** `fittings.pipe` → `IfcPipeSegment · RIGIDSEGMENT` (product; layers Plumbing, Gas; aliases Runs; the pilot's `utilities.gas.gas-pipe`)
+- **Pipe** `fittings.pipe` → `IfcPipeSegment · RIGIDSEGMENT` (product; layers Plumbing, Gas; aliases Runs)
   - Gas pipe (`anthill_gas_pipe`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
-- **Gutter** `fittings.gutter` → `IfcPipeSegment · GUTTER` (product; layers Plumbing; aliases Runs, Rainwater goods; the pilot's `utilities.water.gutter`)
-- **Downpipe** `fittings.downpipe` → `IfcPipeSegment · RIGIDSEGMENT` (product; layers Plumbing; aliases Runs, Rainwater goods; the pilot's `utilities.water.downpipe`)
+- **Gutter** `fittings.gutter` → `IfcPipeSegment · GUTTER` (product; layers Plumbing; aliases Runs, Rainwater goods)
+- **Downpipe** `fittings.downpipe` → `IfcPipeSegment · RIGIDSEGMENT` (product; layers Plumbing; aliases Runs, Rainwater goods)
 
 ### Furniture (aliases: Carpentry, Joinery, Cabinetry)
 
 Fitted or loose, an attribute (D48); what the carpentry trade produces carries the carpentry layer (D61, D70).
 
-- **Wardrobe** `furniture.wardrobe` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; sub types: hinged wardrobe; the pilot's `carpentry.wardrobe`)
+- **Wardrobe** `furniture.wardrobe` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; sub types: hinged wardrobe)
   - hinged wardrobe: Emora wardrobe (`anthill_wardrobe_emora`) · Emora, by Anthill Design Studio · own-design · fitted · offered · 4 versions (0 modelled) · own-design
-- **Kitchen cabinet** `furniture.kitchen-cabinet` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; sub types: wall unit, base unit, island, counter run; the pilot's `carpentry.kitchen-cabinet`)
+- **Kitchen cabinet** `furniture.kitchen-cabinet` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; sub types: wall unit, base unit, island, counter run)
   - counter run: Emora kitchen counter, L-shaped (`anthill_kitchen_counter_l`) · Emora, by Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
   - island: Emora kitchen island (`anthill_kitchen_island`) · Emora, by Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
   - wall unit: Emora kitchen wall cabinet (`anthill_kitchen_wall_cabinet`) · Emora, by Anthill Design Studio · own-design · fitted · in use (3) · 3 versions (3 modelled) · own-design
-- **Vanity unit** `furniture.vanity-unit` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; the pilot's `carpentry.vanity-unit`)
-- **Storage cabinet** `furniture.storage-cabinet` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; sub types: tall cupboard, base unit, dressing unit, desk unit; the pilot's `carpentry.storage-cabinet`, `furniture.storage`)
+- **Vanity unit** `furniture.vanity-unit` → `IfcFurniture · USERDEFINED` (product; layers Carpentry)
+- **Storage cabinet** `furniture.storage-cabinet` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; sub types: tall cupboard, base unit, dressing unit, desk unit)
   - base unit: Emora base unit (`anthill_storage_base_unit_emora`) · Emora, by Anthill Design Studio · own-design · fitted · offered · 5 versions (0 modelled) · own-design
   - desk unit: Emora desk unit (`anthill_storage_desk_unit_emora`) · Emora, by Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · own-design
   - dressing unit: Emora dressing unit (`anthill_storage_dressing_unit_emora`) · Emora, by Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · own-design
   - tall cupboard: Emora tall cupboard (`anthill_storage_tall_cupboard_emora`) · Emora, by Anthill Design Studio · own-design · fitted · offered · 2 versions (0 modelled) · own-design
-- **Chest of drawers** `furniture.chest-of-drawers` → `IfcFurniture · USERDEFINED` (product; layers Carpentry; new, not yet in the pilot's copy)
-- **Shelving** `furniture.shelving` → `IfcFurniture · SHELF` (product; layers Carpentry; the pilot's `carpentry.shelving`)
-- **Worktop** `furniture.worktop` → `IfcSystemFurnitureElement · WORKSURFACE` (product; layers Carpentry; the pilot's `carpentry.worktop`)
+- **Chest of drawers** `furniture.chest-of-drawers` → `IfcFurniture · USERDEFINED` (product; layers Carpentry)
+- **Shelving** `furniture.shelving` → `IfcFurniture · SHELF` (product; layers Carpentry)
+- **Worktop** `furniture.worktop` → `IfcSystemFurnitureElement · WORKSURFACE` (product; layers Carpentry)
 - **Seat** `furniture.seat` → `IfcFurniture · CHAIR` (product; sub types: armchair, bar stool, dining chair)
   - armchair: Emora rocking armchair (`anthill_armchair_rocker_emora`) · Emora, by Anthill Design Studio · own-design · loose · offered · 1 version (1 modelled) · own-design
   - bar stool: Emora kitchen stool (`anthill_stool_kitchen_emora`) · Emora, by Anthill Design Studio · own-design · loose · offered · 1 version (1 modelled) · own-design
