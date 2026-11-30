@@ -6,7 +6,7 @@
 **Depends on:** CR-PRT-022, CR-PRT-029, CR-PRT-038
 **Labels:** workflow, nai, schema, events
 **Phase:** 0.2.0 · wave 9
-**Design reference:** `docs/research/PRD-parti.md` D26, D29, D41, D72, D73; `docs/research/DN-nai-readiness.md` §5 items 15, 21; `docs/Architecture.md` A4 R1, B2 R12, B6
+**Design reference:** `docs/research/PRD-parti.md` D26, D29, D41, D72, D73, D74; `docs/research/DN-nai-readiness.md` §5 items 15, 21; `docs/Architecture.md` A4 R1, B2 R12, B6
 
 ## Context
 
@@ -30,9 +30,11 @@ definition that fails its schema, or names a role or skill the harness does not 
 ### §S2 The run's temporal ordering
 
 A run's events (`step-started`, `step-completed`, `gate-decided`, `correction-made`, `step-stale`, …) are one stream per
-target project, ordered by Nai. A DSL pipeline carries the ordering rules derived from the definition: a step's
-preconditions (*calibrate before build*), a gate holding the next phase until it is decided, a correction making the
-steps after it stale. An event out of order is held or rejected with the rule that refused it, never applied.
+target project, ordered by Nai. **The control flow is the harness's** (D74): its LangGraph graph alone holds the steps'
+order and preconditions, the gates, the correction loop and the variants. Nai's pipeline enforces only the events' **order
+and causality** (a `step-completed` only after its `step-started`; an event applied once, by its id), rejecting a causally
+invalid event with the reason, and derives **staleness** as a view: a `correction-made` on data a later step read emits
+`step-stale` for that step.
 
 ### §S3 The harness as Nai's agentic provider; triggering and recovery
 
@@ -60,8 +62,8 @@ Nai's agentic provider capability wraps the harness (owner, 30 November 2026), a
 ## Acceptance criteria
 
 - [ ] (integration, Nai's test harness, `nai test`) The 0.1.0 definition registers under Parti's subdomain and is read back unchanged; an edited copy naming an unknown skill is refused with `unknown-skill`.
-- [ ] A `step-started` for *Build from data* before *Calibrate the sheets* has completed is rejected by the ordering pipeline, naming the precondition; the same events in order pass.
-- [ ] With the Model phase's gate undecided, a `step-started` of the Declare phase is held; after `gate-decided` approve it passes.
+- [ ] A `step-completed` with no `step-started` before it, and a second event with an id already applied, are rejected by the pipeline with their reasons; the run's state is unchanged.
+- [ ] (D74) The step order, preconditions and gates live only in the harness's graph: the pipeline's source holds no rule naming a step of the definition (reviewed at VERIFY), and *Build from data* is refused by the graph, not by Nai, before *Calibrate the sheets* completes.
 - [ ] A `correction-made` on a table behind *Build from data* emits `step-stale` for each later step that read it.
 - [ ] Replaying the run's stream through Parti's `evolveWorkflow` (R1) gives the same state as the run, and Parti's `decideWorkflow` agrees with every decision Nai's ordering made on a synthetic run of 50 events.
 - [ ] The harness's provider manifest lists a call site for each step of the definition, and `nai check` types a pipeline calling them; a call naming a step not in the manifest fails the check.

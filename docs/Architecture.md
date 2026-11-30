@@ -473,7 +473,9 @@ and to new modular functionality.
 
 **The workflow on Nai** (owner, 30 November 2026; PRD D73), a fourth use beside the three below: the workflow definition
 (phases, steps, the agents and skills each step names, checks, gates) is registered in Nai's schema registry, and a run is
-an event stream Nai orders in time, its ordering rules (preconditions, gates, staleness) in the DSL; an event completing a
+an event stream Nai keeps in order. **One owner of the control flow** (D74): the harness's LangGraph graph alone holds the
+order of steps, their preconditions, the gates, the correction loop and the variants; Nai enforces only the events' order
+and causality, delivers each step's event data and derives staleness, so the step logic is never built twice; an event completing a
 step triggers the next step's agents. **Nai's agentic provider wraps the harness**: the harness is exposed to Nai as an
 agentic provider (a library plugin of Nai's Agent kind, with a manifest whose call sites are the workflow's steps), and
 Nai's pipeline calls each step with its event data, a provider session holding each run's context. Nai's checkpointing
