@@ -81,7 +81,7 @@ The building's base for the finishes layer: **rooms**, and the **surfaces** that
   frame's +Y) to true north; optional in 0.1.0, needed for compass questions, the sun position and map data (PRD-parti D24).
 - **Site area:** a part of the site outside the rooms (drive, garden, approach), with id, name, use and outline
   (optional in 0.1.0; for D24).
-- **Space** (owner, 30 November 2026; PRD-parti D81): a part of a room with its own name and use (a study with two study
+- **Space** (owner, 30 November 2026; PRD-parti D81; alias *area*): a part of a room with its own name and use (a study with two study
   spaces), declared by an outline inside the room's, without walls of its own; placements, room types and quantities may
   name a space as well as a room.
 - **Exterior area** (owner, 30 November 2026; PRD-parti D67): the exterior's counterpart of a room's uses, locating exterior
