@@ -114,6 +114,12 @@ selection report (§7) and how the user and the agent speak of it.
   skill and the user confirms or renames them (the harness, PRD-parti D21). Zones are labelled when defined (§3.2, 0.2.0).
 - **Later:** the drawings' own labels (read from the sheets) join them; lesser primitives get their labels as they
   become addressable (DM-9).
+- **A label's name is never written into the CAD by renaming bodies** (JohnnyHouse #1817, 30 November 2026): renaming a
+  body in SolidCraft rewrites every feature that names it, including features of an earlier body of the same name since
+  removed and made again, which then fail, and a feature that moved several bodies at once fails as a whole, so other
+  bodies silently lose their move; each rename also replays the design's history (minutes in a large house). Parti keeps
+  ids and names as its own data on the body (a part property or plugin data, D31, CR-PRT-074) and treats CAD names as
+  references only; a tool that must rename does so only for a name never reused in the part's history.
 
 ### 2.2 Identity and revisions (D17, D19)
 
