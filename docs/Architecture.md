@@ -38,7 +38,7 @@ walkthrough. A user and an agent work through its steps together, and each step 
 22 November 2026). It has three parts:
 
 1. **Guided workflow and toolbase** (the goal). A guided sequence of steps, each with tested tools, from drawings to CAD model, Blender scene and Unreal walkthrough.
-2. **Asset browser** (its central feature, D40). Find and choose every kind of product by the product classification (D32): finishes, structure, openings, carpentry, sanitary ware, lighting, furniture, services, landscape, and decor and accessories; place what is chosen on the model's elements and surfaces, by zone and scheme; count it into bills of materials by trade; see it in an Unreal walkthrough under the chosen time of day and weather; one state shared by the interface and the scene. The **finish tool** is its first layer.
+2. **Asset browser** (its central feature, D40). Find and choose every kind of product by the product classification (D32): finishes, structure, openings, carpentry, sanitary ware, utilities (power with its lighting, data, water, gas, air), furniture, services, landscape, and decor and accessories; place what is chosen on the model's elements and surfaces, by zone and scheme; count it into bills of materials by trade; see it in an Unreal walkthrough under the chosen time of day and weather; one state shared by the interface and the scene. The **finish tool** is its first layer.
 3. **Installer and agent interface** (`parti-axi`). Installs Parti, scaffolds it into a target project, and gives agents everything a person can do, including joining a live session alongside the user (D16).
 
 Parti's Python side is one library, `parti` (D27, LGPL-3.0-only): the architectural SDK every target project imports,

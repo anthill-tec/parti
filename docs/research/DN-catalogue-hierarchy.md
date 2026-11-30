@@ -2,7 +2,7 @@
 
 **Status:** reference, generated 2026-11-30 (owner, 30 November 2026). It records where the product classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1783), and which products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
 
-**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61, D63, D66, D67; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `da84a18 2026-11-30`: `catalogue/classification.json`, `export/catalogue/catalogue.ndjson`, `export/catalogue/usage.json`; how to read them: its DN-014).
+**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61, D63, D66, D67; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `84cff1b 2026-11-30`: `catalogue/classification.json`, `export/catalogue/catalogue.ndjson`, `export/catalogue/usage.json`; how to read them: its DN-014).
 
 ## 1. The levels
 
@@ -18,7 +18,7 @@
 | Product variant | what is sold: a version in one finish at one price (D49) | on the record | oak veneer |
 | Placement | one instance in the building, which may nest (D58) | in the model | `WALLCAB_GF_kit_south` |
 
-Group rule (derived, never stored): class `services.appliance` → Appliances; branch Decor and accessories → Decor and accessories; fitted → Fixtures; otherwise → Furniture. Class ids are lowercase words joined by hyphens, the branch and the class joined by a dot (`sanitary-ware.wc`). A maker's series (aliases product line, range; D66) groups matching products across classes: the studio's own designs are the series *Emora, by Anthill Design Studio*.
+Group rule (derived, never stored): the appliance classes (`utilities.power.appliance`, `utilities.gas.gas-appliance`) → Appliances; branch Decor and accessories → Decor and accessories; fitted → Fixtures; otherwise → Furniture. Class ids are lowercase words joined by hyphens, the branch and the class joined by a dot (`sanitary-ware.wc`). A maker's series (aliases product line, range; D66) groups matching products across classes: the studio's own designs are the series *Emora, by Anthill Design Studio*.
 
 ## 2. Interior and exterior (D67)
 
@@ -26,8 +26,8 @@ The catalogue's top level is the **setting**, interior or exterior. A class give
 
 | Setting | Branches by default |
 |---|---|
-| interior | Finishes (both), Structure (both), Openings (both), Carpentry, Sanitary ware, Lighting (both), Furniture, Services (both), Decor and accessories, Hardware (both) |
-| exterior | Finishes (both), Structure (both), Openings (both), Lighting (both), Services (both), Landscape, Hardware (both) |
+| interior | Finishes (both), Structure (both), Openings (both), Carpentry, Sanitary ware, Utilities (both), Furniture, Decor and accessories, Hardware (both) |
+| exterior | Finishes (both), Structure (both), Openings (both), Utilities (both), Landscape, Hardware (both) |
 
 ## 3. Branches and aliases
 
@@ -38,14 +38,13 @@ The catalogue's top level is the **setting**, interior or exterior. A class give
 | Openings | interior and exterior | — | 7 | 9 | door and window fittings sit here (D59) |
 | Carpentry | interior | Joinery, Cabinetry | 9 | 8 | renamed from Joinery (D61); cabinet fittings sit here (D59); Storage cabinet added (D66) |
 | Sanitary ware | interior | Sanitaryware | 9 | 8 | Bathroom accessory added, shower screen a sub type of Shower (D63) |
-| Lighting | interior and exterior | — | 5 | 2 | — |
+| Utilities | interior and exterior | — | 32 | 23 | replaces Services and Lighting (D68); its second level is the utility, each owned by its subdomain: Power (with its lighting), Data, Water, Gas, Air; an appliance sits under the utility it is chosen for, its other connections being its layers (D62); ids utilities.<utility>.<class> |
 | Furniture | interior | — | 6 | 11 | — |
-| Services | interior and exterior | Electrical | 12 | 21 | appliances, fans, switches, outlets, conduit, and rainwater goods (Gutter, Downpipe; D67); Ducting is the alias of conduit, conduit fittings and junction boxes (D58) |
 | Landscape | exterior | — | 4 | 0 | — |
 | Decor and accessories | interior | Props, Props and decoratives, Decor, Accessories | 5 | 6 | loose: placed in the renderer from asset packs, never linked into the CAD model (D47, D48) |
 | Hardware | interior and exterior | Fittings | 2 | 2 | what belongs to no single subdomain: mounting fittings and fasteners; a fastener is never a product, only a line of a fixing set (D59) |
 
-**11 branches, 79 classes, 67 products** defined by the pilot (27 in use, 40 offered). Room types the pilot uses: bedroom, bathroom, kitchen, dining room, living room, study, office, utility, balcony, terrace, stair, porch, garage; aliases dining room: dining, dining wash; living room: living, hall; bathroom: toilet, washroom.
+**10 branches, 94 classes, 67 products** defined by the pilot (27 in use, 40 offered). Room types the pilot uses: bedroom, bathroom, kitchen, dining room, living room, study, office, utility, balcony, terrace, stair, porch, garage; aliases dining room: dining, dining wash; living room: living, hall; bathroom: toilet, washroom.
 
 ## 4. The tree
 
@@ -62,8 +61,8 @@ The predefined type is set by the surface covered: floor FLOORING, wall and exte
 - **Metal** `finishes.metal` → `IfcCovering · by surface`
 - **Exposed** `finishes.exposed` → `IfcCovering · by surface`
 - **Glaze** `finishes.glaze` → `IfcCovering · by surface`
-- **Roof covering** `finishes.roof-covering` → `IfcCovering · ROOFING` (new (D67), not yet in the pilot's copy)
-- **Coping** `finishes.coping` → `IfcCovering · COPING` (new (D67), not yet in the pilot's copy)
+- **Roof covering** `finishes.roof-covering` → `IfcCovering · ROOFING`
+- **Coping** `finishes.coping` → `IfcCovering · COPING`
 
 ### Structure
 
@@ -144,15 +143,70 @@ Bathroom accessory added, shower screen a sub type of Shower (D63).
   - mirror cabinet: Mirror cabinet (`anthill_mirror_cabinet`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
   - towel ring: Towel ring (`anthill_towel_ring`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
 
-### Lighting
+### Utilities
 
-- **Downlight** `lighting.downlight` → `IfcLightFixture · DIRECTIONSOURCE` (sub types: recessed downlight)
-  - recessed downlight: UltraGlow 3-in-1 LED downlight (`philips_downlight_ultraglow_3in1`) · Philips UltraGlow · maker-product · fitted · in use (4) · 2 versions (1 modelled) · not read, own-from-drawings
-- **Pendant** `lighting.pendant` → `IfcLightFixture · POINTSOURCE`
-- **Wall light** `lighting.wall-light` → `IfcLightFixture · POINTSOURCE`
-- **Lamp** `lighting.lamp` → `IfcLightFixture · POINTSOURCE`
-- **Strip light** `lighting.strip-light` → `IfcLightFixture · USERDEFINED` (sub types: profile strip)
-  - profile strip: SlimEdge LED profile strip light (`philips_strip_slimedge_profile`) · Philips SlimEdge · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
+Replaces Services and Lighting (D68); its second level is the utility, each owned by its subdomain: Power (with its lighting), Data, Water, Gas, Air; an appliance sits under the utility it is chosen for, its other connections being its layers (D62); ids utilities.<utility>.<class>.
+
+- *Power* (aliases: Electrical):
+  - **Switch** `utilities.power.switch` → `IfcSwitchingDevice · TOGGLESWITCH` (sub types: rocker switch module, cover plate, fan regulator module, two-way rocker; was `services.switch`)
+    - cover plate: Arteor plate (`legrand_plate_arteor`) · Legrand, Arteor · maker-product · fitted · in use (5) · 4 versions (4 modelled) · own-from-drawings
+    - cover plate: Roma ASA plate with frame (`panasonic_plate_roma_asa`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 4 versions (4 modelled) · own-from-drawings
+    - fan regulator module: Arteor fan controller (`legrand_fan_regulator_arteor`) · Legrand, Arteor · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
+    - fan regulator module: Roma ASA fan regulator (`panasonic_fan_regulator_roma_asa`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
+    - rocker switch module: Arteor switch (`legrand_switch_arteor`) · Legrand, Arteor · maker-product · fitted · in use (10) · 1 version (1 modelled) · own-from-drawings
+    - rocker switch module: Roma ASA switch (`panasonic_switch_roma_asa`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
+    - two-way rocker: Roma ASA up/down rocker (`panasonic_switch_roma_asa_up_down`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
+  - **Dimmer** `utilities.power.dimmer` → `IfcSwitchingDevice · DIMMERSWITCH` (was `services.dimmer`)
+  - **Power outlet** `utilities.power.power-outlet` → `IfcOutlet · POWEROUTLET` (sub types: socket module, USB charging module, switched socket point; was `services.power-outlet`)
+    - USB charging module: Arteor USB charger (`legrand_usb_charger_arteor`) · Legrand, Arteor · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
+    - USB charging module: Roma USB charger (`panasonic_usb_charger_roma`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
+    - socket module: Arteor 6/16 A socket (`legrand_socket_arteor_16a`) · Legrand, Arteor · maker-product · fitted · in use (5) · 3 versions (1 modelled) · not read, own-from-drawings
+    - socket module: Roma 16 A socket (`panasonic_socket_roma_16a`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
+    - switched socket point: Roma ASA twin 16 A socket point (`panasonic_power_outlet_roma_asa_twin_16a`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
+  - **Downlight** `utilities.power.downlight` → `IfcLightFixture · DIRECTIONSOURCE` (aliases Lighting; sub types: recessed downlight; was `lighting.downlight`)
+    - recessed downlight: UltraGlow 3-in-1 LED downlight (`philips_downlight_ultraglow_3in1`) · Philips UltraGlow · maker-product · fitted · in use (4) · 2 versions (1 modelled) · not read, own-from-drawings
+  - **Pendant** `utilities.power.pendant` → `IfcLightFixture · POINTSOURCE` (aliases Lighting; was `lighting.pendant`)
+  - **Wall light** `utilities.power.wall-light` → `IfcLightFixture · POINTSOURCE` (aliases Lighting; was `lighting.wall-light`)
+  - **Lamp** `utilities.power.lamp` → `IfcLightFixture · POINTSOURCE` (aliases Lighting; was `lighting.lamp`)
+  - **Strip light** `utilities.power.strip-light` → `IfcLightFixture · USERDEFINED` (aliases Lighting; sub types: profile strip; was `lighting.strip-light`)
+    - profile strip: SlimEdge LED profile strip light (`philips_strip_slimedge_profile`) · Philips SlimEdge · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
+  - **Appliance** `utilities.power.appliance` → `IfcElectricAppliance · by product` (sub types: storage lift, chimney, hob, refrigerator; was `services.appliance`)
+    - chimney: Kitchen chimney (`anthill_chimney`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
+    - hob: Inset gas hob (`anthill_hob`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
+    - refrigerator: Side-by-side refrigerator (`samsung_fridge_sbs`) · Samsung · maker-product · loose · in use (1) · 1 version (1 modelled) · own-from-drawings
+    - storage lift: Corner storage lift (`anthill_storage_lift_corner`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
+  - **Distribution board** `utilities.power.distribution-board` → `IfcElectricDistributionBoard · CONSUMERUNIT` (new (D68), not yet in the pilot's copy)
+  - **Conduit** `utilities.power.conduit` → `IfcCableCarrierSegment · CONDUITSEGMENT` (aliases Ducting; was `services.conduit`)
+    - Finogard rigid PVC conduit, 20 mm (`finolex_conduit_finogard_20`) · Finolex Finogard · maker-product · fitted · in use (3) · 1 version (1 modelled) · own-from-drawings
+  - **Conduit fitting** `utilities.power.conduit-fitting` → `IfcCableCarrierFitting · BEND` (aliases Ducting; sub types: bend; was `services.conduit-fitting`)
+    - bend: Finogard bend, 20 mm (`finolex_bend_finogard_20`) · Finolex Finogard · maker-product · fitted · in use (2) · 4 versions (2 modelled) · not read, own-from-drawings
+  - **Junction box** `utilities.power.junction-box` → `IfcJunctionBox · POWER` (aliases Ducting; sub types: circular box, flush mounting box; was `services.junction-box`)
+    - circular box: Finogard circular box, 20 mm (`finolex_circular_box_finogard_20`) · Finolex Finogard · maker-product · fitted · offered · 5 versions (2 modelled) · not read, own-from-drawings
+    - flush mounting box: Arteor flush-mounting box (`legrand_flush_box_arteor`) · Legrand, Arteor · maker-product · fitted · in use (3) · 1 version (1 modelled) · own-from-drawings
+- *Data* (aliases: Communications, Low voltage):
+  - **Data outlet** `utilities.data.data-outlet` → `IfcOutlet · DATAOUTLET` (was `services.data-outlet`)
+  - **Wi-Fi access point** `utilities.data.wi-fi-access-point` → `IfcCommunicationsAppliance · NETWORKAPPLIANCE` (new (D68), not yet in the pilot's copy)
+  - **Router** `utilities.data.router` → `IfcCommunicationsAppliance · ROUTER` (new (D68), not yet in the pilot's copy)
+  - **Mobile signal booster** `utilities.data.mobile-signal-booster` → `IfcCommunicationsAppliance · REPEATER` (new (D68), not yet in the pilot's copy)
+  - **Smart home hub** `utilities.data.smart-home-hub` → `IfcCommunicationsAppliance · GATEWAY` (aliases Zigbee, Z-Wave; new (D68), not yet in the pilot's copy)
+  - **Sensor** `utilities.data.sensor` → `IfcSensor · by sub type` (sub types: motion, smoke, gas, temperature; new (D68), not yet in the pilot's copy)
+- *Water* (aliases: Plumbing):
+  - **Water tank** `utilities.water.water-tank` → `IfcTank · STORAGE` (new (D68), not yet in the pilot's copy)
+  - **Pump** `utilities.water.pump` → `IfcPump · SUBMERSIBLEPUMP` (new (D68), not yet in the pilot's copy)
+  - **Water meter** `utilities.water.water-meter` → `IfcFlowMeter · WATERMETER` (new (D68), not yet in the pilot's copy)
+  - **Gutter** `utilities.water.gutter` → `IfcPipeSegment · GUTTER` (aliases Rainwater goods; was `services.gutter`)
+  - **Downpipe** `utilities.water.downpipe` → `IfcPipeSegment · RIGIDSEGMENT` (aliases Rainwater goods; was `services.downpipe`)
+- *Gas*:
+  - **Gas meter** `utilities.gas.gas-meter` → `IfcFlowMeter · GASMETER` (new (D68), not yet in the pilot's copy)
+  - **Regulator** `utilities.gas.regulator` → `IfcValve · PRESSUREREDUCING` (new (D68), not yet in the pilot's copy)
+  - **Gas valve** `utilities.gas.gas-valve` → `IfcValve · GASCOCK` (new (D68), not yet in the pilot's copy)
+  - **Gas cylinder** `utilities.gas.gas-cylinder` → `IfcTank · VESSEL` (new (D68), not yet in the pilot's copy)
+  - **Gas pipe** `utilities.gas.gas-pipe` → `IfcPipeSegment · RIGIDSEGMENT` (new (D68), not yet in the pilot's copy)
+  - **Gas appliance** `utilities.gas.gas-appliance` → `IfcBurner · USERDEFINED` (new (D68), not yet in the pilot's copy)
+- *Air* (aliases: Ventilation):
+  - **Air terminal** `utilities.air.air-terminal` → `IfcAirTerminal · NOTDEFINED` (was `services.air-terminal`)
+  - **Fan** `utilities.air.fan` → `IfcFan · NOTDEFINED` (sub types: ceiling fan, exhaust fan; was `services.fan`)
+    - ceiling fan: Energion Groove Regulator BLDC ceiling fan (`crompton_fan_energion_groove_regulator`) · Crompton Energion · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
 
 ### Furniture
 
@@ -173,44 +227,6 @@ Bathroom accessory added, shower screen a sub type of Shower (D63).
   - Kuba (`urbanladder_bed_kuba`) · Urban Ladder · maker-product · loose · offered · 4 versions (4 modelled) · own-from-drawings
   - Zoey (`damro_bed_zoey`) · Damro · maker-product · loose · offered · 1 version (1 modelled) · own-from-drawings
 - **Storage** `furniture.storage` → `IfcFurniture · USERDEFINED`
-
-### Services (aliases: Electrical)
-
-Appliances, fans, switches, outlets, conduit, and rainwater goods (Gutter, Downpipe; D67); Ducting is the alias of conduit, conduit fittings and junction boxes (D58).
-
-- **Power outlet** `services.power-outlet` → `IfcOutlet · POWEROUTLET` (sub types: socket module, USB charging module, switched socket point)
-  - USB charging module: Arteor USB charger (`legrand_usb_charger_arteor`) · Legrand, Arteor · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
-  - USB charging module: Roma USB charger (`panasonic_usb_charger_roma`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
-  - socket module: Arteor 6/16 A socket (`legrand_socket_arteor_16a`) · Legrand, Arteor · maker-product · fitted · in use (5) · 3 versions (1 modelled) · not read, own-from-drawings
-  - socket module: Roma 16 A socket (`panasonic_socket_roma_16a`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
-  - switched socket point: Roma ASA twin 16 A socket point (`panasonic_power_outlet_roma_asa_twin_16a`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
-- **Data outlet** `services.data-outlet` → `IfcOutlet · DATAOUTLET`
-- **Switch** `services.switch` → `IfcSwitchingDevice · TOGGLESWITCH` (sub types: rocker switch module, cover plate, fan regulator module, two-way rocker)
-  - cover plate: Arteor plate (`legrand_plate_arteor`) · Legrand, Arteor · maker-product · fitted · in use (5) · 4 versions (4 modelled) · own-from-drawings
-  - cover plate: Roma ASA plate with frame (`panasonic_plate_roma_asa`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 4 versions (4 modelled) · own-from-drawings
-  - fan regulator module: Arteor fan controller (`legrand_fan_regulator_arteor`) · Legrand, Arteor · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
-  - fan regulator module: Roma ASA fan regulator (`panasonic_fan_regulator_roma_asa`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
-  - rocker switch module: Arteor switch (`legrand_switch_arteor`) · Legrand, Arteor · maker-product · fitted · in use (10) · 1 version (1 modelled) · own-from-drawings
-  - rocker switch module: Roma ASA switch (`panasonic_switch_roma_asa`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
-  - two-way rocker: Roma ASA up/down rocker (`panasonic_switch_roma_asa_up_down`) · Anchor by Panasonic, Roma ASA · maker-product · fitted · offered · 1 version (1 modelled) · own-from-drawings
-- **Dimmer** `services.dimmer` → `IfcSwitchingDevice · DIMMERSWITCH`
-- **Air terminal** `services.air-terminal` → `IfcAirTerminal · NOTDEFINED`
-- **Conduit** `services.conduit` → `IfcCableCarrierSegment · CONDUITSEGMENT` (aliases Ducting)
-  - Finogard rigid PVC conduit, 20 mm (`finolex_conduit_finogard_20`) · Finolex Finogard · maker-product · fitted · in use (3) · 1 version (1 modelled) · own-from-drawings
-- **Conduit fitting** `services.conduit-fitting` → `IfcCableCarrierFitting · BEND` (aliases Ducting; sub types: bend)
-  - bend: Finogard bend, 20 mm (`finolex_bend_finogard_20`) · Finolex Finogard · maker-product · fitted · in use (2) · 4 versions (2 modelled) · not read, own-from-drawings
-- **Junction box** `services.junction-box` → `IfcJunctionBox · POWER` (aliases Ducting; sub types: circular box, flush mounting box)
-  - circular box: Finogard circular box, 20 mm (`finolex_circular_box_finogard_20`) · Finolex Finogard · maker-product · fitted · offered · 5 versions (2 modelled) · not read, own-from-drawings
-  - flush mounting box: Arteor flush-mounting box (`legrand_flush_box_arteor`) · Legrand, Arteor · maker-product · fitted · in use (3) · 1 version (1 modelled) · own-from-drawings
-- **Fan** `services.fan` → `IfcFan · NOTDEFINED` (sub types: ceiling fan)
-  - ceiling fan: Energion Groove Regulator BLDC ceiling fan (`crompton_fan_energion_groove_regulator`) · Crompton Energion · maker-product · fitted · in use (1) · 1 version (1 modelled) · own-from-drawings
-- **Appliance** `services.appliance` → `IfcElectricAppliance · NOTDEFINED` (sub types: storage lift, chimney, hob, refrigerator)
-  - chimney: Kitchen chimney (`anthill_chimney`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
-  - hob: Inset gas hob (`anthill_hob`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
-  - refrigerator: Side-by-side refrigerator (`samsung_fridge_sbs`) · Samsung · maker-product · loose · in use (1) · 1 version (1 modelled) · own-from-drawings
-  - storage lift: Corner storage lift (`anthill_storage_lift_corner`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
-- **Gutter** `services.gutter` → `IfcPipeSegment · GUTTER` (aliases Rainwater goods; new (D67), not yet in the pilot's copy)
-- **Downpipe** `services.downpipe` → `IfcPipeSegment · RIGIDSEGMENT` (aliases Rainwater goods; new (D67), not yet in the pilot's copy)
 
 ### Landscape
 
