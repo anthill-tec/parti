@@ -66,6 +66,8 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Stand-in | A model with sizes guessed, for which no product has been chosen yet (a motor, a towel ring): shown, never priced, and marked as a stand-in (D63). | Catalogue |
 | Geometry source | Where a version's shape comes from: the maker's 3D file; rebuilt from the maker's mesh; ours, from the maker's drawings or pictures; a stand-in; or, for our own designs, the design itself (`own-design`) (D63, D64). | Catalogue |
 | Storage cabinet | A built-in cabinet outside the kitchen and the bathroom that stores things behind doors or in drawers, and is not for hanging clothes: a tall cupboard, a base unit, a dressing unit, a desk unit. A class of Carpentry; loose storage is Furniture's (D66). | Catalogue |
+| Setting | Interior or exterior: the top level of the catalogue's tree. A class gives a default, a product records the settings it suits, and a placement's follows from where it is placed (D67). | Catalogue |
+| Weather rating | What an exterior product withstands, as applies: IP rating, UV, frost and slip resistance; required of every product whose settings include exterior (D67). | Catalogue |
 | Fixing set | The fasteners a product or a placement needs to be fixed, as lines of class, size and count ("4 anchor bolts M10 × 100"), kept in the base layer's quantities, so a bill of materials can count them (D59, D63). | Catalogue |
 | In use, offered | Said of a product in the catalogue: **in use** when it has at least one placement in the project; **offered** when it has none, an option for swapping, complete in every respect (record, version models, meshes, definitions, asset pack) and never removed for being unplaced (D59, D63). | Catalogue |
 | Origin | Where a product's design comes from, one of two: a **maker's product**, or an **own design** of the studio; recorded apart from the maker. An own design made in another project and imported names that project (the corner storage lift) (D59, D63). | Catalogue |
@@ -85,6 +87,8 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Room | A declared space of the building (a bathroom, a bedroom), with its id, name, storey and floor level. Rooms are declared before their surfaces. | Building |
 | Room use | What a room is for (bedroom, bathroom, porch, kitchen), with the names people call it by (aliases). A room may have several (an open-plan hall, kitchen and dining room) (D50). | Building |
 | Site area | A part of the site outside the rooms: the drive, the garden, the approach. | Building |
+| Exterior area | A part of the building's exterior that locates exterior surfaces and products, the counterpart of a room's uses: a facade by elevation, the roof, a terrace or balcony, the entrance and porch, the compound (a site area), a utility yard (D67). | Building |
+| Exterior surface | A face of the building envelope that can take a finish, declared from outside per elevation or roof, in an exterior area; zoned and finished like a room face (D67). | Building |
 | True north | The geographic north, given as an angle from the drawings' north (plan north); with the site's latitude and longitude it places the building on the map and the sun in the sky. | Building |
 | Element | Any bounded unit Parti identifies and labels, with a name, a kind, an id and tags: a part of the building (level, room, wall, floor, ceiling, opening, stair), a surface, a zone, a region, a product in the model, and their lesser primitives (a product's parts and faces, a surface's pieces), each with an id under its parent. Tied to its 3D object and to its 2D drawing elements; what the pointer points at (D31). | Building |
 | Label | An element's name, kind and tags; labelling is how elements are defined. Populated early from the CAD model and the drawings, proposed by the project agent, confirmed by the user (D31). | Building |
@@ -288,3 +292,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-11-30 | Added Cut-ready, Panel; Cut list and Geometry source sharpened (D64). |
 | 2026-11-30 | Added Configuration, Motion group; Asset pack widened to one configuration of any product; Option holds a configuration (D65). |
 | 2026-11-30 | Added Storage cabinet; Maker's series covers own designs, aliases Product line and Range (D66). |
+| 2026-11-30 | Added Setting, Weather rating, Exterior area, Exterior surface (D67). |

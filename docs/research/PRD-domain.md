@@ -81,6 +81,13 @@ The building's base for the finishes layer: **rooms**, and the **surfaces** that
   frame's +Y) to true north; optional in 0.1.0, needed for compass questions, the sun position and map data (PRD-parti D24).
 - **Site area:** a part of the site outside the rooms (drive, garden, approach), with id, name, use and outline
   (optional in 0.1.0; for D24).
+- **Exterior area** (owner, 30 November 2026; PRD-parti D67): the exterior's counterpart of a room's uses, locating exterior
+  surfaces and products: facade (by elevation: north, south, east, west), roof, terrace and balcony, entrance and porch,
+  compound (garden, driveway, parking, boundary wall and gate: the site areas above) and utility yard.
+- **Exterior surface** (D67): a face of the building envelope that can take a finish, declared *from outside*, per
+  elevation or roof, in an exterior area; divided into zones and finished like a room face, so the facade's finishes,
+  cladding, paint and fittings are tracked, counted and built like the rooms'. Its anchor runs left to right as seen from
+  outside (B-4).
 - **Surface:** a face of a room that can take a finish, declared *from inside the room*: a wall face, a floor (a
   ceiling later). One CAD body may carry faces of several rooms, and one slab carries every floor of a storey, so a
   surface is never "one CAD object" (JohnnyHouse #1631 §2).
@@ -203,7 +210,7 @@ Conventions settled with JohnnyHouse's first file (#1642):
 
 ### 2.5 Rules
 
-- **B-1** Ids are unique within the building; every surface names an existing room; every opening and region lies
+- **B-1** Ids are unique within the building; every surface names an existing room, or an existing exterior area (D67); every opening and region lies
   inside its surface.
 - **B-2** Openings on one surface do not overlap one another.
 - **B-4** A wall's anchor runs left to right as seen from inside the room, as its side requires (a north wall west to
@@ -509,6 +516,9 @@ near one of them, whatever its kind. Results can be narrowed to a **product clas
 - **The world reads products, not parts** (owner, 30 November 2026; PRD-parti D65, Architecture R13): below the product
   the world sees only motion groups. The end user chooses between **configurations** (a product variant with its finish
   options set, or a room's scheme), each packed into an **asset pack** before the world is built; an option holds one.
+- **Interior and exterior** (owner, 30 November 2026; PRD-parti D67): the catalogue's top level is the **setting**,
+  interior or exterior; a class gives a default, a product records the settings it suits, and an exterior product
+  carries a **weather rating**; a placement's setting follows from where it is placed (a room or an exterior area).
 - **Four relations** (owner, 30 November 2026; PRD-parti D62): *is a* (product to class; inheritance), *contains* (a product
   made up of products; bills of materials walk it), *placed in* (an instance in a parent instance), *has layer* (one block
   per subdomain). Classification, subdomains and trades are linked, not nested.
