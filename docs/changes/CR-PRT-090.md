@@ -3,7 +3,7 @@
 **Status:** PENDING (spec drafted 2026-12-01; gap analysis not yet run)
 **Type:** feature
 **Priority:** High
-**Depends on:** CR-PRT-024, CR-PRT-074, CR-PRT-081
+**Depends on:** CR-PRT-024, CR-PRT-028, CR-PRT-074, CR-PRT-079, CR-PRT-081
 **Labels:** sdk, python, cad, checks, skills
 **Phase:** 0.2.0 · wave 8
 **Design reference:** `docs/research/PRD-parti.md` D31, D43, D78, D95; `docs/research/PRD-domain.md` §2.1a; `docs/research/DN-cad-to-unreal-transfer.md`; JohnnyHouse DN-015 (#1829)
@@ -35,6 +35,21 @@ are built once here.
   reference, a kernel's different cut of a curved face within the tolerance), the guessed references as findings, and
   **what was not checked**, stated.
 
+### §S1a Faithful to the drawings (the second reference)
+
+The owner added a second reference (1 December 2026): the model must also be **faithful to the architect's drawings**.
+Against the calibrated plans, elevations and sections (CR-PRT-028, D25) and the data tables' drawn dimensions with their
+size sources (D42), `parti.integrity` compares each building element's built body: its **plan** position and outline,
+its **heights and levels** on the elevations and sections, and its **openings'** size, sill and head, within each sheet's
+calibration tolerance. Each difference is reported as:
+
+- *departs from the drawing*, with its size source (sheet, rule or assumption);
+- *a drawing conflict*, where two views of the same element disagree, raised for the owner;
+- *not drawn*, where the model assumes what no sheet shows.
+
+The same "drawn against built" wording as the human-use checks (CR-PRT-079) is used; the check changes nothing. The main
+building model passes it before its declaration is confirmed (CR-PRT-027) and before each hand-off to Unreal.
+
 ### §S2 The SolidCraft adapter
 
 Reads a design file and its cache without opening the application (read only), and the open window's report through the
@@ -42,8 +57,8 @@ control protocol (CR-PRT-074); a second CAD tool adds an adapter, never a change
 
 ### §S3 Skills for the CAD checker (D43, CR-PRT-081)
 
-- **run the integrity check**: against the last committed reference, after a CAD tool update, before a commit, before a
-  hand-off to Unreal (D95);
+- **run the integrity check**: against both references, the last committed model and the calibrated drawings, after a CAD
+  tool update, before a commit, before the declaration is confirmed and before a hand-off to Unreal (D95);
 - **explain a difference**: down to its cause, predicting the numbers before measuring, testing the measuring method on a
   known case first;
 - **repair and re-check**: after a repair or a clean-up, run the whole check again, then commit.
@@ -59,12 +74,15 @@ Each skill states the pilot's fourteen rules as its method (D95), in the glossar
 - [ ] Two copies of a part named `name` and `name (2)` are matched by component and creating feature, not by name.
 - [ ] A body present on one side only is reported, never ignored.
 - [ ] The tool report's guessed reference appears as a finding.
+- [ ] (§S1a; synthetic fixture: a two-room storey with a calibrated plan, one elevation and one section, and their data tables) A wall built 40 mm off its drawn line beyond the sheet's tolerance is reported *departs from the drawing* with its size source; one within the tolerance passes.
+- [ ] A window whose sill height differs between the elevation and the section is reported *a drawing conflict*, naming both sheets.
+- [ ] A parapet present in the model and on no sheet is reported *not drawn*.
 - [ ] The Unreal transfer's manifest (CR-PRT-039) imports the signature from `parti.integrity`; no second implementation exists (reviewed at VERIFY).
 - [ ] Caller-existence: the CAD checker's *run the integrity check* skill calls `parti.integrity` (scripted model), reviewed at VERIFY.
 
 ## Estimated size
 
-8 points.
+13 points (8 for the unchanged check and its skills, 5 for the drawings' reference).
 
 ## Non-goals
 
