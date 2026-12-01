@@ -39,6 +39,12 @@ each project's placements, finish sets and project-only products in its own spac
 its registered schema before it is stored; a schema change is a new version (`/2`), never an edit, and records name the
 version they follow. 0.1.0 keeps the records in local files with the same schemas, registry-ready (D9).
 
+### Makers' vocabularies
+
+Each class's attributes have a **canonical vocabulary** (controlled values with aliases), and each source has a
+**versioned mapping** from its terms, attribute names and units to them, kept as data and reused for every import from
+that source (D92). A term no mapping covers stays raw and flagged.
+
 ### Embeddings
 
 Every embedding is an index entry of an entity, never free-floating (D91): its anchor is `{ entity, version, kind, source,

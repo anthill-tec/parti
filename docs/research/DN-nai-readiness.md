@@ -165,7 +165,8 @@ The items:
     checkpointed and rebuilt from the streams; how Parti tests such pipelines with `nai test`. Projections only: what
     changes Parti's records returns to Parti as a command.
 
-17. **Intake from outside sources** (D41; for makers' shade cards, the pilot found each maker needs its own page layout
+17. **Intake from outside sources** (D41; the makers' vocabularies are mapped by a versioned per-source mapping, applied in the
+    normalising pipeline, embeddings proposing new mappings for the intake agent, PRD-parti D92; for makers' shade cards, the pilot found each maker needs its own page layout
     reader, and a record is accepted only when checked against the maker's own index, a matching count being too weak,
     JohnnyHouse #1820), as CReqs where a connector is missing: source connectors for HTTP APIs and
     feeds (polling, pagination, authentication with the secret held outside configuration) and for file drops,
