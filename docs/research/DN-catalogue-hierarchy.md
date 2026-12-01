@@ -2,7 +2,7 @@
 
 **Status:** reference, generated 2026-12-01 (owner, 30 November 2026). It records where the classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1785), and the owner's review of the tree (PRD-parti D67 to D71), with the products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
 
-**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `5f04fc6 2026-12-01`; how to read them: its DN-014), its class ids mapped onto Parti's.
+**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `ec82b66 2026-12-01`; how to read them: its DN-014), its class ids mapped onto Parti's.
 
 ## 1. Four relations, four structures (D62, D70)
 

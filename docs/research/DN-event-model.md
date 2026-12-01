@@ -96,7 +96,7 @@ Every message is a CloudEvent 1.0 in structured JSON (D35). Parti fixes its attr
 | **Design** | define, resize, remove, label zone; place, move, clear product; connect placements (D85); save, apply scheme; apply finish set (D83); shortlist | zone defined, resized, removed, labelled; product placed, moved, cleared; placements connected; scheme saved, applied; finish set applied; shortlisted | design, shortlist, placements | 0.2.0 |
 | **Quantities** | — | bill changed (notification) | quantities, bill of materials, cut list | 0.2.0 |
 | **Trade agents** (D72) | estimate trade | estimate produced (with its report) | — | 0.2.0 |
-| **World builder** (state in Unreal, D88) | load level, patch level, apply finish set, place in world, set conditions, switch scenario | world state changed (an instance's state worth recovering), scenario switched, conditions changed, world ready, revision applied; notification world unavailable | world.state | 0.3.0 |
+| **World builder** (state in Unreal, D88) | load level, patch level, apply finish set, place in world (after Design's `place product` minted the placement id, D94), rebuild instance, set conditions, switch scenario | instance built (with its build stamp), instance stale, world state changed (an instance's state worth recovering), scenario switched, conditions changed, world ready, revision applied; notification world unavailable | world.state | 0.3.0 |
 | **Offers** (D22) | make offer, record client selection | offer made, client selection recorded | offers | 0.5.0 |
 
 ## 7. Open, for Nai's confirmation

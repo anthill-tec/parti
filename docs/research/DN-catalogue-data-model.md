@@ -166,6 +166,7 @@ attribute.
 | `connectedTo[]` | stored | the placements it joins, or a declared end (`unknown-connection`) | D85 |
 | `overrides` | stored | attributes set on this instance, deepest wins | D52 |
 | `finishSet` | stored, optional | the finish set applied | D83 |
+| (in Unreal) actor tags | stored on the actor, never a copy | the placement id and the **build stamp**: product, version, variant, configuration or finish set, and the revision of each catalogue entry resolved; a revision of one marks the instance stale | D36, D94 |
 | setting | derived | from where it is placed | D67 |
 | in use | derived | its product is in use because of it | D59 |
 

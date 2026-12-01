@@ -186,6 +186,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Scenario | One way of experiencing the building: which layers and schemes show, the conditions, the experience mode, the routes. | World builder |
 | Conditions | The state of the world around the building: time of day, date, weather simulation, light, site. (Replaces "Setting", owner, 24 November 2026, so that *Settings* can name the menu; earlier "Presentation".) | World builder |
 | World state | The live state of the world, held in Unreal as its single store: each placed thing's state (a door's position, a lamp on or off, the configuration shown) and the world's scenario (conditions, routes, viewpoints). Parti keeps no copy: it finds an instance by its placement id and reads the state by query; a change worth keeping returns to Design. Every change worth recovering is an event in Nai's history, whose derived view holds the latest state per placement; Unreal restores from it after rebuilding the level from its sources (D88). | World builder |
+| Build stamp | What an instance in the Unreal world carries besides its placement id: the product, version, variant, configuration or finish set, and the revision of each catalogue entry it was built from; when one is revised the instance is stale (D94). | World builder |
 | Site | The land and surroundings of the building in its world: terrain, neighbours, roads, vegetation, built from geospatial data and map providers. | World builder |
 | Moving part | A part of the building or its world that can be animated: door, drawer, gate, louvre. | World builder |
 | Sub-assembly | A moving part built as its own CAD part (a louvre window, a sliding door, the garage gate), brought into Unreal once as its own component and placed in the building from the CAD's placement tables. | World builder |
@@ -347,3 +348,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-12-01 | Added World state, Catalogue workflow (D87, D88). |
 | 2026-12-01 | Semantic search sharpened (D90); added Embedding anchor (D91). |
 | 2026-12-01 | Added Canonical vocabulary, Source mapping (D92). |
+| 2026-12-01 | Added Build stamp (D94). |
