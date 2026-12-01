@@ -596,6 +596,9 @@ quantities (D59).
   the layer over acquisition, mining and storage. One **shared catalogue** serves every target project; a project keeps
   its own placements, choices and project-only products, and may pin or override a shared product (a project node in
   the attribute graph). Maker integrations are built by Parti on Nai's generic connectors.
+- **The catalogue entry is a domain entity** (D86): with its own identity and versions, changed by commands, recorded as
+  events; whether it is in use is each project's, found from its CAD model's references and the World builder's and
+  Quantities' updates.
 - **The schemas in the backend's store** (owner, 1 December 2026): each catalogue record's schema (class, product, finish
   record, placement, finish set, each trade's layer) is generated from Parti's schema package and registered in Nai's
   schema registry; the records are stored in EntityStore from 0.2.0, validated against their registered schema; the full

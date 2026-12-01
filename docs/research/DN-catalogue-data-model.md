@@ -27,7 +27,10 @@ down; resolution follows the attribute graph, deepest wins (D52).
 
 ### Registration and storage
 
-Each record's schema is **registered in the backend's data store** (owner, 1 December 2026). The schemas are generated
+**A catalogue entry is a domain entity** of the Catalogue context, with its own identity and versions, changed only by
+commands and recorded as events (owner, 1 December 2026; D86; R1, R6). Each record's schema is **registered in the
+backend's data store** (owner, 1 December 2026): with Nai, it is **deployed to Nai's schema registry and propagated to
+EntityStore**, where the entities are kept. The schemas are generated
 from Parti's one versioned schema package (`packages/schema`, CR-PRT-002; R5), as JSON Schema 2020-12, and registered in
 Nai's schema registry under Parti's domain (`parti.catalogue.*`, `parti.design.*`, `parti.building.*`; each trade's layer
 as `parti.layer.<trade>/1`; D35, D39); a target project's own schemas go in its subdomain. The records themselves are
@@ -106,7 +109,7 @@ version they follow. 0.1.0 keeps the records in local files with the same schema
 
 | Attribute | How it is derived | Source |
 |---|---|---|
-| **status** | **in use** when it has at least one placement in the project; **offered** when it has none (available, complete in every respect, never removed for being unplaced); a draft is neither | D59 |
+| **status** | **per project**: **in use** when the project has at least one placement of it, as found from the references in its CAD model and the World builder's and Quantities' updates; **offered** when it has none (available, complete in every respect, never removed for being unplaced); a draft is neither; never stored on the shared entry | D59, D86 |
 | placements, count, rooms | from the placements that name it | D59 |
 | resolved attributes | through the attribute graph, each value with its source | D52 |
 | cut-ready, cut list | from an own design's part model (panels, board, grain, edging) | D64 |
@@ -165,7 +168,8 @@ version they follow. 0.1.0 keeps the records in local files with the same schema
 ## 8. Available and in use
 
 Everything in the catalogue is **available**: a product or finish record that is accepted and complete. Whether it is
-**in use** is never stored by hand. It follows from the placements (for a product) or from the zones and slots that name
+**in use** is **the project's to determine** (D86): from the references in its CAD model (the linked occurrences) and the
+updates of the World builder and Quantities engines. It is never stored by hand, nor on the shared entry. It follows from the placements (for a product) or from the zones and slots that name
 it (for a finish record): one or more makes it in use, none makes it **offered**. An offered record is kept complete
 (record, part model, mesh, definitions, asset pack) so it can be swapped in at any time (D59); a **draft** from intake is
 neither until accepted (D41). The **default set** is what is placed when the building is first furnished (D63).
