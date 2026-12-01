@@ -669,6 +669,10 @@ The schema (`schema` component) defines, versioned:
 | Model (§2.6; 0.1.0) | commands `read model`, `classify object`; events `model read`, `model revised` (with its changes), `model read failed`, `object classified`; query `model` |
 | Declare (§2.7; 0.1.0) | commands `derive declaration`, `confirm declaration` (whole or per surface); events `declaration derived`, `declaration confirmed` |
 
+**The whole event model** (owner, 1 December 2026): the participants, the kinds of message and their boundaries, the
+CloudEvents conventions, delivery, versioning and the messages up to D92 are in `research/DN-event-model.md`; the list
+above is 0.1.0's slice of it.
+
 **Which release carries which** (PRD-parti D33): 0.1.0 carries the Building, Session (`select`, `selection changed`),
 interaction, Workflow, Plan onboarding, Model and Declare messages; the Design and Catalogue messages come with 0.2.0,
 the conditions with 0.4.0.

@@ -367,6 +367,16 @@ Assigning a finish, version one:
 
 The same path serves the CLI: `parti-axi` sends the command and prints the events or the refusal.
 
+**The event model** (owner, 1 December 2026; `research/DN-event-model.md`, under review): one model across the participants
+(the gateway, the page, the harness, the SolidCraft and Unreal plugins, the catalogue engine, Quantities, the World builder,
+Nai). Domain events stay inside their context; **integration events** are the published language between participants;
+commands and queries are request and reply; notifications and interaction events are their own kinds. Every message is a
+CloudEvent whose `type` is `parti.<context>.<message>`, `dataschema` its registered version, `subject` its entity, and whose
+extensions carry the project, the per-aggregate `sequence`, the ordering `partitionkey`, `causationid`, `correlationid`,
+`nairequestid` and the `idempotencykey`. Delivery is at least once to idempotent consumers, ordered per key only, with
+refusals as replies, dead letters, replay and `revision-applied` acknowledgements; a breaking change is a new schema
+version beside the old. Each participant's AsyncAPI definition is its exact surface.
+
 **Into the harness (R14; D74, D76, D77).** Events reach the harness only through Nai, which wraps it as an **agentic
 provider** (a library plugin of Nai's Agent kind, written by Nai's team from Parti's requirements spec,
 `research/DN-nai-creq-harness-provider.md`). A stage keyed by the run routes each step's events by its **duration class**:
@@ -656,6 +666,7 @@ The client viewer's in-world panel is B5's.
 | `research/DN-nai-creq-harness-provider.md` | The CReq to Nai's team for the provider plugin that wraps the harness (D77): its manifest, transport, idempotency, errors, sessions and acceptance tests. |
 | `research/DN-cad-to-unreal-transfer.md` | From the CAD to Unreal without Blender (D78): the manifest, diff and pack, and the pilot's findings as requirements for CR-PRT-039 and CR-PRT-040. |
 | `research/DN-catalogue-data-model.md` | The catalogue data model: every record (class, product, finish record, building element, placement, finish set), its attributes stored or derived with their decisions, available and in use, and its schemas registered in the backend's store. |
+| `research/DN-event-model.md` | The event model: the participants and their surfaces, the kinds of message, the CloudEvents conventions, delivery, versioning, and the messages by context up to D92. |
 | `research/DN-founding-design-record.md` | The original design discussion, including the Nai and EntityStore reviews and the stack findings. |
 | `research/DN-first-consumer-johnnyhouse.md` | The first consumer's data, Unreal project and needs. |
 | `research/DN-pipeline-prototype-johnnyhouse.md` | The pipeline as JohnnyHouse ran it by hand: steps, tools, scripts, faults. |
