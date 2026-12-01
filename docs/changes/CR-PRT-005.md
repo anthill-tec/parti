@@ -75,27 +75,31 @@ guess.
 
 ### §S2 The product model (types)
 
-`packages/domain/src/catalogue/`, per PRD-domain §4.4 and §4.2a:
+`packages/domain/src/catalogue/`, per PRD-domain §4.4 and **`docs/research/DN-catalogue-data-model.md`** (the consolidated
+model, owner, 1 December 2026), which lists every attribute, whether it is stored or derived, and its decision:
 
-- **`Product`**: identity (`id`, `class`, `name`, maker or source and `licence`, `series`, `set`, maker's code, suitable
-  use and surfaces), **`animatable`** (a core attribute, defaulted by the class: true for appliances, cabinetry and
-  furniture, doors and gates; D46) with its **`motion`** slot in the Render layer (a motion definition's reference, empty in 0.1.0), **`form`** (shape and dimensions; for tiles `sizeIncludesJoint`, `piecesPerBox`), **`buildUp`**
-  (materials, coatings and finishes from the core outwards, each naming its `Material`), and `quantities` (counting
-  unit, pieces per box, coverage): together the **base layer** (D51).
-- The **Material layer** (`layers.material`, `parti.layer.material/1`; D51): the look (colour, sheen, finish class,
-  `scan` and `stain`, `effect`, `metallic`, `roughness`, images and asset references, never data) in 0.1.0; material
-  slots and the physical properties (density, friction, mass) optional and empty in 0.1.0.
-- The **Render layer** (`layers.render`, `parti.layer.render/1`; D51): meshes, motion definitions, physics and
-  collision, realisation hints, all optional and empty in 0.1.0 (they come with the renderers and the world builder).
-- **`layers`**: a map from a layer (a subdomain: `electrical`, `plumbing`, …) to its **layer block**, the instance of
-  that subdomain's own schema (`parti.layer.<subdomain>/1`; D50): an appliance with the electrical layer carries its
-  operating voltage and power draw. 0.1.0 defines the map and validates a block against its layer's schema when one is
-  registered; the layers' schemas come with their releases.
-- **`Material`** (teak, MDF, brick, concrete, granite, ceramic, glass, steel, …) with its own appearance properties;
-  **`Texture`** (maps and the real size they cover; a source scan is one kind).
-- **Finishes** keep their kinds' fields (PRD-domain §4.1), now grouped: `kind` (`tile` | `wood-veneer` | `laminate` |
-  `paint` | `metal` | `exposed` | `glaze`) agrees with the class (`finishes.<kind>`). A finish is a scan plus its stain
-  (DM-8): its main colour is the colour after the stain; a veneer or laminate without a scan is valid and `provisional`.
+- **`Class`** (§S1): `id`, `parent`, `name`, `aliases`, `kind` (`element` | `finish` | `product`, D69), `ifc`,
+  `references`, `subTypes`, `setting` (D67), `layers` (D71), `countingUnit` (D58), `animatable` (D46),
+  `finishByMaterial` (D85), and `attributes` per layer, inherited down the tree.
+- **`Product`**, its **base layer** (D51): identity (`id`, `name`, `class`, `subType`, `origin` with `sourceProject`,
+  `maker`, `series`, `makersCode`, `links`, `source` and `licence`, `state` draft or accepted; D41, D59, D66), where it
+  suits (`roomTypes`, `settings`, `weatherRating` when exterior, `fitted`, `assetClass`, `anchor`; D48 to D50, D67), and
+  what it is made of (`form`, `buildUp`, `versions[]` each one part model with its `geometrySource`, `variants[]`,
+  `finishOptions[]`, `contains[]` of products only, `quantities`, `fixingSet[]`, `animatable` and its `motion` slot; D46,
+  D49, D58, D59, D63, D64, D80).
+- **The Material layer** (`layers.material`, `parti.layer.material/1`; D51): each material slot with its `slotRole` (D83),
+  per body or per face or front, its material and its `finish` (`{ id, catalogue, alternatives }`, a finish record, D69),
+  or the material's standard finish (D85); the look's colour and roughness derived from the finish record; physical
+  properties optional and empty in 0.1.0.
+- **The Render layer** (`layers.render`, `parti.layer.render/1`; D51): meshes, motion definitions and motion groups,
+  physics and collision, realisation hints, all optional and empty in 0.1.0.
+- **Trade layers** (`layers.<trade>`, `parti.layer.<trade>/1`; D71): one block per layer that selects the product or that
+  it joins; 0.1.0 defines the map and validates a block against its layer's schema when one is registered.
+- **Derived, never stored by hand:** a product's **status** (in use with at least one placement, offered with none; D59),
+  its placements and their count, and its resolved attributes (D52).
+- **`Material`** and **`Texture`** as before; **finishes** keep their kinds' fields (PRD-domain §4.1), their `kind` agreeing
+  with the class (`finishes.<kind>`), and a finish record states its `swatchScale` (D83). A finish is a scan plus its stain
+  (DM-8); a veneer or laminate without a scan is valid and `provisional`.
 
 ### §S3 Functions (pure)
 
@@ -112,6 +116,7 @@ guess.
   definition winning.
 - `effective(material, overrides)`: a property of an element takes the material's value **by default, unless updated**
   on that element (DM-10); removing an override restores the default.
+- `statusOf(product, placements)` → `in-use` | `offered` (D59): derived, never read from the record.
 - `validateProduct(value)` → `{ ok: true, product } | { ok: false, faults }` with the fault codes `missing-field`,
   `invalid-value`, `unknown-class`, `class-mismatch`.
 
@@ -142,7 +147,7 @@ value appears" is testable; the classes drawn cover every first-level class of e
 - [ ] (D52) A list of texture samples keyed by id: a variant adding one sample and overriding another by id resolves to the product's samples plus the added one with the override, each naming its node; a whole (unkeyed) list set on the variant replaces the product's; a variant naming a finish option for one of two slots gets the default option on the other.
 - [ ] (D53) `resolve(variant, ["base", "material"])` returns the base and Material layers only, with no `render` or `electrical` keys; `resolve(variant, ["electrical"])` on a product without that layer returns an empty block, not an error.
 - [ ] A product with a `layers.electrical` block validates it against a registered test schema for the electrical layer (a voltage and a power draw); a block for an unregistered layer is invalid (`unknown-layer`); a product without layers is valid.
-- [ ] (D59) A product records `origin` (`maker-product` or `own-design`, with `sourceProject` when designed elsewhere) apart from `maker`, and a `status` of `in-use` or `offered`; a purpose-made fixture's `fixingSet` (lines of class, size and count, such as four `fittings.fasteners` anchor bolts M10 × 100) validates and its lines are in the base layer's quantities.
+- [ ] (D59) A product records `origin` (`maker-product` or `own-design`, with `sourceProject` when designed elsewhere) apart from `maker`, and its status, derived by `statusOf` from placements (`in-use` with one or more, `offered` with none); a purpose-made fixture's `fixingSet` (lines of class, size and count, such as four `fittings.fasteners` anchor bolts M10 × 100) validates and its lines are in the base layer's quantities.
 - [ ] (D63) A version records its `geometrySource` (`maker-3d`, `maker-mesh-rebuilt`, `own-from-drawings`, `stand-in`, and `own-design`, D64, allowed only when the origin is own-design, whose versions are `own-design` or `stand-in`: else `geometry-source-origin-mismatch`); a stand-in version is shown and never priced (a price on it is invalid, `stand-in-priced`); a part model named by two products is invalid (`model-in-two-products`).
 - [ ] (D69) `kindOf("structure.wall")` is `element`, `kindOf("finishes.tile")` is `finish`, `kindOf("furniture.cabinetry.wardrobe")` is `product`, and `kindOf("openings.opening")` is `element` while `kindOf("openings.door")` is `product`; an element class or record carrying a maker or a price is invalid (`element-priced`); no class id begins `carpentry.`, `utilities.` or `hardware.` (D70).
 - [ ] (D70, D71) `isA("fixtures.lighting.downlight", "fixtures.lighting")` and `isA("fixtures.lighting.downlight", "fixtures")` are true; `layer("electrical").classes` includes `fixtures.switches-and-outlets.power-outlet` and not the data outlet; `layer("gas").classes` includes the gas cylinder, the gas appliance and the regulator, and `fittings.pipework.pipe` only in its gas sub type; a water heater (`fixtures.appliances.electric-appliance`) appears in both `layer("electrical")` and `layer("plumbing")` and its record validates only with both blocks' expected attributes; a washing machine joining Plumbing is returned by the plumbing layer's query; a search for `Carpentry` finds the group Cabinetry and one for `Hardware` finds Fittings; `fittings.gas-pipe` and `fittings.gas-valve` do not exist.

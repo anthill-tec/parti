@@ -596,6 +596,10 @@ quantities (D59).
   the layer over acquisition, mining and storage. One **shared catalogue** serves every target project; a project keeps
   its own placements, choices and project-only products, and may pin or override a shared product (a project node in
   the attribute graph). Maker integrations are built by Parti on Nai's generic connectors.
+- **The schemas in the backend's store** (owner, 1 December 2026): each catalogue record's schema (class, product, finish
+  record, placement, finish set, each trade's layer) is generated from Parti's schema package and registered in Nai's
+  schema registry; the records are stored in EntityStore from 0.2.0, validated against their registered schema; the full
+  model is `research/DN-catalogue-data-model.md`.
 - **The asset browser's facets** (D40, D50, D67, D69, D71): the tree is the classification; it is filtered by layer
   (trade), setting, room type or exterior area, finish, maker's series, origin and status.
 - **Applications only realise it:** a CAD material, an Unreal material is its translator's realisation of the

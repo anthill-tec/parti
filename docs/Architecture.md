@@ -647,6 +647,7 @@ The client viewer's in-world panel is B5's.
 | `research/DN-catalogue-hierarchy.md` | The known catalogue hierarchy (owner, 30 November 2026): the setting (interior, exterior), branches, classes with their IFC types, aliases and sub types, and the products the pilot has defined; generated, with its visual tree on the Lavish page. |
 | `research/DN-nai-creq-harness-provider.md` | The CReq to Nai's team for the provider plugin that wraps the harness (D77): its manifest, transport, idempotency, errors, sessions and acceptance tests. |
 | `research/DN-cad-to-unreal-transfer.md` | From the CAD to Unreal without Blender (D78): the manifest, diff and pack, and the pilot's findings as requirements for CR-PRT-039 and CR-PRT-040. |
+| `research/DN-catalogue-data-model.md` | The catalogue data model: every record (class, product, finish record, building element, placement, finish set), its attributes stored or derived with their decisions, available and in use, and its schemas registered in the backend's store. |
 | `research/DN-founding-design-record.md` | The original design discussion, including the Nai and EntityStore reviews and the stack findings. |
 | `research/DN-first-consumer-johnnyhouse.md` | The first consumer's data, Unreal project and needs. |
 | `research/DN-pipeline-prototype-johnnyhouse.md` | The pipeline as JohnnyHouse ran it by hand: steps, tools, scripts, faults. |
