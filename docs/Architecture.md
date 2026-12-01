@@ -188,7 +188,7 @@ variant, placement; D52, D56), whichever engine asks. Agents work the same way: 
 layers its role needs (D43, D53), and maintenance agents keep the sources and pipelines behind the catalogue engine
 current (D55).
 
-**Four relations between products** (owner, 30 November 2026; PRD D62), each with one meaning:
+**Five relations** (owner, 30 November 2026 and 1 December 2026; PRD D62, D85), each with one meaning:
 
 | Relation | Between | Example | Used for |
 |---|---|---|---|
@@ -196,6 +196,7 @@ current (D55).
 | **contains** | a product and the products it is made of | a kitchen unit contains its carcass, doors and cabinet fittings; a point its plate and modules | bills of materials walk down it (D49) |
 | **placed in** | an instance and its parent instance | the fan on its bracket on the beam | position and movement (D58) |
 | **has layer** | a product and a trade's layer (its view of the catalogue) | a water heater's electrical and plumbing layers | each trade's attributes; each engine reads the layers it declares (D50, D51, D71) |
+| **connected to** | a placement and the placements it joins | a waste set joining a basin and a drain | routing, the trades' runs, bills of materials, staleness (D85) |
 
 **The classification follows these relations** (owner, 30 November 2026; PRD D70): *is a* alone decides it, by what a thing
 physically is (branches Structure, Openings, Finishes, Fixtures, Fittings, Furniture, Decor and accessories, Landscape); the

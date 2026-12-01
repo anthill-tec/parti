@@ -443,9 +443,9 @@ near one of them, whatever its kind. Results can be narrowed to a **class** (§4
 
 This section is the current design, written whole; the decisions it rests on are in PRD-parti §3.
 
-#### 4.4.1 Four relations, four structures (D62, D70, D71)
+#### 4.4.1 Five relations, five structures (D62, D70, D71, D85)
 
-Everything the Catalogue holds is organised by four relations, each giving one structure and nothing else:
+Everything the Catalogue holds is organised by five relations, each giving one structure and nothing else:
 
 | Relation | Between | The structure it gives | Used for |
 |---|---|---|---|
@@ -453,9 +453,10 @@ Everything the Catalogue holds is organised by four relations, each giving one s
 | **has layer** | a product and a trade's layer | the **layers**: each trade's view of the catalogue | the attributes each trade expects; what each engine reads; the trades' bills of materials |
 | **placed in** | an instance and its parent | the **property**: property › building › storey › room or exterior area › building element › placement (D80) | position, movement, setting; what is in use |
 | **contains** | a product and the products it is made of | **composites**: a kitchen of cabinets, a worktop and their fittings; a point of a plate and modules | bills of materials and cut lists walk it |
+| **connected to** | a placement and the placements it joins (D85) | **connections**: a waste set joins a basin and a drain; a conduit joins two junction boxes | routing, the trades' runs, bills of materials, staleness when one end moves |
 
-Only *is a* passes attributes down; *has layer* adds a trade's attributes; *placed in* and *contains* never pass attributes.
-The four never stand in for one another: a trade or a utility is never a branch of the classification, and the building
+Only *is a* passes attributes down; *has layer* adds a trade's attributes; *placed in*, *contains* and *connected to* never
+pass attributes. The five never stand in for one another: a trade or a utility is never a branch of the classification, and the building
 is the root of *placed in*, not of the classification.
 
 #### 4.4.2 The classification (is a)
@@ -469,7 +470,7 @@ One versioned tree of **classes** in Parti's words (D32, D70). Every product, fi
 | **Openings** | the opening and recess (holes in the structure); the door, gate, window and skylight that fill them | building elements; products |
 | **Finishes** | tile, stone (D82), wood veneer, laminate, paint, metal, exposed, glaze, roof covering, coping, panelling, skirting | finish records (the finish catalogue) |
 | **Fixtures** | chosen for the room in their own right, in seven groups: Sanitary ware, Lighting, Switches and outlets, Appliances, Equipment, Mirrors (D80), Railings (D84) | products |
-| **Fittings** | there only because something else needs it: cabinet, door and window, and mounting fittings, fasteners, conduit and pipe fittings, junction boxes, valves, regulators, and the runs (conduit, pipe, gutter, downpipe) | products |
+| **Fittings** | there only because something else needs it: cabinet, door and window, and mounting fittings, fasteners, conduit fittings, junction boxes, regulators, the group **Pipework** (pipe, pipe fitting, valve, drainage; D85), and the runs (conduit, pipe, gutter, downpipe) | products |
 | **Furniture** | fitted or loose; the group **Cabinetry** (built to the room: wardrobe, kitchen cabinet, vanity unit with its basin unit and mirror cabinet, storage cabinet, shelving, worktop; D79), and chest of drawers, seat, sofa, table, desk, bed | products |
 | **Decor and accessories** | loose things that dress a room: tableware, kitchenware, bottles and jars, books, ornaments | products |
 | **Landscape** | planting, terrain, paving, fence | products |
@@ -512,7 +513,8 @@ boundary is an anti-corruption boundary (Architecture R11).
   properties motion and physics need (density, friction, mass); the **Render layer** holds meshes and asset references,
   motion definitions, physics and collision, and each renderer's realisation hints, reading the Material layer. Every
   material slot named anywhere in a record exists once in its Material layer (`unknown-slot`). **Finish options stay in
-  the base layer**, beside the product variants that name them, each pointing to a look in the Material layer by name. A slot carries a standard **slot role** (exterior, interior, counter top, …) and may be per face or per front where a
+  the base layer**, beside the product variants that name them, each pointing to a look in the Material layer by name. A product whose finish follows its material (PVC, galvanised steel) takes the material's
+  standard finish by default (D85). A slot carries a standard **slot role** (exterior, interior, counter top, …) and may be per face or per front where a
   finish set needs it (D83). A slot's finish names its **finish record** by id (`finish: { id,
   catalogue, alternatives }`, D69), and the look's colour and roughness are derived from that record, never kept as a
   second copy (the pilot's #1820 does the same). A finish record states its **swatch scale** (the real millimetres its

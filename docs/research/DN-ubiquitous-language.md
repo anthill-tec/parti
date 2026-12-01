@@ -147,6 +147,9 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Has layer | The relation of a product to each layer that selects it, adding the attributes that layer's trade expects (D62, D71). | Catalogue |
 | Property | The plot with its buildings and site; the root of *placed in* (D80). | Building |
 | Placed in | The relation of an instance to its parent: the property › building › storey › room or exterior area › space › building element › placement, and a placement in a parent placement (D58, D62, D80). | Design |
+| Connected to | The relation of a placement to the placements it joins (a waste set to a basin and a drain; a conduit to two junction boxes), or to a declared end that is no placement; used for routing, the trades' runs, bills of materials and staleness; passes no attributes (D85). | Design |
+| Pipework | The group of Fittings for pipes and what joins and controls them: pipe, pipe fitting, valve, drainage (D85). | Catalogue |
+| Drainage | The pipes and couplings that carry waste water away from a fixture: a waste set, a waste pipe, a coupling. A class of Fittings › Pipework (D85). | Catalogue |
 | Contains | The relation of a composite product to the other products it is made of, each with its own maker, code and price; never to the parts of one product, which are bodies of its part model. Carried in the base layer as `contains`; bills of materials and cut lists walk it (D49, D62, D80). | Catalogue |
 | Class | A node of the classification: Parti's own word for a kind of thing (Fixtures › Sanitary ware › WC), mapped to an IFC entity type; it decides the attributes inherited down the tree (*is a*), its sub types, default setting, default layers and counting unit. A class with classes under it is a group (Sanitary ware) (D32, D70). | Catalogue |
 | Form | A product's shape and dimensions (a tile 300 × 300 × 9 mm; a bottle of 750 ml) (DM-10). | Catalogue |
@@ -333,3 +336,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-12-01 | Added Stone (D82). |
 | 2026-12-01 | Added Finish set, Slot role, Swatch scale (D83). |
 | 2026-12-01 | Added Handrail, Guard rail; railing a product, out of Structure (D84). |
+| 2026-12-01 | Added Connected to, Pipework, Drainage (D85). |
