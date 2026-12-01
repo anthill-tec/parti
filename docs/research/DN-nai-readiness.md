@@ -176,7 +176,8 @@ The items:
 18. **The embeddings pipeline** (owner, 29 November 2026; PRD-parti D53): a pipeline that embeds Parti's product and finish
     records as they change (their text, class and layers' text, and their swatches and photos, PRD-parti D90) and the makers'
     documents (datasheets, installation guides, warranties), each corpus its own index versioned by its model, and keeps the
-    vectors; a nearest-neighbour
+    vectors, each with its anchor (entity, version, kind, source, licence, span) and a few filter fields copied from the
+    record as a derived view, re-synced by the change stream, so a nearest-neighbour query filters in one step (D91); a nearest-neighbour
     query from outside a pipeline (the catalogue engine and the agents call it), combined with the record's id so Parti
     filters and resolves the hits itself; which embedding models Nai runs or reaches, where the vectors live (Nai, or
     EntityStore), and how they are rebuilt when the model changes. Needed for 0.2.0's catalogue (CR-PRT-086).

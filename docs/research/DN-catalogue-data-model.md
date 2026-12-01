@@ -39,6 +39,13 @@ each project's placements, finish sets and project-only products in its own spac
 its registered schema before it is stored; a schema change is a new version (`/2`), never an edit, and records name the
 version they follow. 0.1.0 keeps the records in local files with the same schemas, registry-ready (D9).
 
+### Embeddings
+
+Every embedding is an index entry of an entity, never free-floating (D91): its anchor is `{ entity, version, kind, source,
+licence, span }`; content about something not yet held enters as a draft first. Nai's vector store keeps a few filter fields
+copied from the record as a derived view; the record stays the authority, and a vector is never the source of an
+attribute.
+
 ## 2. Class
 
 | Attribute | Stored / derived | Meaning | Source |

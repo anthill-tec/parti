@@ -175,6 +175,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Bill of materials | The quantities of one or more plans, grouped for one trade. Shown to the user as the **BOM**, of what the workflow is on (the active room › surface; a surface laid house-wide as a whole). | Quantities |
 | Trade | Who is engaged for work or expertise on the building project: the tiler, the painter, the carpenter, the electrician, the plumber, the gas fitter, the network installer, and the architect, the interior designer, the structural engineer. *Profession* is a synonym. A trade has its layer (what it works on and the attributes it expects) and a team of trade agents with its skills; its bill of materials is what its layer selects, walked through *contains*. Formerly *work-contract role* (D60, D61, D71, D72). | Quantities |
 | Semantic search | Finding products, rooms, design decisions or knowledge by meaning rather than by exact words ("warm matt tiles like this one"). Its index is fed by importing the data through Nai's embeddings pipeline, so it is available only with Nai active. It indexes the catalogue's text and images and the makers' documents (project knowledge later), always ranks within structured filters and shows why each hit matched (D53, D89, D90). | Catalogue |
+| Embedding anchor | What ties an embedding to the structured record it indexes: the entity and its version, the kind of chunk (description, datasheet, web passage, swatch, photo), its source, licence and span. No embedding exists without one (D91). | Catalogue |
 | Knowledge base | The project's lasting knowledge that agents draw on: workflow lessons, product knowledge, the trades' rules. | Workflow |
 | File catalogue | Every file Parti uses (drawings, models, textures, designs, exports), known by an id and its metadata rather than by a path on one machine. | Building |
 | Telemetry | Records of how Parti is used and how it performs: actions taken, timings, agent runs. Kept to improve the product, never part of a design. | Workflow |
@@ -342,3 +343,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-12-01 | World builder spans CAD and Unreal; In use is per project (D86). |
 | 2026-12-01 | Motion table: the metadata the World builder generates kinematics code from; World builder holds the world's metadata terms (D86). |
 | 2026-12-01 | Added World state, Catalogue workflow (D87, D88). |
+| 2026-12-01 | Semantic search sharpened (D90); added Embedding anchor (D91). |
