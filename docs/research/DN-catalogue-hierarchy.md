@@ -2,7 +2,7 @@
 
 **Status:** reference, generated 2026-12-02 (owner, 30 November 2026). It records where the classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1785), and the owner's review of the tree (PRD-parti D67 to D71), with the products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
 
-**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `5cdca15 2026-12-02`; how to read them: its DN-014), its class ids mapped onto Parti's.
+**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `795105f 2026-12-02`; how to read them: its DN-014), its class ids mapped onto Parti's.
 
 ## 1. Four relations, four structures (D62, D70)
 
@@ -28,7 +28,7 @@ A **finish** is an attribute of a surface zone and of a product's material slot,
 | Decor and accessories | interior | Props, Decor, Accessories | 5 | 6 | loose: placed in the renderer from asset packs, never linked into the CAD model (D47, D48) |
 | Landscape | exterior | — | 4 | 0 | — |
 
-**8 branches, 100 classes, 81 products** defined by the pilot (46 in use, 35 offered). Layers by default: Electrical (Power); Plumbing (Water); Gas; Data (Communications, Low voltage); Ventilation (Air); Carpentry (Joinery, Cabinetry); Tiling; Painting; Metalwork (Metal work, Metal fabrication).
+**8 branches, 100 classes, 81 products** defined by the pilot (46 in use, 35 offered). Layers by default: Electrical (Power); Plumbing (Water); Gas; Data (Communications, Low voltage); Ventilation (Air); Carpentry (Joinery, Cabinetry); Tiling; Painting; Steel fabrication (Metalwork, Metal work); Aluminium fabrication.
 
 ## 3. The tree
 
@@ -168,7 +168,7 @@ Chosen for the room in their own right (D59, D63); each carries its utilities as
     - bar railing: Guard rail of bars (`anthill_guard_rail`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
     - glass balustrade: Glass balustrade (`anthill_guard_rail_glass`) · Anthill Design Studio · own-design · fitted · in use (2) · 2 versions (2 modelled) · own-design
 - *Screens*:
-  - **Grille** `fixtures.screens.grille` → `IfcBuildingElementProxy · USERDEFINED` (product; layers Metalwork; sub types: planter grille; the pilot's `fixtures.hardware.grille`)
+  - **Grille** `fixtures.screens.grille` → `IfcBuildingElementProxy · USERDEFINED` (product; layers Steel fabrication; sub types: planter grille)
     - planter grille: Stair well screen and planter trellis (`anthill_stair_screen`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
 
 ### Fittings (aliases: Hardware)

@@ -76,7 +76,7 @@ its checker with its check skill. When the step runs, the harness loads those sk
 
 ## Non-goals
 
-The other trades and the professions' agents (metalwork in CR-PRT-093; plumbing, gas, data, ventilation, tiling, painting; the architect, the
+The other trades and the professions' agents (steel and aluminium fabrication in CR-PRT-093; plumbing, gas, data, ventilation, tiling, painting; the architect, the
 interior designer, the structural engineer): each comes with its layer and its phase, the trades' bills of materials in
 0.5.0 (CR-PRT-055); procurement and offers; a trade's attributes beyond those of §S3; what a project may change or add to
 a trade (decided with D43's project roles).
