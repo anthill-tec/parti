@@ -608,11 +608,12 @@ quantities (D59).
   in a **catalogue workflow** run in parallel with the building's (intake, model in CAD, record the metadata, check,
   pack, accept).
 - **The world state** (D88): held in Unreal, its single store (actors' transforms and motion positions, lights, the level,
-  Level Sequences, sky and time, SaveGame); Parti keeps no copy, finds each instance by its placement id (an actor tag) and
-  queries it through the Unreal plugin; a change worth keeping returns to Design as a command. **When Unreal is down**,
-  the World builder answers `world-unavailable`, world steps wait, commands stay queued in Nai, and on start the plugin
-  loads the level and its last SaveGame and reconciles them with the placements; the world is always rebuildable from
-  the CAD export, the placements, the catalogue and the scenario assets.
+  Level Sequences, sky and time); Parti keeps no copy, finds each instance by its placement id (an actor tag) and
+  queries it through the Unreal plugin; a change worth keeping returns to Design as a command. **Recovery is from Nai's
+  event history** (event sourcing): the plugin emits every state change worth recovering as a semantic event, and Nai
+  keeps a derived view of the latest state per placement and per world; when Unreal is down the World builder answers
+  `world-unavailable`, world steps wait and commands stay queued; on start the plugin rebuilds the level from its sources
+  (the CAD export, the placements, the catalogue, the scenario assets) and applies the derived view.
 - **The asset browser's facets** (D40, D50, D67, D69, D71): the tree is the classification; it is filtered by layer
   (trade), setting, room type or exterior area, finish, maker's series, origin and status.
 - **Applications only realise it:** a CAD material, an Unreal material is its translator's realisation of the

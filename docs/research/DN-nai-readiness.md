@@ -207,5 +207,11 @@ The items:
     each call carries; a step's completion triggering the next; checkpointing, rewind and
     restart for the run (item 15); how Parti tests it with `nai test`. Needed for 0.2.0 (CR-PRT-089).
 
+22. **The world's state recovery** (owner, 1 December 2026; PRD-parti D88): Unreal's plugin emits every state change worth
+    recovering as a semantic event; Parti needs Nai to keep them in the run's ordered, checkpointed history with a
+    retention long enough to rebuild a world, and a derived view (the latest state per placement id and per world) the plugin
+    reads on restart; what retention and compaction Nai offers, and how a derived view is rebuilt after Nai's own restart
+    (item 15). Needed for 0.3.0 (CR-PRT-049).
+
 Parti asks for: a CReq id and a date for each item; Nai's release schedule; and a notice when each lands in an
 installable Nai release. Nai's Mainline needs a cross-project grant to reply over Sandesh (an owner action).
