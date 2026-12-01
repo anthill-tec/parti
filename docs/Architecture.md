@@ -334,6 +334,7 @@ Carpentry and Electrical come first (CR-PRT-088, 0.2.0).
 | Phase | Maker | Checker | Release |
 |---|---|---|---|
 | Plan onboarding | sheet reader (read only) | — (the orchestrator brings its readings to the user) | 0.1.0 |
+| Plan onboarding (from 0.2.0) | sheet reader | drawing checker: the drawing review of plans, elevations, sketches and renders against one another; source findings for the owner (D96) | 0.2.0 |
 | Model | CAD builder (SolidCraft) | model checker (incl. the human-use checks, D42) | 0.1.0 |
 | Declare | the orchestrator's skills | the user, at the gate | 0.1.0 |
 | Design | catalogue intake (product drafts only, D41) | design checker | 0.2.0 |

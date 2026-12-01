@@ -241,6 +241,8 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Step cycle | What every step does: read the sources, write the data, generate, apply, check against the expected numbers, checkpoint, record; on a failed check, fix the data, never the output (D26). | Workflow |
 | Check | A measurement that proves a step worked, with its pass rule (body count and bounds exact; layer area equals room area). | Workflow |
 | Model integrity check | The proof that a CAD model is sound, against two references: **unchanged** against its last committed version (recipe, result and the tool's report equal) and **faithful** to the calibrated drawings (plan positions, heights and levels, openings, within each sheet's tolerance; differences reported as departs from the drawing, a drawing conflict, or not drawn); run after a CAD tool update, before a commit, before the declaration is confirmed and before a hand-off to Unreal (D95). | Workflow |
+| Drawing review | The agent's cross-check of the provided plans, elevations, sections, sketches and renders against one another, before a model is built and whenever a source is revised; it records source findings for the owner (D96). | Workflow |
+| Source finding | A discrepancy the drawing review found in the sources: a design incongruity, a measurement ambiguity, a misplaced feature, or a render that departs from the drawings; with its sheets, marked regions, evidence and a proposed reading; resolved by the owner's decision, which becomes the affected data's size source (D96). | Workflow |
 | Human-use check | A check that people can use the building as modelled: the clear width and height of doorways, passages and stairs, measured on the built model against the check figure and pass figures (D42). | Workflow |
 | Check figure | The person the human-use checks are made for, declared by the project with its source (an adult about 1.80 m tall, slightly portly); the walkthrough's character is the same figure (D42). | Workflow |
 | Widening survey | What comes with a failed human-use check: how far the opening or passage can grow, and what stops it (a column, a fixture, a screen, a wall end, the open leaf) (D42). | Workflow |
@@ -351,3 +353,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-12-01 | Added Canonical vocabulary, Source mapping (D92). |
 | 2026-12-01 | Added Build stamp (D94). |
 | 2026-12-01 | Added Model integrity check (D95). |
+| 2026-12-01 | Added Drawing review, Source finding (D96). |
