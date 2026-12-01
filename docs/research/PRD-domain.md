@@ -609,7 +609,10 @@ quantities (D59).
   pack, accept).
 - **The world state** (D88): held in Unreal, its single store (actors' transforms and motion positions, lights, the level,
   Level Sequences, sky and time, SaveGame); Parti keeps no copy, finds each instance by its placement id (an actor tag) and
-  queries it through the Unreal plugin; a change worth keeping returns to Design as a command.
+  queries it through the Unreal plugin; a change worth keeping returns to Design as a command. **When Unreal is down**,
+  the World builder answers `world-unavailable`, world steps wait, commands stay queued in Nai, and on start the plugin
+  loads the level and its last SaveGame and reconciles them with the placements; the world is always rebuildable from
+  the CAD export, the placements, the catalogue and the scenario assets.
 - **The asset browser's facets** (D40, D50, D67, D69, D71): the tree is the classification; it is filtered by layer
   (trade), setting, room type or exterior area, finish, maker's series, origin and status.
 - **Applications only realise it:** a CAD material, an Unreal material is its translator's realisation of the
