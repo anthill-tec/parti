@@ -41,8 +41,9 @@ version they follow. 0.1.0 keeps the records in local files with the same schema
 
 ### Makers' vocabularies
 
-Each class's attributes have a **canonical vocabulary** (controlled values with aliases), and each source has a
-**versioned mapping** from its terms, attribute names and units to them, kept as data and reused for every import from
+The **canonical vocabulary** is the catalogue's own class attributes (D51), named in the ubiquitous language and mapped to
+IFC 4.3's property sets (D32); an attribute whose values form a set carries them, with aliases, in its own definition. Each
+source has a **versioned mapping** from its terms, attribute names and units to them, kept as data and reused for every import from
 that source (D92). A term no mapping covers stays raw and flagged.
 
 ### Embeddings
