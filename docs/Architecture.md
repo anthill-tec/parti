@@ -82,7 +82,7 @@ Names follow the glossary, `research/DN-ubiquitous-language.md` (revised in the 
 | **Design** (core: layer planning) | Design: per layer a plan; per surface its zones (area, panel, band, border, …, defined from a selection and labelled); per zone its placement; schemes; shortlist; offers of options for the client, and the client's selections (D22) | define, resize, remove zone; place, clear product; save, apply scheme | zone defined / resized / removed; product placed / cleared; scheme saved / applied |
 | **Catalogue** | Product (per layer): its class, its base layer (form, build-up, the catalogue's core) and its layers (Material: materials, looks, textures, physical properties; Render: meshes, motion, physics; the other subdomains' layers; D51); material; texture; maker; set; matching facts (colour, suitable use); the product classification (D32) | (queries, through the **catalogue engine**, D53) search by room type, class, layer, attribute, palette and words; resolve an object for a declared set of layers (D52); "goes with"; classify | product added / changed / withdrawn; class added |
 | **Quantities** (computational module) | The engine behind every product layer's bills of materials (construction, finishes, lighting, furnishing, plumbing, appliances, D30): quantities per plan; bill of materials per trade; estimates later | (queries) quantities, bill of materials | — (derived from plans) |
-| **World builder** (module; spans the CAD model in SolidCraft and the Unreal world, D86) | Scenario: conditions (time, date, weather, light, site), moving parts, experience mode, routes, viewpoints | choose scenario; set time; set weather; animate moving part; choose experience mode | conditions changed; scenario changed |
+| **World builder** (module; spans the CAD model in SolidCraft and the Unreal world, D86) | Commands and rules over the world; **the world state itself lives in Unreal** (D88: actors' transforms and motion positions, lights, the level, Level Sequences for routes and fly-throughs, sky and time, SaveGame), found by placement id as an actor tag and read by query through the Unreal plugin; the scenario: conditions (time, date, weather, light, site), moving parts, experience mode, routes, viewpoints, held as Unreal data assets | choose scenario; set time; set weather; animate moving part; choose experience mode | conditions changed; scenario changed |
 | **Session** | Session: participants (users and agents), selection, viewpoint, the shared context of interaction events (D29) | join, leave; select element / surface / zone / group; clear selection; point; clip | participant joined / left; selection changed; pointed, selected, clipped (interaction events) |
 | **Asset delivery** | Mapping from a product to what a scene can draw; the client bundle, per client project and revision (D22) | prepare product for a scene | product ready / failed |
 | **Identity** (service stage) | Users, access | — | — |
@@ -217,6 +217,8 @@ relations, and the software is named after them:
 | **Property** | building, placement | the root of *placed in*: building › storey › room or exterior area › building element › placement (D80) |
 | **Composite** | product | *contains*: a product made of products; bills of materials and cut lists walk it |
 | **Trade's bill of materials** | layer, composite | what the trade's layer selects, walked through *contains* |
+| **World state** | World builder, Unreal, placement | held in Unreal, its single store, never copied by Parti: each placed thing's live state and the world's scenario, found by placement id (an actor tag), read by query through the Unreal plugin; changes worth keeping return to Design as commands (D88) |
+| **Catalogue workflow** | workflow, catalogue engine | a second workflow, run in parallel with the building's: intake, model the product in CAD, record its metadata, check, pack, accept; its output reaches the building only through the catalogue engine (D87) |
 | **Trade agent** | trade, layer, skill, step | one of a trade's agent definitions, working only through its trade's layer; a step names the agents and skills that fulfil it, and the skills are loaded when it runs (D72) |
 | **Finish** | surface zone, material slot, finish record | an attribute whose value is a finish record; a facet across the tree |
 
@@ -314,6 +316,11 @@ material (the sheet reader, catalogue intake), a packager and an auditor; a chec
 needs the project's context and custom code, a role's **authoring skill** writes that code against the library's extension points,
 with tests; another agent of the checking role reviews it, and it is registered as a **project tool** (`parti/project/`), so later
 runs call it instead of writing it again; a generic part is offered back to Parti.
+
+**The tag team on the catalogue** (owner, 1 December 2026; PRD D87): an agent uses semantic search to retrieve catalogue
+objects for needs too interconnected to code statically, and instructs the World builder to consume them; the World builder
+makes direct queries to the catalogue engine's API for each object on the agent's behalf. The **catalogue workflow** runs in
+parallel with the building's, with its own roles (catalogue intake, a product modeller and a product checker) and gates.
 
 **Trade agents** (owner, 30 November 2026; PRD D72): every **trade** (or profession: the tiler, the carpenter, the electrician,
 the plumber, the architect, the interior designer, the structural engineer) is represented by **its layer** (its view of the

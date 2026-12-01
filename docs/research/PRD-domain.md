@@ -603,6 +603,13 @@ quantities (D59).
   record, placement, finish set, each trade's layer) is generated from Parti's schema package and registered in Nai's
   schema registry; the records are stored in EntityStore from 0.2.0, validated against their registered schema; the full
   model is `research/DN-catalogue-data-model.md`.
+- **The tag team** (D87): an agent finds catalogue objects by semantic search and instructs the World builder to consume
+  them; the World builder fetches each object by direct query through the catalogue engine. Catalogue objects are made
+  in a **catalogue workflow** run in parallel with the building's (intake, model in CAD, record the metadata, check,
+  pack, accept).
+- **The world state** (D88): held in Unreal, its single store (actors' transforms and motion positions, lights, the level,
+  Level Sequences, sky and time, SaveGame); Parti keeps no copy, finds each instance by its placement id (an actor tag) and
+  queries it through the Unreal plugin; a change worth keeping returns to Design as a command.
 - **The asset browser's facets** (D40, D50, D67, D69, D71): the tree is the classification; it is filtered by layer
   (trade), setting, room type or exterior area, finish, maker's series, origin and status.
 - **Applications only realise it:** a CAD material, an Unreal material is its translator's realisation of the
