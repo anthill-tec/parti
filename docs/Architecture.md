@@ -367,7 +367,7 @@ Assigning a finish, version one:
 
 The same path serves the CLI: `parti-axi` sends the command and prints the events or the refusal.
 
-**The event model** (owner, 1 December 2026; `research/DN-event-model.md`, under review): one model across the participants
+**The event model** (owner, 1 December 2026; PRD D93; `research/DN-event-model.md`): one model across the participants
 (the gateway, the page, the harness, the SolidCraft and Unreal plugins, the catalogue engine, Quantities, the World builder,
 Nai). Domain events stay inside their context; **integration events** are the published language between participants;
 commands and queries are request and reply; notifications and interaction events are their own kinds. Every message is a

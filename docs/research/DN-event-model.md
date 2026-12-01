@@ -1,7 +1,7 @@
 # DN — The event model: how Parti's participants talk
 
 **Date:** 2026-12-01
-**Status:** Consolidation for the owner's review (owner, 1 December 2026: "another gap in design is the event model we are
+**Status:** **Approved by the owner, 1 December 2026, section by section (PRD-parti D93).** Consolidation (owner, 1 December 2026: "another gap in design is the event model we are
 designing for interconnecting the various software participants with the main Parti code"). It gathers what R5, R6, R12,
 D29, D35, D57, D73 to D76, D86, D88 and D89 to D92 decided into one model, adds the conventions they left open, and lists
 the messages up to D92. Reviewed on the Lavish page `.lavish/event-model.html`.
