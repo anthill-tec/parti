@@ -668,6 +668,7 @@ The client viewer's in-world panel is B5's.
 | `research/DN-cad-to-unreal-transfer.md` | From the CAD to Unreal without Blender (D78): the manifest, diff and pack, and the pilot's findings as requirements for CR-PRT-039 and CR-PRT-040. |
 | `research/DN-catalogue-data-model.md` | The catalogue data model: every record (class, product, finish record, building element, placement, finish set), its attributes stored or derived with their decisions, available and in use, and its schemas registered in the backend's store. |
 | `research/DN-event-model.md` | The event model: the participants and their surfaces, the kinds of message, the CloudEvents conventions, delivery, versioning, and the messages by context up to D92. |
+| `research/DN-drawing-review-guidance.md` | The drawing review made generic from the pilot's checks: reading the sources, the order of authority, the checks as audit tables, how a finding is made, and the SDK's drawing API (D96). |
 | `research/DN-founding-design-record.md` | The original design discussion, including the Nai and EntityStore reviews and the stack findings. |
 | `research/DN-first-consumer-johnnyhouse.md` | The first consumer's data, Unreal project and needs. |
 | `research/DN-pipeline-prototype-johnnyhouse.md` | The pipeline as JohnnyHouse ran it by hand: steps, tools, scripts, faults. |

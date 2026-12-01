@@ -1,12 +1,12 @@
-# CR-PRT-091 — The drawing review: a skill, a checker, source findings and the SDK's drawing API
+# CR-PRT-091 — The drawing review: a skill, a checker and source findings
 
 **Status:** PENDING (spec drafted 2026-12-01; gap analysis not yet run)
 **Type:** feature
 **Priority:** High
-**Depends on:** CR-PRT-024, CR-PRT-028, CR-PRT-081, CR-PRT-090
-**Labels:** harness, skills, sources, checks, sdk, python
+**Depends on:** CR-PRT-028, CR-PRT-081, CR-PRT-092
+**Labels:** harness, skills, sources, checks, python
 **Phase:** 0.2.0 · wave 9
-**Design reference:** `docs/research/PRD-parti.md` D25, D42, D43, D95, D96; `docs/research/DN-workflow-shape.md` (Plan onboarding)
+**Design reference:** `docs/research/PRD-parti.md` D25, D42, D43, D95, D96; `docs/research/DN-drawing-review-guidance.md`; `docs/research/DN-workflow-shape.md` (Plan onboarding)
 
 ## Context
 
@@ -39,27 +39,14 @@ elements it touches.
 - the **sheet reader** reads the sheets; a separate **drawing checker** reviews them without seeing the reader's reasoning,
   briefed with references to the sources only.
 
-### §S3 The SDK's drawing API (`parti.drawings`; owner, 1 December 2026)
+### §S3 The skill uses the SDK's drawing API (CR-PRT-092)
 
-The skill reasons with its own eyes; the SDK gives it the measurements a model can do exactly, so a finding rests on
-numbers, never on a guess (D27, D96):
-
-- `dimension_chains(sheet)`: the read dimension lines grouped into chains with their overall dimensions; each chain's sum
-  against its overall, the difference returned (a measurement ambiguity when beyond the sheet's tolerance);
-- `scale_check(sheets)`: each sheet's calibration (D25) against its stated scale and against the others' for the same
-  element, returning the sheets that disagree;
-- `correspond(plan, elevation | section, element)`: from the calibrated plan, the grid and the levels, where an element
-  must appear on an elevation or a section (its horizontal extent, its sill and head), and what the sheet shows there:
-  the basis of *misplaced feature* and of an element missing from a view;
-- `fits(element, space)`: simple geometric fit on the plan (a stair's going and width in its well, a door's swing clear of
-  walls and fittings), the basis of a *design incongruity* the skill then explains;
-- `crop(sheet, region)` and `mark(sheet, region, label)`: a sheet's region as an image for the agent to look at, and the
-  marks a finding draws on the page (§S1);
-- `render_frame(render, sheets)`: where a render's camera stands relative to the plan when it can be recovered from known
-  points, so a render's feature is placed on the plan before it is called *render departs*.
-
-Each function is pure over the sources' data (the calibrations, the read dimensions, the data tables) and returns numbers
-and regions, never a verdict; the skill words the finding.
+The skill reasons with its own eyes and states every number from the SDK's drawing API (`parti.drawings`, CR-PRT-092): the
+dimension chains, the scale and calibration checks, the correspondence of an element between views, fit, calibrated crops
+with a project-coordinate grid, marks, and the audit table. It applies the project's order of authority (which source governs
+which quantity) as data. The skill is generic: it names the checks and rules of `docs/research/DN-drawing-review-guidance.md`
+and reads each project's units, coordinate frame and authority order as data, never edited per project (owner, 1 December
+2026).
 
 ## Acceptance criteria
 
@@ -68,16 +55,14 @@ and regions, never a verdict; the skill words the finding.
 - [ ] Each finding validates against `source-finding.schema.json`.
 - [ ] An unresolved finding holds *Build from data* for its elements and not for the others; resolving it by a decision records that decision as the size source of the affected table rows.
 - [ ] The drawing checker's brief holds no text of the sheet reader's report (scripted model).
-- [ ] (§S3) `dimension_chains` on the fixture's plan returns the 50 mm short chain with its difference; `scale_check` returns no disagreement on a consistent pair and names the sheet whose calibration departs on an altered one.
-- [ ] `correspond` places the plan's window on the elevation within the tolerance on the clean fixture, and reports nothing drawn there on the faulty one.
-- [ ] `fits` reports the stair that does not fit its well with the shortfall in millimetres, and the door whose swing meets a wall.
-- [ ] `mark` writes the finding's regions so they show on the page; `crop` returns the region at the sheet's calibrated scale.
-- [ ] The skill calls the SDK's functions for every number its findings state (reviewed at VERIFY; caller-existence).
+- [ ] The skill calls CR-PRT-092's functions for every number its findings state (reviewed at VERIFY; caller-existence).
+- [ ] With the fixture's authority order changed (an elevation named as reference over the plans), the same conflict is resolved the other way and recorded with the source that won.
+- [ ] The skill's file names no project, sheet or element of any project (reviewed at VERIFY: generic).
 - [ ] Revising a source re-runs the review for that source and marks its earlier findings as superseded.
 
 ## Estimated size
 
-13 points (8 for the review, its roles and findings; 5 for the SDK's drawing API).
+8 points.
 
 ## Non-goals
 

@@ -3,7 +3,7 @@
 **Status:** PENDING (spec drafted 2026-12-01; gap analysis not yet run)
 **Type:** feature
 **Priority:** High
-**Depends on:** CR-PRT-024, CR-PRT-028, CR-PRT-074, CR-PRT-079, CR-PRT-081
+**Depends on:** CR-PRT-024, CR-PRT-028, CR-PRT-074, CR-PRT-079, CR-PRT-081, CR-PRT-092
 **Labels:** sdk, python, cad, checks, skills
 **Phase:** 0.2.0 · wave 8
 **Design reference:** `docs/research/PRD-parti.md` D31, D43, D78, D95; `docs/research/PRD-domain.md` §2.1a; `docs/research/DN-cad-to-unreal-transfer.md`; JohnnyHouse DN-015 (#1829)
@@ -47,7 +47,10 @@ calibration tolerance. Each difference is reported as:
 - *a drawing conflict*, where two views of the same element disagree, raised for the owner;
 - *not drawn*, where the model assumes what no sheet shows.
 
-The same "drawn against built" wording as the human-use checks (CR-PRT-079) is used; the check changes nothing. The main
+The drawn dimensions, levels and correspondences come from the SDK's drawing API (CR-PRT-092), and the findings use its
+audit-table form; the join-topology check of `DN-drawing-review-guidance.md` §3 (every wall end backed in its height band,
+small gaps as likely tracing errors, a slab over every wall that carries it) runs here too. The same "drawn against built"
+wording as the human-use checks (CR-PRT-079) is used; the check changes nothing. The main
 building model passes it before its declaration is confirmed (CR-PRT-027) and before each hand-off to Unreal.
 
 ### §S2 The SolidCraft adapter
