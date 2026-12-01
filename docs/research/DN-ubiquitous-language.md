@@ -240,6 +240,7 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | Step kind | One of the twelve kinds every step is an instance of: intake, build from data, consolidate, declare, transfer, restore after transfer, apply by rule, derive, compose the scene, choose, render or package, trial (D26). | Workflow |
 | Step cycle | What every step does: read the sources, write the data, generate, apply, check against the expected numbers, checkpoint, record; on a failed check, fix the data, never the output (D26). | Workflow |
 | Check | A measurement that proves a step worked, with its pass rule (body count and bounds exact; layer area equals room area). | Workflow |
+| Model integrity check | The proof that a CAD model lost and changed nothing, against the last committed reference: its recipe (features) equal, its result (bodies, compared by what they are within a tolerance) equal, and the tool without errors or guessed references; run after a CAD tool update, before a commit and before a hand-off to Unreal (D95). | Workflow |
 | Human-use check | A check that people can use the building as modelled: the clear width and height of doorways, passages and stairs, measured on the built model against the check figure and pass figures (D42). | Workflow |
 | Check figure | The person the human-use checks are made for, declared by the project with its source (an adult about 1.80 m tall, slightly portly); the walkthrough's character is the same figure (D42). | Workflow |
 | Widening survey | What comes with a failed human-use check: how far the opening or passage can grow, and what stops it (a column, a fixture, a screen, a wall end, the open leaf) (D42). | Workflow |
@@ -349,3 +350,4 @@ software terms: the system-design words (page, gateway, adapter, port, event, ag
 | 2026-12-01 | Semantic search sharpened (D90); added Embedding anchor (D91). |
 | 2026-12-01 | Added Canonical vocabulary, Source mapping (D92). |
 | 2026-12-01 | Added Build stamp (D94). |
+| 2026-12-01 | Added Model integrity check (D95). |
