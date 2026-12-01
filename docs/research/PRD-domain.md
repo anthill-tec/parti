@@ -614,6 +614,9 @@ quantities (D59).
   keeps a derived view of the latest state per placement and per world; when Unreal is down the World builder answers
   `world-unavailable`, world steps wait and commands stay queued; on start the plugin rebuilds the level from its sources
   (the CAD export, the placements, the catalogue, the scenario assets) and applies the derived view.
+- **Semantic search** (D89, D90): available only with Nai active; it indexes the catalogue's text and images and the
+  makers' documents, ranks only within structured filters, shows why each hit matched, and is proven by golden queries; it
+  serves taste and photo search, cross-maker alternatives, intake curation, finish-set candidates and the agents.
 - **The asset browser's facets** (D40, D50, D67, D69, D71): the tree is the classification; it is filtered by layer
   (trade), setting, room type or exterior area, finish, maker's series, origin and status.
 - **Applications only realise it:** a CAD material, an Unreal material is its translator's realisation of the
