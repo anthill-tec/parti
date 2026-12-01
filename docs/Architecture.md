@@ -669,6 +669,7 @@ The client viewer's in-world panel is B5's.
 | `research/DN-catalogue-data-model.md` | The catalogue data model: every record (class, product, finish record, building element, placement, finish set), its attributes stored or derived with their decisions, available and in use, and its schemas registered in the backend's store. |
 | `research/DN-event-model.md` | The event model: the participants and their surfaces, the kinds of message, the CloudEvents conventions, delivery, versioning, and the messages by context up to D92. |
 | `research/DN-drawing-review-guidance.md` | The drawing review made generic from the pilot's checks: reading the sources, the order of authority, the checks as audit tables, how a finding is made, and the SDK's drawing API (D96). |
+| `research/DN-solidcraft-agent-practice.md` | Working with SolidCraft through its MCP: building parametrically and incrementally, the running window, linked parts and names, welds, and what makes a claim about a model true; the source of the *work with SolidCraft* skill and the translator's rules (D99). |
 | `research/DN-solidcraft-request-welds.md` | A request to the SolidCraft team: a weld list and totals, and weld symbols on drawing views, for the fabrication trades (D98); held until SolidCraft is on Sandesh. |
 | `research/DN-founding-design-record.md` | The original design discussion, including the Nai and EntityStore reviews and the stack findings. |
 | `research/DN-first-consumer-johnnyhouse.md` | The first consumer's data, Unreal project and needs. |

@@ -6,7 +6,7 @@
 **Depends on:** CR-PRT-001, CR-PRT-003
 **Labels:** library, python, workflow, cad, solidcraft
 **Phase:** 0.1.0 · wave 1
-**Design reference:** `docs/research/PRD-parti.md` D25, D26, D27, D33, D34; `docs/research/PRD-domain.md` §2.6 (v0.4); `docs/Architecture.md` B3 (`parti`); `docs/research/DN-pipeline-prototype-johnnyhouse.md` (the prototype; "What the step cycle must also cover"); `docs/research/DN-test-strategy.md` (contract and live tests)
+**Design reference:** `docs/research/PRD-parti.md` D25, D26, D27, D33, D34, D99; `docs/research/DN-solidcraft-agent-practice.md`; `docs/research/PRD-domain.md` §2.6 (v0.4); `docs/Architecture.md` B3 (`parti`); `docs/research/DN-pipeline-prototype-johnnyhouse.md` (the prototype; "What the step cycle must also cover"); `docs/research/DN-test-strategy.md` (contract and live tests)
 
 ## Context
 
@@ -50,11 +50,22 @@ the tables alone, independently of SolidCraft. **Provenance:** each body maps ba
 correction regenerates only what depends on it (JohnnyHouse's gap 4; what the user points at in the CAD is read
 by CR-PRT-025's `pointed`, and the CAD builder starts the correction from it, CR-PRT-081).
 
+**Parametric and incremental (D99; `docs/research/DN-solidcraft-agent-practice.md` §1).** The batch declares the tables'
+parameters as named SolidCraft parameters and makes every size **and place** an expression of them, so a change to a
+parameter is one `parameters.change`, not a rebuild; rows that repeat at a spacing become one feature and a **pattern**
+(uneven spacings as a list; one pattern per run of identical copies). `update(tables, group, design) -> Batch` compares the
+wanted features with the design's **by feature name** and sends only edits, creations and deletions; a body whose first
+feature changes is remade whole. Batches are as few steps as possible (one batch from a file), with timings recorded in the
+step record.
+
 ### §S3 Applying it
 
 A port `CadSession` (`apply(batch)`, `measure(names)`, `pick(point)`, `save(path)`, `open(path)`), with two adapters
 over SolidCraft's MCP server: **headless** (`solidcraft-cli mcp --headless`, Parti's live tests) and **in the running
-application** (`solidcraft-cli mcp --connect`, the path JohnnyHouse's sessions use; gap 7). A fake at the port serves
+application** (`solidcraft-cli mcp --connect`, the path JohnnyHouse's sessions use; gap 7). **The running-application adapter's rules** (D99; DN-solidcraft-agent-practice §2,
+§3): every batch begins by activating its design and a **guard** step only that design can pass, before any change
+(`wrong-design`); a call reported still running is never sent again (`call-running`); commands that switch tabs run
+outside rollback; after a combine the body is renamed and a replay forced, and replay errors fail the step. A fake at the port serves
 the module tests (DN-test-strategy). SolidCraft's units are mapped to millimetres by the declared transform (D25, G5).
 
 ### §S4 Checks
@@ -112,6 +123,9 @@ CR-PRT-027's derivation (G6). The repository's copy is under `tests/fixtures/cad
 - [ ] With the fake session, a step whose checks pass writes `CP-<n>.sc`, one checkpoint-log row and a step record naming every target written; with one body's volume off by 1 %, it writes no checkpoint and its record names that body as the worst offender.
 - [ ] A project-defined check registered with `@parti.tools.check` runs in the cycle and its result, with its worst value, is in the step record.
 - [ ] `expect_volume_change` fails a cut that left the volume unchanged.
+- [ ] (D99) `generate` declares `one_house()`'s parameters and expresses sizes and places through them; a run of equally spaced rows becomes one feature and one pattern; changing a parameter yields a batch of one parameter change.
+- [ ] (D99) `update` against a fake design differing by one edited, one new and one removed wall sends exactly one edit, one creation and one deletion; a changed first feature remakes its body whole.
+- [ ] (D99, fake session) With another design made active mid-run, the guard fails the batch with `wrong-design` before any change; a second send of a running call is refused with `call-running`; a combine is followed by the rename and a forced replay.
 - [ ] A step with two targets (the model's group and a placements file) writes both and its record names both.
 - [ ] A part-file step backs the part file up before rebuilding it and checks it at both placements of `one_house()`; a placement made to fail fails the step, naming it.
 - [ ] A clean-up after a step leaves a kept file in the checkpoints folder in place.
@@ -121,7 +135,7 @@ CR-PRT-027's derivation (G6). The repository's copy is under `tests/fixtures/cad
 
 ## Estimated size
 
-13 points. If the gap analysis finds it larger, §S6 (part files and placements) splits into a CR of its own in wave 2.
+16 points (13, and 3 for D99's parametric and incremental building and the adapter's rules). If the gap analysis finds it larger, §S6 (part files and placements) splits into a CR of its own in wave 2.
 
 > **To fold in at the gap analysis (owner, 1 December 2026; PRD-parti D95):** the model integrity check (recipe, result and tool against the last committed reference; bodies compared by what they are within a tolerance; identity by component and creating feature, never by name), run after a CAD tool update, before a commit and before a hand-off to Unreal.
 

@@ -6,7 +6,7 @@
 **Depends on:** CR-PRT-022, CR-PRT-024, CR-PRT-025, CR-PRT-026, CR-PRT-027, CR-PRT-028
 **Labels:** harness, python, agent, skills
 **Phase:** 0.1.0 · wave 2
-**Design reference:** `docs/research/PRD-parti.md` D21, D26, D28, D42, D43; `docs/research/DN-workflow-shape.md` §2, §6.1; `docs/Architecture.md` B3 (`parti.harness`)
+**Design reference:** `docs/research/PRD-parti.md` D21, D26, D28, D42, D43, D99; `docs/research/DN-workflow-shape.md` §2, §6.1; `docs/Architecture.md` B3 (`parti.harness`)
 
 ## Context
 
@@ -43,6 +43,14 @@ label and classify (propose labels and classes, the user confirming), declare (d
 confirmation). Every skill speaks the glossary's terms and the display units, and never asks the user for code, data or
 commands (D28). `parti-axi init` installs them into the target project (CR-PRT-013).
 
+**Work with SolidCraft** (D99): a generic skill held by the CAD builder and the model checker, written from
+`docs/research/DN-solidcraft-agent-practice.md`: the running window (activate and guard first, never re-send a running call,
+terse replies or a file for large ones, the user's selection as the only pointer to what they see), building parametrically
+through the step cycle, linked parts and names (rename and replay after a combine), welds (drawn last, by index, what cannot
+carry one said), and what makes a claim about a model true (predict, test the method, compare every body with the last
+commit, say what was not determined). It names no project, and is checked against SolidCraft's own modelling reference for
+the version the gap analysis pins; where they differ, that reference and a fresh test decide.
+
 ### §S3 Briefs and reports
 
 `run_role(role, brief) -> Report`: a role agent starts with a fresh context holding only its **brief** and the **skills its
@@ -71,6 +79,7 @@ no credential is stored by Parti.
 - [ ] A report longer than its limit is refused and asked again, shorter.
 - [ ] (D72) Run for a step naming two skills, the agent's context holds exactly those two skill files and no other; a step naming a skill the role does not hold is refused with `skill-not-held`.
 - [ ] (reviewed, not tested) Each skill file states its tools, the state it changes, its checklist and when it reports back, in the glossary's terms.
+- [ ] (D99) The CAD builder's and the model checker's skills include *work with SolidCraft*; its file names no project and cites the SolidCraft version it was checked against (reviewed at VERIFY).
 - [ ] Caller-existence: the orchestrator calls `run_role` at each step (CR-PRT-029), reviewed at VERIFY.
 
 ## Estimated size
