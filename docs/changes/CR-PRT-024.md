@@ -135,7 +135,7 @@ CR-PRT-027's derivation (G6). The repository's copy is under `tests/fixtures/cad
 
 ## Estimated size
 
-16 points (13, and 3 for D99's parametric and incremental building and the adapter's rules). If the gap analysis finds it larger, §S6 (part files and placements) splits into a CR of its own in wave 2.
+13 points, the board's largest; D99's parametric and incremental building and the adapter's rules add about 3. If the gap analysis finds it larger, §S6 (part files and placements) splits into a CR of its own in wave 2.
 
 > **To fold in at the gap analysis (owner, 1 December 2026; PRD-parti D95):** the model integrity check (recipe, result and tool against the last committed reference; bodies compared by what they are within a tolerance; identity by component and creating feature, never by name), run after a CAD tool update, before a commit and before a hand-off to Unreal.
 
