@@ -1,8 +1,8 @@
 # DN — The catalogue hierarchy: the known tree, its aliases and the products defined
 
-**Status:** reference, generated 2026-12-01 (owner, 30 November 2026). It records where the classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1785), and the owner's review of the tree (PRD-parti D67 to D71), with the products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
+**Status:** reference, generated 2026-12-02 (owner, 30 November 2026). It records where the classification stands after the discussions with the pilot, JohnnyHouse (Sandesh #1735 to #1785), and the owner's review of the tree (PRD-parti D67 to D71), with the products the pilot has defined under it. Regenerated with `.lavish/build_catalogue_tree.py`; the visual tree is the Lavish page `.lavish/catalogue-tree.html`.
 
-**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `ec82b66 2026-12-01`; how to read them: its DN-014), its class ids mapped onto Parti's.
+**Sources:** Parti's class table, `docs/changes/CR-PRT-005.md` (version 1 of the classification, pending the owner's approval at the spec review); PRD-parti D32, D47, D50, D58, D59, D61 to D71, D79; the pilot's copy of the tree and its records, read only (JohnnyHouse develop `5cdca15 2026-12-02`; how to read them: its DN-014), its class ids mapped onto Parti's.
 
 ## 1. Four relations, four structures (D62, D70)
 
@@ -20,15 +20,15 @@ A **finish** is an attribute of a surface zone and of a product's material slot,
 | Branch | Setting | Aliases | Classes | Products defined | Note |
 |---|---|---|---|---|---|
 | Structure | interior and exterior | — | 10 | 0 | building elements: what the building is made of and modelled in CAD, never bought; attributes, no maker or price (D69) |
-| Openings | interior and exterior | — | 6 | 10 | the opening and recess are building elements (holes); the door, gate, window and skylight that fill them are products |
+| Openings | interior and exterior | — | 6 | 11 | the opening and recess are building elements (holes); the door, gate, window and skylight that fill them are products |
 | Finishes | interior and exterior | — | 12 | 0 | the finish catalogue: the records a finish attribute takes its value from (a surface zone's, a product's material slot's); finish is also a facet that filters the whole tree (D69) |
-| Fixtures | interior and exterior | — | 36 | 32 | chosen for the room in their own right (D59, D63); each carries its utilities as layers |
+| Fixtures | interior and exterior | — | 37 | 33 | chosen for the room in their own right (D59, D63); each carries its utilities as layers |
 | Fittings | interior and exterior | Hardware | 14 | 8 | there only because something else needs it: joins, mounts or operates a fixture or a run; and the runs (D59, D63) |
 | Furniture | interior | — | 12 | 23 | fitted or loose, an attribute (D48); the group Cabinetry is what the cabinet maker builds to the room, carrying the Carpentry layer (D79) |
 | Decor and accessories | interior | Props, Decor, Accessories | 5 | 6 | loose: placed in the renderer from asset packs, never linked into the CAD model (D47, D48) |
 | Landscape | exterior | — | 4 | 0 | — |
 
-**8 branches, 99 classes, 79 products** defined by the pilot (44 in use, 35 offered). Layers by default: Electrical (Power); Plumbing (Water); Gas; Data (Communications, Low voltage); Ventilation (Air); Carpentry (Joinery, Cabinetry); Tiling; Painting.
+**8 branches, 100 classes, 81 products** defined by the pilot (46 in use, 35 offered). Layers by default: Electrical (Power); Plumbing (Water); Gas; Data (Communications, Low voltage); Ventilation (Air); Carpentry (Joinery, Cabinetry); Tiling; Painting; Metalwork (Metal work, Metal fabrication).
 
 ## 3. The tree
 
@@ -55,7 +55,7 @@ The opening and recess are building elements (holes); the door, gate, window and
 
 - **Opening** `openings.opening` → `IfcOpeningElement · OPENING` (building element)
 - **Recess** `openings.recess` → `IfcOpeningElement · RECESS` (building element)
-- **Door** `openings.door` → `IfcDoor · DOOR` (product; sub types: french window, garage door, hinged door, main door, sliding door)
+- **Door** `openings.door` → `IfcDoor · DOOR` (product; the pilot's sub types, in Parti the attribute *operation* (D97): french window, garage door, hinged door, main door, sliding door)
   - french window: French window (`anthill_french_window`) · Anthill Design Studio · own-design · fitted · in use (4) · 3 versions (3 modelled) · own-design
   - garage door: Garage door (`anthill_door_garage`) · Anthill Design Studio · own-design · fitted · offered · 1 version (1 modelled) · own-design
   - hinged door: Hinged door (`anthill_door_hinged`) · Anthill Design Studio · own-design · fitted · in use (7) · 3 versions (3 modelled) · own-design
@@ -63,10 +63,11 @@ The opening and recess are building elements (holes); the door, gate, window and
   - sliding door: Sliding door (`anthill_door_sliding`) · Anthill Design Studio · own-design · fitted · in use (4) · 2 versions (2 modelled) · own-design
 - **Gate** `openings.gate` → `IfcDoor · GATE` (product; sub types: collapsible gate)
   - collapsible gate: Collapsible garage gate (`anthill_gate_garage_collapsible`) · Anthill Design Studio · own-design · fitted · offered · 1 version (1 modelled) · own-design
-- **Window** `openings.window` → `IfcWindow · WINDOW` (product; sub types: fixed window, fixed and opening lights, louvre window)
+- **Window** `openings.window` → `IfcWindow · WINDOW` (product; the pilot's sub types, in Parti the attribute *operation* (D97): fixed window, fixed and opening lights, louvre window, sliding window)
   - fixed and opening lights: North window (`anthill_window_north`) · Anthill Design Studio · own-design · fitted · in use (2) · 1 version (1 modelled) · own-design
-  - fixed window: Fixed window, aluminium frame (`anthill_window_fixed`) · Anthill Design Studio · own-design · fitted · in use (3) · 3 versions (3 modelled) · own-design
+  - fixed window: Fixed window, aluminium frame (`anthill_window_fixed`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
   - louvre window: Louvre window (`anthill_window_louvre`) · Anthill Design Studio · own-design · fitted · in use (5) · 2 versions (2 modelled) · own-design
+  - sliding window: Sliding window, aluminium, two tracks (`anthill_window_sliding`) · Anthill Design Studio · own-design · fitted · in use (2) · 2 versions (2 modelled) · own-design
 - **Skylight** `openings.skylight` → `IfcWindow · SKYLIGHT` (product; sub types: vent)
   - vent: Skylight vent (`anthill_skylight_vent`) · Anthill Design Studio · own-design · fitted · in use (4) · 1 version (1 modelled) · own-design
 
@@ -166,6 +167,9 @@ Chosen for the room in their own right (D59, D63); each carries its utilities as
   - **Guard rail** `fixtures.railings.guard-rail` → `IfcRailing · GUARDRAIL` (product; sub types: bar railing, glass balustrade)
     - bar railing: Guard rail of bars (`anthill_guard_rail`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
     - glass balustrade: Glass balustrade (`anthill_guard_rail_glass`) · Anthill Design Studio · own-design · fitted · in use (2) · 2 versions (2 modelled) · own-design
+- *Screens*:
+  - **Grille** `fixtures.screens.grille` → `IfcBuildingElementProxy · USERDEFINED` (product; layers Metalwork; sub types: planter grille; the pilot's `fixtures.hardware.grille`)
+    - planter grille: Stair well screen and planter trellis (`anthill_stair_screen`) · Anthill Design Studio · own-design · fitted · in use (1) · 1 version (1 modelled) · own-design
 
 ### Fittings (aliases: Hardware)
 
@@ -183,15 +187,15 @@ There only because something else needs it: joins, mounts or operates a fixture 
   - circular box: Finogard circular box, 20 mm (`finolex_circular_box_finogard_20`) · Finolex Finogard · maker-product · fitted · offered · 5 versions (2 modelled) · not read, own-from-drawings
   - flush mounting box: Arteor flush-mounting box (`legrand_flush_box_arteor`) · Legrand, Arteor · maker-product · fitted · in use (3) · 1 version (1 modelled) · own-from-drawings
 - *Pipework*:
-  - **Valve** `fittings.pipework.valve` → `IfcValve · by sub type` (product; layers Plumbing, Gas; the pilot's `fittings.valve`)
-  - **Pipe fitting** `fittings.pipework.pipe-fitting` → `IfcPipeFitting · BEND` (product; layers Plumbing, Gas; the pilot's `fittings.pipe-fitting`)
+  - **Valve** `fittings.pipework.valve` → `IfcValve · by sub type` (product; layers Plumbing, Gas)
+  - **Pipe fitting** `fittings.pipework.pipe-fitting` → `IfcPipeFitting · BEND` (product; layers Plumbing, Gas)
 - **Regulator** `fittings.regulator` → `IfcValve · PRESSUREREDUCING` (product; layers Gas)
 - **Conduit** `fittings.conduit` → `IfcCableCarrierSegment · CONDUITSEGMENT` (product; layers Electrical; aliases Runs, Ducting)
   - Finogard rigid PVC conduit, 20 mm (`finolex_conduit_finogard_20`) · Finolex Finogard · maker-product · fitted · in use (3) · 1 version (1 modelled) · own-from-drawings
 - *Pipework*:
-  - **Pipe** `fittings.pipework.pipe` → `IfcPipeSegment · RIGIDSEGMENT` (product; layers Plumbing, Gas; aliases Runs; the pilot's `fittings.pipe`)
+  - **Pipe** `fittings.pipework.pipe` → `IfcPipeSegment · RIGIDSEGMENT` (product; layers Plumbing, Gas; aliases Runs)
     - Gas pipe (`anthill_gas_pipe`) · Anthill Design Studio · own-design · fitted · offered · 1 version (0 modelled) · stand-in
-  - **Drainage** `fittings.pipework.drainage` → `IfcPipeSegment · or IfcPipeFitting by piece` (product; layers Plumbing; sub types: waste set; the pilot's `fittings.plumbing.drainage`)
+  - **Drainage** `fittings.pipework.drainage` → `IfcPipeSegment · or IfcPipeFitting by piece` (product; layers Plumbing; sub types: waste set)
     - waste set: PVC waste set, wash basin (`anthill_basin_waste_pvc`) · Anthill Design Studio · own-design · fitted · in use (5) · 5 versions (5 modelled) · stand-in
 - **Gutter** `fittings.gutter` → `IfcPipeSegment · GUTTER` (product; layers Plumbing; aliases Runs, Rainwater goods)
 - **Downpipe** `fittings.downpipe` → `IfcPipeSegment · RIGIDSEGMENT` (product; layers Plumbing; aliases Runs, Rainwater goods)

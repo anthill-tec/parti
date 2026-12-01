@@ -6,7 +6,7 @@
 **Depends on:** CR-PRT-024, CR-PRT-028, CR-PRT-074, CR-PRT-079, CR-PRT-081, CR-PRT-092
 **Labels:** sdk, python, cad, checks, skills
 **Phase:** 0.2.0 · wave 8
-**Design reference:** `docs/research/PRD-parti.md` D31, D43, D78, D95; `docs/research/PRD-domain.md` §2.1a; `docs/research/DN-cad-to-unreal-transfer.md`; JohnnyHouse DN-015 (#1829)
+**Design reference:** `docs/research/PRD-parti.md` D97, D31, D43, D78, D95; `docs/research/PRD-domain.md` §2.1a; `docs/research/DN-cad-to-unreal-transfer.md`; JohnnyHouse DN-015 (#1829)
 
 ## Context
 
@@ -49,7 +49,8 @@ calibration tolerance. Each difference is reported as:
 
 The drawn dimensions, levels and correspondences come from the SDK's drawing API (CR-PRT-092), and the findings use its
 audit-table form; the join-topology check of `DN-drawing-review-guidance.md` §3 (every wall end backed in its height band,
-small gaps as likely tracing errors, a slab over every wall that carries it) runs here too. The same "drawn against built"
+small gaps as likely tracing errors, a slab over every wall that carries it) runs here too. A weld whose edges no longer exist after a
+change to its body is reported (`weld-orphaned`, from CR-PRT-074's weld schedule; D97). The same "drawn against built"
 wording as the human-use checks (CR-PRT-079) is used; the check changes nothing. The main
 building model passes it before its declaration is confirmed (CR-PRT-027) and before each hand-off to Unreal.
 
@@ -82,6 +83,7 @@ Each skill states the pilot's fourteen rules as its method (D95), in the glossar
 - [ ] A parapet present in the model and on no sheet is reported *not drawn*.
 - [ ] The Unreal transfer's manifest (CR-PRT-039) imports the signature from `parti.integrity`; no second implementation exists (reviewed at VERIFY).
 - [ ] Caller-existence: the CAD checker's *run the integrity check* skill calls `parti.integrity` (scripted model), reviewed at VERIFY.
+- [ ] (D97) After a fixture part's edge is removed, the weld that held it is reported `weld-orphaned` with its number and body; an unchanged part reports none.
 
 ## Estimated size
 
